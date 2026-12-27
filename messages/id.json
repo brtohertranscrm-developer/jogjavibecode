@@ -50,6 +50,10 @@
       "codeOfConduct": {
         "title": "Kode Etik Komunitas | VibeCodeJogja",
         "description": "Pedoman perilaku bersama, etika diskusi, berbagi karya, dan event hybrid di komunitas VibeCodeJogja."
+      },
+      "glossary": {
+        "title": "Kamus Dasar Vibe Coding | VibeCodeJogja",
+        "description": "Panduan istilah dasar vibe coding bilingual (ID/EN) untuk pemula hingga builder: AI prompting, MCP, API key, database, Git, dan deploy."
       }
     },
     "projectNotFound": "Project Tidak Ditemukan | VibeCodeJogja",
@@ -296,6 +300,7 @@
     "terms": "Syarat Layanan",
     "about": "Tentang",
     "resources": "Resources",
+    "glossary": "Kamus Istilah",
     "members": "Members",
     "codeOfConduct": "Kode Etik"
   },
@@ -536,6 +541,8 @@
   "resources": {
     "title": "Resources & Tools Directory",
     "subtitle": "Kurasi template open-source, penyedia API, tools vibe coding, aset UI, dan rules/prompts dari komunitas VibeCodeJogja.",
+    "glossaryBannerTitle": "Baru mulai belajar vibe coding?",
+    "glossaryBannerLink": "Buka Kamus Dasar Vibe Code",
     "searchPlaceholder": "Cari resource, tool, API, atau template...",
     "allCategories": "Semua Kategori",
     "allPricing": "Semua Harga",
@@ -719,6 +726,7 @@
       "allEvents": "Semua event"
     },
     "otherTitle": "Lainnya",
+    "glossary": "Kamus Vibe Code",
     "codeOfConduct": "Kode Etik",
     "privacyPolicy": "Kebijakan Privasi",
     "termsOfUse": "Syarat & Ketentuan"
@@ -786,5 +794,91 @@
     "privacyLink": "Kebijakan Privasi",
     "termsLink": "Syarat & Ketentuan",
     "aboutLink": "Tentang VibeCodeJogja"
+  },
+  "adminMobile": {
+    "brandTitle": "VibeCodeJogja",
+    "brandSubtitle": "Admin",
+    "navAriaLabel": "Navigasi bawah admin",
+    "searchAriaLabel": "Cari di dashboard",
+    "openMenuAriaLabel": "Buka semua menu admin",
+    "tabs": {
+      "overview": "Ringkasan",
+      "projects": "Proyek",
+      "events": "Acara",
+      "resources": "Resource",
+      "comments": "Komentar",
+      "videos": "Video",
+      "menu": "Menu"
+    },
+    "sheetTitle": "Menu Admin",
+    "sheetDescription": "Pilih papan moderasi atau kelola akun Anda.",
+    "viewProfile": "Lihat Profil",
+    "backToSite": "Ke Beranda",
+    "signOut": "Keluar",
+    "signOutError": "Gagal keluar dari akun",
+    "roleAdmin": "Admin",
+    "roleModerator": "Moderator"
+  },
+  "glossary": {
+    "eyebrow": "Kamus Dasar",
+    "title": "Glosarium Vibe Coding",
+    "subtitle": "Penjelasan singkat dan ramah pemula untuk istilah yang paling sering ditemui saat merakit aplikasi bersama AI — dari prompt, MCP, API key, hingga deploy.",
+    "searchPlaceholder": "Cari istilah atau penjelasan...",
+    "allCategories": "Semua Kelompok",
+    "categories": {
+      "ai_prompting": "AI & Prompting",
+      "tools_workflow": "Tools & Workflow",
+      "web_database": "Web & Database",
+      "git_deploy": "Git & Deploy"
+    },
+    "count_one": "Menampilkan {{count}} istilah",
+    "count_other": "Menampilkan {{count}} istilah",
+    "exampleLabel": "Contoh praktis",
+    "emptyTitle": "Istilah belum ditemukan",
+    "emptySubtitle": "Coba gunakan kata kunci lain atau tampilkan semua kelompok istilah.",
+    "resetFilters": "Reset filter",
+    "resourcesCtaTitle": "Siap mulai praktik?",
+    "resourcesCtaSubtitle": "Jelajahi daftar template open-source, API gratis, dan tools pilihan komunitas VibeCodeJogja.",
+    "resourcesCtaButton": "Lihat Resources & Tools"
+  },
+  "glossaryAdmin": {
+    "subtitle": "Tambah, perbarui, publikasikan, atau hapus istilah kamus vibe coding secara dinamis.",
+    "searchPlaceholder": "Cari istilah di tabel...",
+    "allCategories": "Semua Kategori",
+    "addButton": "Tambah Istilah",
+    "editButton": "Edit",
+    "deleteButton": "Hapus",
+    "dialogCreateTitle": "Tambah Istilah Baru",
+    "dialogEditTitle": "Edit Istilah Glosarium",
+    "dialogDescription": "Isi penjelasan singkat dalam Bahasa Indonesia dan Inggris agar mudah dipahami pemula.",
+    "deleteConfirmTitle": "Hapus istilah ini?",
+    "deleteConfirmBody": "Istilah \"{{term}}\" akan dihapus permanen dari kamus publik.",
+    "cancelButton": "Batal",
+    "saveButton": "Simpan Istilah",
+    "savingButton": "Menyimpan...",
+    "publishedLabel": "Terbit",
+    "draftLabel": "Draf",
+    "emptyTitle": "Belum ada istilah yang cocok.",
+    "countLabel": "{{count}} istilah",
+    "fields": {
+      "term": "Nama Istilah",
+      "termPlaceholder": "Contoh: Context Window",
+      "category": "Kelompok",
+      "sortOrder": "Urutan Tampil",
+      "definitionId": "Definisi (Indonesia)",
+      "definitionIdPlaceholder": "Tulis penjelasan santun dan mudah dipahami...",
+      "definitionEn": "Definisi (English)",
+      "definitionEnPlaceholder": "Write a clear, beginner-friendly definition...",
+      "exampleId": "Contoh Praktis (Indonesia, opsional)",
+      "exampleIdPlaceholder": "Contoh penerapan singkat sehari-hari...",
+      "exampleEn": "Contoh Praktis (English, opsional)",
+      "exampleEnPlaceholder": "Short practical example...",
+      "isPublished": "Tampilkan di halaman publik /glossary"
+    },
+    "validationError": "Mohon lengkapi nama istilah serta definisi Indonesia dan Inggris (minimal 10 karakter).",
+    "createSuccess": "Istilah baru berhasil ditambahkan.",
+    "updateSuccess": "Istilah berhasil diperbarui.",
+    "deleteSuccess": "Istilah berhasil dihapus.",
+    "actionError": "Terjadi kesalahan. Silakan coba lagi."
   }
 }

@@ -50,6 +50,10 @@
       "codeOfConduct": {
         "title": "Code of Conduct | VibeCodeJogja",
         "description": "Shared community guidelines, discussion etiquette, open-source attribution, and hybrid event standards at VibeCodeJogja."
+      },
+      "glossary": {
+        "title": "Vibe Coding Glossary | VibeCodeJogja",
+        "description": "A beginner-friendly bilingual (ID/EN) dictionary of vibe coding basics: AI prompting, MCP, API keys, databases, Git, and deployment."
       }
     },
     "projectNotFound": "Project Not Found | VibeCodeJogja",
@@ -296,6 +300,7 @@
     "terms": "Terms of Service",
     "about": "About",
     "resources": "Resources",
+    "glossary": "Glossary",
     "members": "Members",
     "codeOfConduct": "Code of Conduct"
   },
@@ -536,6 +541,8 @@
   "resources": {
     "title": "Resources & Tools Directory",
     "subtitle": "Curated open-source templates, API providers, vibe coding tools, UI assets, and rules/prompts from VibeCodeJogja.",
+    "glossaryBannerTitle": "New to vibe coding?",
+    "glossaryBannerLink": "Browse the Vibe Coding Glossary",
     "searchPlaceholder": "Search resources, tools, APIs, or templates...",
     "allCategories": "All Categories",
     "allPricing": "All Pricing",
@@ -719,6 +726,7 @@
       "allEvents": "All events"
     },
     "otherTitle": "Other",
+    "glossary": "Vibe Code Glossary",
     "codeOfConduct": "Code of Conduct",
     "privacyPolicy": "Privacy Policy",
     "termsOfUse": "Terms of Use"
@@ -786,5 +794,91 @@
     "privacyLink": "Privacy Policy",
     "termsLink": "Terms of Use",
     "aboutLink": "About VibeCodeJogja"
+  },
+  "adminMobile": {
+    "brandTitle": "VibeCodeJogja",
+    "brandSubtitle": "Admin",
+    "navAriaLabel": "Admin bottom navigation",
+    "searchAriaLabel": "Search dashboard",
+    "openMenuAriaLabel": "Open all admin menus",
+    "tabs": {
+      "overview": "Overview",
+      "projects": "Projects",
+      "events": "Events",
+      "resources": "Resources",
+      "comments": "Comments",
+      "videos": "Videos",
+      "menu": "Menu"
+    },
+    "sheetTitle": "Admin Menu",
+    "sheetDescription": "Switch moderation boards or manage your account.",
+    "viewProfile": "View Profile",
+    "backToSite": "Back to Site",
+    "signOut": "Sign out",
+    "signOutError": "Failed to sign out",
+    "roleAdmin": "Admin",
+    "roleModerator": "Moderator"
+  },
+  "glossary": {
+    "eyebrow": "Starter Dictionary",
+    "title": "Vibe Coding Glossary",
+    "subtitle": "Clear, beginner-friendly explanations for the terms you encounter most when building with AI — from prompts and MCP to API keys and deployment.",
+    "searchPlaceholder": "Search terms or explanations...",
+    "allCategories": "All Groups",
+    "categories": {
+      "ai_prompting": "AI & Prompting",
+      "tools_workflow": "Tools & Workflow",
+      "web_database": "Web & Database",
+      "git_deploy": "Git & Deploy"
+    },
+    "count_one": "Showing {{count}} term",
+    "count_other": "Showing {{count}} terms",
+    "exampleLabel": "Practical example",
+    "emptyTitle": "No matching terms found",
+    "emptySubtitle": "Try a different keyword or switch back to all groups.",
+    "resetFilters": "Reset filters",
+    "resourcesCtaTitle": "Ready to start building?",
+    "resourcesCtaSubtitle": "Explore curated open-source templates, free-tier APIs, and vibe coding tools from VibeCodeJogja.",
+    "resourcesCtaButton": "Browse Resources & Tools"
+  },
+  "glossaryAdmin": {
+    "subtitle": "Create, edit, publish, or remove dynamic vibe coding glossary terms.",
+    "searchPlaceholder": "Search terms...",
+    "allCategories": "All Categories",
+    "addButton": "Add Term",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "dialogCreateTitle": "Add Glossary Term",
+    "dialogEditTitle": "Edit Glossary Term",
+    "dialogDescription": "Provide concise definitions in both Indonesian and English for beginners.",
+    "deleteConfirmTitle": "Delete this term?",
+    "deleteConfirmBody": "The term \"{{term}}\" will be permanently removed from the public glossary.",
+    "cancelButton": "Cancel",
+    "saveButton": "Save Term",
+    "savingButton": "Saving...",
+    "publishedLabel": "Published",
+    "draftLabel": "Draft",
+    "emptyTitle": "No glossary terms match this filter.",
+    "countLabel": "{{count}} terms",
+    "fields": {
+      "term": "Term",
+      "termPlaceholder": "Example: Context Window",
+      "category": "Category",
+      "sortOrder": "Sort Order",
+      "definitionId": "Definition (Indonesian)",
+      "definitionIdPlaceholder": "Write a warm, beginner-friendly definition...",
+      "definitionEn": "Definition (English)",
+      "definitionEnPlaceholder": "Write a clear, beginner-friendly definition...",
+      "exampleId": "Practical Example (Indonesian, optional)",
+      "exampleIdPlaceholder": "Short real-world example...",
+      "exampleEn": "Practical Example (English, optional)",
+      "exampleEnPlaceholder": "Short practical example...",
+      "isPublished": "Publish on /glossary"
+    },
+    "validationError": "Please enter a term and both Indonesian & English definitions (at least 10 characters each).",
+    "createSuccess": "Glossary term created.",
+    "updateSuccess": "Glossary term updated.",
+    "deleteSuccess": "Glossary term deleted.",
+    "actionError": "Something went wrong. Please try again."
   }
 }

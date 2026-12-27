@@ -5,6 +5,7 @@ export const DASHBOARD_TAB_VALUES = [
   "analytics",
   "events-approval",
   "resources-approval",
+  "glossary",
   "testimonials",
   "projects",
   "blog",
@@ -26,6 +27,7 @@ export const DEFAULT_DASHBOARD_TAB: DashboardTabValue = "overview";
 export const MODERATOR_DASHBOARD_TABS = [
   "events-approval",
   "resources-approval",
+  "glossary",
   "testimonials",
   "comments",
   "videos",

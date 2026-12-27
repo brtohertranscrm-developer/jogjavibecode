@@ -438,6 +438,43 @@ export const resources = pgTable(
   ]
 );
 
+export const glossaryTerms = pgTable(
+  "glossary_terms",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    term: text("term").notNull(),
+    category: text("category").notNull(),
+    definitionId: text("definition_id").notNull(),
+    definitionEn: text("definition_en").notNull(),
+    exampleId: text("example_id"),
+    exampleEn: text("example_en"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isPublished: boolean("is_published").notNull().default(true),
+    createdBy: text("created_by").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("idx_glossary_terms_category").on(table.category),
+    index("idx_glossary_terms_published_order").on(
+      table.isPublished,
+      table.sortOrder,
+      table.term
+    ),
+    check(
+      "glossary_terms_category_check",
+      sql`${table.category} IN ('ai_prompting', 'tools_workflow', 'web_database', 'git_deploy')`
+    ),
+  ]
+);
+
 export const faqs = pgTable("faqs", {
   id: uuid("id").primaryKey().defaultRandom(),
   question: text("question").notNull(),

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AppSidebar } from "@/components/admin-panel/app-sidebar";
+import { MobileBottomNav } from "@/components/admin-panel/mobile-bottom-nav";
 import SearchProvider from "@/components/search-provider";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export default function DashboardLayoutClient({ children, user }: Props) {
           <AppSidebar user={user} />
           <main
             className={cn(
-              "flex h-full w-full flex-col outline-none",
+              "flex h-full w-full min-w-0 flex-col overflow-x-hidden outline-none",
               "has-[div[data-layout=fixed]]:h-svh",
               "group-data-[scroll-locked=1]/body:h-full",
               "has-[data-layout=fixed]:group-data-[scroll-locked=1]/body:h-svh"
@@ -30,6 +31,7 @@ export default function DashboardLayoutClient({ children, user }: Props) {
           >
             {children}
           </main>
+          <MobileBottomNav user={user} />
         </SidebarProvider>
       </SearchProvider>
     </div>

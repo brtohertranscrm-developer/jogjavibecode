@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   CalendarDays,
   Folder,
   LayoutDashboard,
@@ -10,11 +11,13 @@ import {
   Wrench,
 } from "lucide-react";
 import { BrandYoutube } from "@/components/icons/brand-icons";
+import type { DashboardTabValue } from "@/lib/admin/dashboard-tabs";
 import {
   canAccessDashboardTab,
   DEFAULT_DASHBOARD_TAB,
   isDashboardTabValue,
 } from "@/lib/admin/dashboard-tabs";
+import { USER_ROLE } from "@/lib/auth/roles";
 import type { NavGroup, NavItem } from "../types";
 
 // Navigation groups for admin sidebar
@@ -61,6 +64,11 @@ export const sidebarData: { navGroups: NavGroup[] } = {
           title: "Resources",
           url: "/dashboard?tab=resources-approval",
           icon: Wrench,
+        },
+        {
+          title: "Glossary",
+          url: "/dashboard?tab=glossary",
+          icon: BookOpen,
         },
         {
           title: "Testimonials",
@@ -134,4 +142,79 @@ export function getSidebarNavGroups(
         .filter((item): item is NavItem => item !== null),
     }))
     .filter((group) => group.items.length > 0);
+}
+
+export type MobileBottomTabLabelKey =
+  "overview" | "projects" | "events" | "resources" | "comments" | "videos";
+
+export interface MobileBottomTabItem {
+  icon: React.ElementType;
+  labelKey: MobileBottomTabLabelKey;
+  tab: DashboardTabValue;
+  url: string;
+}
+
+const ADMIN_MOBILE_BOTTOM_TABS: MobileBottomTabItem[] = [
+  {
+    tab: "overview",
+    labelKey: "overview",
+    url: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    tab: "projects",
+    labelKey: "projects",
+    url: "/dashboard?tab=projects",
+    icon: Folder,
+  },
+  {
+    tab: "events-approval",
+    labelKey: "events",
+    url: "/dashboard?tab=events-approval",
+    icon: CalendarDays,
+  },
+  {
+    tab: "resources-approval",
+    labelKey: "resources",
+    url: "/dashboard?tab=resources-approval",
+    icon: Wrench,
+  },
+];
+
+const MODERATOR_MOBILE_BOTTOM_TABS: MobileBottomTabItem[] = [
+  {
+    tab: "events-approval",
+    labelKey: "events",
+    url: "/dashboard?tab=events-approval",
+    icon: CalendarDays,
+  },
+  {
+    tab: "resources-approval",
+    labelKey: "resources",
+    url: "/dashboard?tab=resources-approval",
+    icon: Wrench,
+  },
+  {
+    tab: "comments",
+    labelKey: "comments",
+    url: "/dashboard?tab=comments",
+    icon: MessageCircle,
+  },
+  {
+    tab: "videos",
+    labelKey: "videos",
+    url: "/dashboard?tab=videos",
+    icon: BrandYoutube,
+  },
+];
+
+/** Primary mobile bottom-bar destinations filtered by viewer role. */
+export function getMobileBottomTabs(
+  role: number | null | undefined
+): MobileBottomTabItem[] {
+  const candidates =
+    role === USER_ROLE.ADMIN
+      ? ADMIN_MOBILE_BOTTOM_TABS
+      : MODERATOR_MOBILE_BOTTOM_TABS;
+  return candidates.filter((item) => canAccessDashboardTab(role, item.tab));
 }

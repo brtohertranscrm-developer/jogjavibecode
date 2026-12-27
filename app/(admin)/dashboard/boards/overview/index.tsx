@@ -57,7 +57,7 @@ export default function Overview({ data }: { data: OverviewData }) {
   return (
     <div className="space-y-6">
       {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           icon={Users}
           newToday={stats?.new_users_today || 0}
@@ -84,7 +84,7 @@ export default function Overview({ data }: { data: OverviewData }) {
       </div>
 
       {/* Engagement Stats */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         <StatCard
           icon={Heart}
           title="Total Likes"
@@ -97,7 +97,7 @@ export default function Overview({ data }: { data: OverviewData }) {
           value={stats?.total_views || 0}
           variant="secondary"
         />
-        <Card className="flex flex-col justify-center">
+        <Card className="col-span-2 flex flex-col justify-center lg:col-span-1">
           <CardHeader className="pb-2">
             <CardDescription>Date Range</CardDescription>
           </CardHeader>
@@ -111,7 +111,7 @@ export default function Overview({ data }: { data: OverviewData }) {
               }
               value={days.toString()}
             >
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-44">
                 <Calendar className="mr-2 h-4 w-4" />
                 <SelectValue placeholder="Select range" />
               </SelectTrigger>

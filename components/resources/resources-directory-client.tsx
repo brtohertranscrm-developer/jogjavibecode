@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
+  BookOpen,
   CheckCircle2,
   ExternalLink,
   Plus,
@@ -151,6 +152,16 @@ export function ResourcesDirectoryClient({
             </h1>
             <p className="text-muted-foreground max-w-2xl text-base">
               {t("subtitle")}
+            </p>
+            <p className="text-muted-foreground flex flex-wrap items-center gap-1.5 pt-1 text-sm">
+              <BookOpen aria-hidden="true" className="text-primary size-4" />
+              <span>{t("glossaryBannerTitle")}</span>
+              <Link
+                className="text-primary font-medium hover:underline"
+                to="/glossary"
+              >
+                {t("glossaryBannerLink")}
+              </Link>
             </p>
           </div>
 

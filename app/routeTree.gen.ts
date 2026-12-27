@@ -17,6 +17,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as MembersRouteImport } from './routes/members'
+import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as CodeOfConductRouteImport } from './routes/code-of-conduct'
 import { Route as AboutRouteImport } from './routes/about'
@@ -84,6 +85,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const MembersRoute = MembersRouteImport.update({
   id: '/members',
   path: '/members',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -233,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/events': typeof EventsRoute
+  '/glossary': typeof GlossaryRoute
   '/members': typeof MembersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/events': typeof EventsRoute
+  '/glossary': typeof GlossaryRoute
   '/members': typeof MembersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
@@ -308,6 +316,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/code-of-conduct': typeof CodeOfConductRoute
   '/events': typeof EventsRoute
+  '/glossary': typeof GlossaryRoute
   '/members': typeof MembersRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/resources': typeof ResourcesRoute
@@ -347,6 +356,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/code-of-conduct'
     | '/events'
+    | '/glossary'
     | '/members'
     | '/privacy-policy'
     | '/resources'
@@ -384,6 +394,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/code-of-conduct'
     | '/events'
+    | '/glossary'
     | '/members'
     | '/privacy-policy'
     | '/resources'
@@ -421,6 +432,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/code-of-conduct'
     | '/events'
+    | '/glossary'
     | '/members'
     | '/privacy-policy'
     | '/resources'
@@ -460,6 +472,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CodeOfConductRoute: typeof CodeOfConductRoute
   EventsRoute: typeof EventsRoute
+  GlossaryRoute: typeof GlossaryRoute
   MembersRoute: typeof MembersRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -543,6 +556,13 @@ declare module '@tanstack/react-router' {
       path: '/members'
       fullPath: '/members'
       preLoaderRoute: typeof MembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -791,6 +811,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CodeOfConductRoute: CodeOfConductRoute,
   EventsRoute: EventsRoute,
+  GlossaryRoute: GlossaryRoute,
   MembersRoute: MembersRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResourcesRoute: ResourcesRoute,

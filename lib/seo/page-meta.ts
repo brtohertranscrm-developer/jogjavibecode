@@ -29,6 +29,7 @@ type StaticPage =
   | "blog"
   | "events"
   | "resources"
+  | "glossary"
   | "members"
   | "about"
   | "codeOfConduct"

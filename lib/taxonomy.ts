@@ -122,3 +122,17 @@ export const RESOURCE_MODERATION_STATUSES = [
 
 export type ResourceModerationStatus =
   (typeof RESOURCE_MODERATION_STATUSES)[number];
+
+/** Glossary categories (/glossary) */
+export const GLOSSARY_CATEGORIES = [
+  { value: "ai_prompting", label: "AI & Prompting" },
+  { value: "tools_workflow", label: "Tools & Workflow" },
+  { value: "web_database", label: "Web & Database" },
+  { value: "git_deploy", label: "Git & Deploy" },
+] as const satisfies readonly TaxonomyOption[];
+
+export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number]["value"];
+
+export function isGlossaryCategory(value: string): value is GlossaryCategory {
+  return GLOSSARY_CATEGORIES.some((item) => item.value === value);
+}

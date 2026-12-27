@@ -30,6 +30,7 @@ import {
   getUsersByRole,
 } from "@/lib/actions/analytics";
 import { getPendingEvents } from "@/lib/actions/events";
+import { listAdminGlossaryTerms } from "@/lib/actions/glossary";
 import { getPendingResources } from "@/lib/actions/resources";
 import type { AdminTestimonialsFilter } from "@/lib/actions/testimonials";
 import { listAdminTestimonials } from "@/lib/actions/testimonials";
@@ -46,6 +47,7 @@ type UsersResult = Awaited<ReturnType<typeof getAllUsers>>;
 type ReportsResult = Awaited<ReturnType<typeof getReportedComments>>;
 type PendingEventsResult = Awaited<ReturnType<typeof getPendingEvents>>;
 type PendingResourcesResult = Awaited<ReturnType<typeof getPendingResources>>;
+type GlossaryTermsResult = Awaited<ReturnType<typeof listAdminGlossaryTerms>>;
 type TestimonialsResult = Awaited<ReturnType<typeof listAdminTestimonials>>;
 type PrivilegedResult = Awaited<ReturnType<typeof getPrivilegedUsers>>;
 type VideosResult = Awaited<ReturnType<typeof listVibeVideos>>;
@@ -131,6 +133,11 @@ export type DashboardBoardData =
       kind: "resources-approval";
       resources: PendingResourcesResult["resources"];
       error?: PendingResourcesResult["error"];
+    }
+  | {
+      kind: "glossary";
+      terms: GlossaryTermsResult["terms"];
+      error?: GlossaryTermsResult["error"];
     }
   | {
       kind: "testimonials";
@@ -317,6 +324,10 @@ export async function loadDashboardBoardData(
     case "resources-approval": {
       const { resources, error } = await getPendingResources();
       return { kind: "resources-approval", resources, error };
+    }
+    case "glossary": {
+      const { terms, error } = await listAdminGlossaryTerms();
+      return { kind: "glossary", terms, error };
     }
     case "testimonials": {
       const status: AdminTestimonialsFilter =

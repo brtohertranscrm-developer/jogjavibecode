@@ -10,6 +10,7 @@ import Analytics from "@/app/(admin)/dashboard/boards/analytics";
 import BlogPage from "@/app/(admin)/dashboard/boards/blog/page";
 import CommentsPage from "@/app/(admin)/dashboard/boards/comments/page";
 import EventsApproval from "@/app/(admin)/dashboard/boards/events-approval/page";
+import GlossaryAdminPage from "@/app/(admin)/dashboard/boards/glossary/page";
 import Overview from "@/app/(admin)/dashboard/boards/overview";
 import ProjectsPage from "@/app/(admin)/dashboard/boards/projects/page";
 import ResourcesApprovalPage from "@/app/(admin)/dashboard/boards/resources-approval/page";
@@ -37,6 +38,7 @@ const TAB_TITLES: Record<DashboardTabValue, string> = {
   analytics: "Analytics",
   "events-approval": "Events",
   "resources-approval": "Resources",
+  glossary: "Glossary",
   testimonials: "Testimonials",
   projects: "Projects",
   blog: "Blog",
@@ -64,6 +66,10 @@ function DashboardTabPanel({ boardData }: { boardData: DashboardBoardData }) {
           error={boardData.error}
           resources={boardData.resources}
         />
+      );
+    case "glossary":
+      return (
+        <GlossaryAdminPage error={boardData.error} terms={boardData.terms} />
       );
     case "testimonials":
       return (
@@ -170,9 +176,12 @@ function AdminDashboardRoute() {
     <>
       <Header />
 
-      <div className="space-y-4 p-4" suppressHydrationWarning>
+      <div
+        className="space-y-4 px-3 pt-4 pb-24 md:p-6 md:pb-6"
+        suppressHydrationWarning
+      >
         <div className="mb-2">
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-xl font-bold tracking-tight md:text-2xl">
             {TAB_TITLES[activeTab]}
           </h1>
         </div>

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BookOpen,
   CalendarDays,
   Clock,
   Compass,
@@ -227,6 +228,15 @@ export function CommunityPortalHome({
                 {t("otherTitle")}
               </h2>
               <ul className="space-y-0.5">
+                <li>
+                  <Link
+                    className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors"
+                    to="/glossary"
+                  >
+                    <BookOpen className="size-4 shrink-0" />
+                    <span className="truncate">{t("glossary")}</span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors"
