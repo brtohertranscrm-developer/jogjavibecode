@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { ProjectDetailsData } from "@/app/project/[slug]/page";
 import ProjectDetailsPage from "@/app/project/[slug]/page";
+import NotFoundError from "@/components/errors/not-found-error";
 import { getComments } from "@/lib/actions/comments";
 import { getCategories } from "@/lib/categories";
 import { metaT, publicPageHead } from "@/lib/seo/page-meta";
@@ -21,13 +22,13 @@ import { getProjectBySlug } from "@/lib/server/project-public";
  */
 const loadProjectData = createServerFn({ method: "GET" })
   .validator(z.object({ slug: z.string().min(1) }))
-  .handler(async ({ data: { slug } }): Promise<ProjectDetailsData> => {
+  .handler(async ({ data: { slug } }): Promise<ProjectDetailsData | null> => {
     const session = await getServerSession();
     const viewerId = session?.user?.id ?? null;
     const read = await getProjectBySlug(slug, viewerId);
 
     if (!read) {
-      throw notFound();
+      return null;
     }
 
     const isOwner = viewerId !== null && read.authorId === viewerId;
@@ -49,8 +50,13 @@ const loadProjectData = createServerFn({ method: "GET" })
   });
 
 export const Route = createFileRoute("/project/$slug")({
-  loader: async ({ params }): Promise<ProjectDetailsData> =>
-    loadProjectData({ data: { slug: params.slug } }),
+  loader: async ({ params }): Promise<ProjectDetailsData> => {
+    const data = await loadProjectData({ data: { slug: params.slug } });
+    if (!data) {
+      throw notFound();
+    }
+    return data;
+  },
   head: ({ loaderData, match }) => {
     const { locale } = match.context;
     const project = loaderData?.project;
@@ -77,6 +83,9 @@ export const Route = createFileRoute("/project/$slug")({
 
 function ProjectDetailRoute() {
   const data = Route.useLoaderData();
+  if (!data?.project) {
+    return <NotFoundError />;
+  }
   const { project } = data;
 
   const appSchema = project ? softwareApplicationSchema(project) : null;

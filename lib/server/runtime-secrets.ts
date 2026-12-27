@@ -20,6 +20,11 @@ interface ServerRuntimeSecrets {
   /** Not secret: comma-separated exact emails allowed to sign up outside the domain list. */
   newAccountAllowedEmails: string;
   openrouterApiKey: string;
+  r2AccessKeyId: string;
+  r2AccountId: string;
+  r2BucketName: string;
+  r2PublicUrl: string;
+  r2SecretAccessKey: string;
   resendApiKey: string;
   siteUrl: string;
   uploadthingToken: string;
@@ -52,6 +57,11 @@ export function getServerRuntimeSecrets(): ServerRuntimeSecrets {
     resendApiKey: readEnv("RESEND_API_KEY"),
     emailFrom: readEnv("EMAIL_FROM"),
     openrouterApiKey: readEnv("OPENROUTER_API_KEY"),
+    r2AccountId: readEnv("R2_ACCOUNT_ID"),
+    r2AccessKeyId: readEnv("R2_ACCESS_KEY_ID"),
+    r2SecretAccessKey: readEnv("R2_SECRET_ACCESS_KEY"),
+    r2BucketName: readEnv("R2_BUCKET_NAME"),
+    r2PublicUrl: readEnv("R2_PUBLIC_URL"),
     uploadthingToken: readEnv("UPLOADTHING_TOKEN"),
     siteUrl: readSiteUrl(),
     newAccountAllowedEmails: readEnv("NEW_ACCOUNT_ALLOWED_EMAILS"),

@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { BlogPostDataProps } from "@/app/blog/[slug]/blog-post-data";
 import BlogPostData from "@/app/blog/[slug]/blog-post-data";
+import NotFoundError from "@/components/errors/not-found-error";
 import { getComments } from "@/lib/actions/comments";
 import { escapeHtml } from "@/lib/auth/html";
 import { contentToHtml } from "@/lib/blog-utils";
@@ -19,10 +20,10 @@ type BlogPostLoaderData = BlogPostDataProps & { slug: string };
 
 const loadBlogPostData = createServerFn({ method: "GET" })
   .validator(z.object({ slug: z.string().min(1) }))
-  .handler(async ({ data: { slug } }): Promise<BlogPostLoaderData> => {
+  .handler(async ({ data: { slug } }): Promise<BlogPostLoaderData | null> => {
     const detail = await fetchPostDetailBySlug(slug);
     if (!detail) {
-      throw notFound();
+      return null;
     }
 
     const session = await getServerSession();
@@ -54,8 +55,13 @@ const loadBlogPostData = createServerFn({ method: "GET" })
   });
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: async ({ params }) =>
-    loadBlogPostData({ data: { slug: params.slug } }),
+  loader: async ({ params }) => {
+    const data = await loadBlogPostData({ data: { slug: params.slug } });
+    if (!data) {
+      throw notFound();
+    }
+    return data;
+  },
   head: ({ loaderData, match }) => {
     const { locale } = match.context;
     const t = metaT(locale);
@@ -102,6 +108,11 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostRoute() {
+  const loaderData = Route.useLoaderData();
+  if (!loaderData?.post) {
+    return <NotFoundError />;
+  }
+
   const {
     post,
     contentHtml,
@@ -111,7 +122,7 @@ function BlogPostRoute() {
     quotedPost,
     responses,
     slug,
-  } = Route.useLoaderData();
+  } = loaderData;
 
   const blogPosting = blogPostingSchema(post, slug);
 

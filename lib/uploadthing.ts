@@ -8,6 +8,12 @@ import {
 import { mutationBlockReason } from "@/lib/server/account-status";
 import { requireUser } from "@/lib/server/auth";
 import { recordProjectUpload } from "@/lib/server/project-uploads";
+import {
+  buildR2ObjectKey,
+  deleteFromR2,
+  isR2Configured,
+  uploadToR2,
+} from "@/lib/server/r2";
 import { getServerRuntimeSecrets } from "@/lib/server/runtime-secrets";
 import { isUploadthingTokenShape } from "@/lib/uploadthing-token";
 
@@ -129,6 +135,11 @@ export async function uploadAnonymousImage(
     throw new Error("Foto harus JPG, PNG, atau WebP");
   }
 
+  if (isR2Configured()) {
+    const key = buildR2ObjectKey("testimonials", SNIFFED_IMAGE_EXTENSION[mime]);
+    return uploadToR2({ key, body: bytes, contentType: mime });
+  }
+
   const body = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(body).set(bytes);
   const safeFile = new File([body], `avatar${SNIFFED_IMAGE_EXTENSION[mime]}`, {
@@ -163,6 +174,10 @@ export async function deleteUploadthingFiles(
       success: true,
       deletedCount: 0,
     };
+  }
+
+  if (isR2Configured()) {
+    return deleteFromR2(normalizedKeys);
   }
 
   // UTApi returns a class instance; server functions can only serialize plain objects.

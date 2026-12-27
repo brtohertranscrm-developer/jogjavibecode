@@ -80,11 +80,11 @@ Akses dashboard dan seluruh aksi tulis dijaga di sisi server menggunakan peran d
 - **Kualitas Kode & Tes:** Vitest, TypeScript, dan Ultracite/Biome (`biome.jsonc`)
 - **Hosting Fleksibel:** Siap berjalan di **VPS** (`NITRO_PRESET=node_server` via `bun run build:vps`) maupun **Cloudflare Workers** (`wrangler.jsonc`)
 
-| Kebutuhan Produksi | Rekomendasi Gratis / Mudah                       |
-| :----------------- | :----------------------------------------------- |
-| **Database**       | Neon Postgres atau Supabase Postgres (Free Tier) |
-| **Email OTP**      | Resend (Free Tier — wajib di produksi)           |
-| **Upload Gambar**  | UploadThing (Free Tier — opsional)               |
+| Kebutuhan Produksi | Rekomendasi Gratis / Mudah                                                |
+| :----------------- | :------------------------------------------------------------------------ |
+| **Database**       | Neon Postgres atau Supabase Postgres (Free Tier)                          |
+| **Email OTP**      | Resend (Free Tier — wajib di produksi)                                    |
+| **Upload Gambar**  | Cloudflare R2 (Free Tier 10 GB, 0 egress — opsional fallback UploadThing) |
 
 ---
 
@@ -92,6 +92,7 @@ Akses dashboard dan seluruh aksi tulis dijaga di sisi server menggunakan peran d
 
 - `lib/taxonomy.ts` — Taksonomi tunggal kategori proyek, tag, profil member, resources, dan kelompok glosarium.
 - `lib/seo/site-url.ts` & `lib/seo/page-meta.ts` — Konfigurasi domain kanonikal `https://jogjavibecode.my.id` serta metadata Open Graph / Twitter.
+- `lib/server/r2.ts` & `app/routes/api/upload.ts` — Adapter upload & hapus gambar ke **Cloudflare R2** (SigV4 Web Crypto, validasi ukuran + magic bytes, fallback otomatis ke UploadThing jika variabel R2 kosong).
 - `lib/server/glossary-public.ts`, `lib/actions/glossary.ts`, `lib/actions/glossary.functions.ts` — Query publik dan server actions CRUD untuk `/glossary` dan `/dashboard?tab=glossary`.
 - `lib/server/resources-public.ts`, `lib/actions/resources.ts`, `lib/actions/resources.functions.ts` — Direktori dan alur moderasi `/resources`.
 - `lib/server/members-public.ts` — Query direktori `/members`.
@@ -147,6 +148,7 @@ bun install --frozen-lockfile
    - `BETTER_AUTH_URL=https://jogjavibecode.my.id`
    - `SITE_URL=https://jogjavibecode.my.id`
    - `RESEND_API_KEY` dan `EMAIL_FROM` _(wajib di produksi untuk email OTP)_
+   - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL` _(opsional, direkomendasikan untuk upload gambar via Cloudflare R2)_
 
 3. Jalankan migrasi database dan build produksi:
 

@@ -72,6 +72,11 @@ const h = vi.hoisted(() => {
 vi.mock("@/lib/server/runtime-secrets", () => ({
   getServerRuntimeSecrets: () => ({
     uploadthingToken: h.state.token,
+    r2AccountId: "",
+    r2AccessKeyId: "",
+    r2SecretAccessKey: "",
+    r2BucketName: "",
+    r2PublicUrl: "",
   }),
 }));
 

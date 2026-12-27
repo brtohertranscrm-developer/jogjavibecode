@@ -37,6 +37,7 @@ import { Route as BlogEditorRouteImport } from './routes/blog.editor'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiYoutubeRouteImport } from './routes/api/youtube'
 import { Route as ApiUploadthingRouteImport } from './routes/api/uploadthing'
+import { Route as ApiUploadRouteImport } from './routes/api/upload'
 import { Route as ApiGithubImportRouteImport } from './routes/api/github-import'
 import { Route as AdminDashboardRouteImport } from './routes/_admin/dashboard'
 import { Route as BlogEditorIndexRouteImport } from './routes/blog.editor.index'
@@ -186,6 +187,11 @@ const ApiUploadthingRoute = ApiUploadthingRouteImport.update({
   path: '/api/uploadthing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiUploadRoute = ApiUploadRouteImport.update({
+  id: '/api/upload',
+  path: '/api/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGithubImportRoute = ApiGithubImportRouteImport.update({
   id: '/api/github-import',
   path: '/api/github-import',
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/testimonial': typeof TestimonialRoute
   '/dashboard': typeof AdminDashboardRoute
   '/api/github-import': typeof ApiGithubImportRoute
+  '/api/upload': typeof ApiUploadRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/api/youtube': typeof ApiYoutubeRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/testimonial': typeof TestimonialRoute
   '/dashboard': typeof AdminDashboardRoute
   '/api/github-import': typeof ApiGithubImportRoute
+  '/api/upload': typeof ApiUploadRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/api/youtube': typeof ApiYoutubeRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -327,6 +335,7 @@ export interface FileRoutesById {
   '/testimonial': typeof TestimonialRoute
   '/_admin/dashboard': typeof AdminDashboardRoute
   '/api/github-import': typeof ApiGithubImportRoute
+  '/api/upload': typeof ApiUploadRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/api/youtube': typeof ApiYoutubeRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/testimonial'
     | '/dashboard'
     | '/api/github-import'
+    | '/api/upload'
     | '/api/uploadthing'
     | '/api/youtube'
     | '/blog/$slug'
@@ -405,6 +415,7 @@ export interface FileRouteTypes {
     | '/testimonial'
     | '/dashboard'
     | '/api/github-import'
+    | '/api/upload'
     | '/api/uploadthing'
     | '/api/youtube'
     | '/blog/$slug'
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/testimonial'
     | '/_admin/dashboard'
     | '/api/github-import'
+    | '/api/upload'
     | '/api/uploadthing'
     | '/api/youtube'
     | '/blog/$slug'
@@ -482,6 +494,7 @@ export interface RootRouteChildren {
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   TestimonialRoute: typeof TestimonialRoute
   ApiGithubImportRoute: typeof ApiGithubImportRoute
+  ApiUploadRoute: typeof ApiUploadRoute
   ApiUploadthingRoute: typeof ApiUploadthingRoute
   ApiYoutubeRoute: typeof ApiYoutubeRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -698,6 +711,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadthingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/upload': {
+      id: '/api/upload'
+      path: '/api/upload'
+      fullPath: '/api/upload'
+      preLoaderRoute: typeof ApiUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/github-import': {
       id: '/api/github-import'
       path: '/api/github-import'
@@ -821,6 +841,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfServiceRoute: TermsOfServiceRoute,
   TestimonialRoute: TestimonialRoute,
   ApiGithubImportRoute: ApiGithubImportRoute,
+  ApiUploadRoute: ApiUploadRoute,
   ApiUploadthingRoute: ApiUploadthingRoute,
   ApiYoutubeRoute: ApiYoutubeRoute,
   BlogSlugRoute: BlogSlugRoute,

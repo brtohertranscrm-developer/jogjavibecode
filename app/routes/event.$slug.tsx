@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import EventDetailData from "@/app/event/[slug]/event-detail-data";
+import NotFoundError from "@/components/errors/not-found-error";
 import { metaT, publicPageHead } from "@/lib/seo/page-meta";
 import { eventSchema } from "@/lib/seo/schema-templates";
 import {
@@ -14,7 +15,7 @@ const loadEventData = createServerFn({ method: "GET" })
   .handler(async ({ data: { slug } }) => {
     const event = await fetchEventBySlug(slug);
     if (!event) {
-      throw notFound();
+      return null;
     }
 
     const relatedEvents = await fetchRelatedEvents(event.category, event.id);
@@ -22,7 +23,13 @@ const loadEventData = createServerFn({ method: "GET" })
   });
 
 export const Route = createFileRoute("/event/$slug")({
-  loader: async ({ params }) => loadEventData({ data: { slug: params.slug } }),
+  loader: async ({ params }) => {
+    const data = await loadEventData({ data: { slug: params.slug } });
+    if (!data) {
+      throw notFound();
+    }
+    return data;
+  },
   head: ({ loaderData, match }) => {
     const event = loaderData?.event;
     const { locale } = match.context;
@@ -47,7 +54,11 @@ export const Route = createFileRoute("/event/$slug")({
 });
 
 function EventDetailRoute() {
-  const { event, relatedEvents } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  if (!data?.event) {
+    return <NotFoundError />;
+  }
+  const { event, relatedEvents } = data;
 
   const eventData = eventSchema(event);
 
