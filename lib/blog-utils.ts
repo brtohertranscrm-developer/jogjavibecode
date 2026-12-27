@@ -1,47 +1,34 @@
-import DOMPurify from "isomorphic-dompurify";
 import { escapeHtml } from "@/lib/auth/html";
 
+const SAFE_HREF_RE = /^(?:https?:\/\/|mailto:|\/(?!\/)|#)/iu;
+const SAFE_IMAGE_SRC_RE = /^(?:https?:\/\/|\/(?!\/))/iu;
+
+function stripControlAndWhitespace(value: string): string {
+  let out = "";
+  for (let i = 0; i < value.length; i += 1) {
+    if (value.charCodeAt(i) > 0x20) {
+      out += value[i];
+    }
+  }
+  return out;
+}
+
+function sanitizeHref(raw: string): string {
+  const normalized = stripControlAndWhitespace(raw);
+  return SAFE_HREF_RE.test(normalized) ? raw.trim() : "";
+}
+
+function sanitizeImageSrc(raw: string): string {
+  const normalized = stripControlAndWhitespace(raw);
+  return SAFE_IMAGE_SRC_RE.test(normalized) ? raw.trim() : "";
+}
+
 export function contentToHtml(content: Record<string, unknown>): string {
+  // Every tag comes from a closed allowlist below, every text node and
+  // attribute is HTML-escaped, and URL schemes are strictly allowlisted, so
+  // no jsdom/DOMPurify runtime is needed (avoids __dirname crash in ESM SSR).
   // biome-ignore lint/suspicious/noExplicitAny: TipTap node types are dynamic and recursive by design
-  const rawHtml = contentToHtmlRecursive(content as any);
-  return DOMPurify.sanitize(rawHtml, {
-    ALLOWED_TAGS: [
-      "div",
-      "img",
-      "p",
-      "h1",
-      "h2",
-      "h3",
-      "h4",
-      "h5",
-      "h6",
-      "ul",
-      "ol",
-      "li",
-      "pre",
-      "code",
-      "blockquote",
-      "a",
-      "strong",
-      "em",
-      "s",
-      "br",
-      "hr",
-      "span",
-    ],
-    ALLOWED_ATTR: [
-      "src",
-      "alt",
-      "title",
-      "class",
-      "loading",
-      "href",
-      "target",
-      "rel",
-      "width",
-      "height",
-    ],
-  });
+  return contentToHtmlRecursive(content as any);
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: TipTap node types are dynamic and recursive by design
@@ -94,7 +81,8 @@ export function contentToHtmlRecursive(node: any): string {
     case "image": {
       const attrs = node.attrs || {};
       // Support multiple attribute names for the source URL
-      const src = attrs.src || attrs.url || node.src || node.url || "";
+      const rawSrc = attrs.src || attrs.url || node.src || node.url || "";
+      const src = sanitizeImageSrc(String(rawSrc));
       const alt = attrs.alt || node.alt || "";
       const title = attrs.title || node.title || "";
       const width = Number(attrs.width);
@@ -108,10 +96,17 @@ export function contentToHtmlRecursive(node: any): string {
           : "";
 
       if (!src) {
-        console.warn(
-          "[BlogUtils] Image node missing src. Node:",
-          JSON.stringify(node)
-        );
+        if (rawSrc) {
+          console.warn(
+            "[BlogUtils] Rejected unsafe image src:",
+            String(rawSrc).slice(0, 80)
+          );
+        } else {
+          console.warn(
+            "[BlogUtils] Image node missing src. Node:",
+            JSON.stringify(node)
+          );
+        }
         return "";
       }
 
@@ -150,9 +145,13 @@ export function contentToHtmlRecursive(node: any): string {
             case "code":
               html = `<code>${html}</code>`;
               break;
-            case "link":
-              html = `<a href="${escapeHtml(String(mark.attrs?.href ?? ""))}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">${html}</a>`;
+            case "link": {
+              const href = sanitizeHref(String(mark.attrs?.href ?? ""));
+              if (href) {
+                html = `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">${html}</a>`;
+              }
               break;
+            }
             case "strike":
               html = `<s>${html}</s>`;
               break;

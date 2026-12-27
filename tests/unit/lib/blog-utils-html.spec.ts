@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vite-plus/test";
-import { contentToHtmlRecursive } from "@/lib/blog-utils";
+import { describe, expect, it, vi } from "vite-plus/test";
+import { contentToHtml, contentToHtmlRecursive } from "@/lib/blog-utils";
 
 describe("contentToHtmlRecursive", () => {
   it("renders a post heading as h2 so the page title stays the only h1", () => {
@@ -59,5 +59,66 @@ describe("contentToHtmlRecursive", () => {
     expect(image).toContain('alt="&quot;&gt;&lt;b&gt;"');
     expect(image).not.toContain("<b>");
     expect(link).toContain('href="https://a.example/&quot;&gt;&lt;b&gt;"');
+  });
+
+  it("contentToHtml renders valid TipTap doc JSON without DOMPurify", () => {
+    const html = contentToHtml({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [{ type: "text", text: "Sugeng rawuh" }],
+        },
+      ],
+    });
+    expect(html).toBe("<p>Sugeng rawuh</p>");
+  });
+
+  it("strips unsafe link href schemes while keeping escaped label text", () => {
+    const html = contentToHtml({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              text: "klik sini",
+              marks: [
+                { type: "link", attrs: { href: "  java\nscript:alert(1)" } },
+              ],
+            },
+            {
+              type: "text",
+              text: "data link",
+              marks: [
+                {
+                  type: "link",
+                  attrs: { href: "data:text/html,<script>alert(1)</script>" },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    expect(html).toBe("<p>klik sinidata link</p>");
+    expect(html).not.toContain("<a ");
+  });
+
+  it("omits image nodes with unsafe src schemes", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const html = contentToHtml({
+      type: "doc",
+      content: [
+        { type: "image", attrs: { src: "javascript:alert(1)", alt: "x" } },
+        {
+          type: "image",
+          attrs: { src: "data:image/svg+xml;base64,PHN2Zz4=", alt: "y" },
+        },
+      ],
+    });
+    expect(html).toBe("");
+    warn.mockRestore();
   });
 });
