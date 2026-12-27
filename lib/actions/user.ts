@@ -16,6 +16,9 @@ interface UpdateProfileData {
   github_url: string;
   instagram_url: string;
   location: string;
+  open_to_collab?: boolean;
+  origin_badge?: string | null;
+  role_tags?: string[];
   threads_url: string;
   twitter_url?: string;
   username: string;
@@ -116,6 +119,15 @@ export async function updateUserProfile(
         bio: normalizedProfileData.bio,
         avatarUrl: normalizedProfileData.avatar_url,
         location: normalizedProfileData.location,
+        ...(profileData.origin_badge === undefined
+          ? {}
+          : { originBadge: profileData.origin_badge || null }),
+        ...(profileData.role_tags === undefined
+          ? {}
+          : { roleTags: profileData.role_tags }),
+        ...(profileData.open_to_collab === undefined
+          ? {}
+          : { openToCollab: profileData.open_to_collab }),
         website: normalizedProfileData.website,
         githubUrl: normalizedProfileData.github_url,
         xUrl: normalizedProfileData.x_url,

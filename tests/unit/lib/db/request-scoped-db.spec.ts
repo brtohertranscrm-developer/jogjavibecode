@@ -38,8 +38,8 @@ const postgres = (await import("postgres")).default as unknown as ReturnType<
 const { createDb, getDb, resolveDatabaseUrl } = await import("@/lib/db");
 
 const HYPERDRIVE_URL =
-  "postgres://hd-user:hd-pass@hyperdrive.local:5432/vibedevid";
-const FALLBACK_URL = "postgres://local:local@localhost:5432/vibedevid";
+  "postgres://hd-user:hd-pass@hyperdrive.local:5432/jogjavibecode";
+const FALLBACK_URL = "postgres://local:local@localhost:5432/jogjavibecode";
 
 function setEnv(env: Record<string, unknown> | undefined) {
   (globalThis as { __env__?: unknown }).__env__ = env;
@@ -79,15 +79,15 @@ describe("database client", () => {
   });
 
   it("reuses one client within a request", () => {
-    requestState.current = new Request("https://vibedeveloper.id/");
+    requestState.current = new Request("https://jogjavibecode.my.id/");
     expect(getDb()).toBe(getDb());
     expect(postgres).toHaveBeenCalledTimes(1);
   });
 
   it("never shares a client between requests", () => {
-    requestState.current = new Request("https://vibedeveloper.id/a");
+    requestState.current = new Request("https://jogjavibecode.my.id/a");
     const first = getDb();
-    requestState.current = new Request("https://vibedeveloper.id/b");
+    requestState.current = new Request("https://jogjavibecode.my.id/b");
     const second = getDb();
     expect(second).not.toBe(first);
     expect(postgres).toHaveBeenCalledTimes(2);
@@ -107,9 +107,9 @@ describe("database client", () => {
 
   it("shares one client across requests in local Node dev (no Hyperdrive)", () => {
     setEnv(undefined);
-    requestState.current = new Request("https://vibedeveloper.id/a");
+    requestState.current = new Request("https://jogjavibecode.my.id/a");
     const first = getDb();
-    requestState.current = new Request("https://vibedeveloper.id/b");
+    requestState.current = new Request("https://jogjavibecode.my.id/b");
     const second = getDb();
     expect(second).toBe(first);
     expect(postgres).toHaveBeenCalledWith(FALLBACK_URL, expect.anything());
@@ -119,9 +119,9 @@ describe("database client", () => {
     setEnv(undefined);
     vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     try {
-      requestState.current = new Request("https://vibedeveloper.id/a");
+      requestState.current = new Request("https://jogjavibecode.my.id/a");
       const first = getDb();
-      requestState.current = new Request("https://vibedeveloper.id/b");
+      requestState.current = new Request("https://jogjavibecode.my.id/b");
       expect(getDb()).not.toBe(first);
     } finally {
       vi.unstubAllGlobals();

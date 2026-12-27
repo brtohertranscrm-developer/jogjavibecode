@@ -12,6 +12,7 @@ import CommentsPage from "@/app/(admin)/dashboard/boards/comments/page";
 import EventsApproval from "@/app/(admin)/dashboard/boards/events-approval/page";
 import Overview from "@/app/(admin)/dashboard/boards/overview";
 import ProjectsPage from "@/app/(admin)/dashboard/boards/projects/page";
+import ResourcesApprovalPage from "@/app/(admin)/dashboard/boards/resources-approval/page";
 import TestimonialsPage from "@/app/(admin)/dashboard/boards/testimonials/page";
 import UsersPage from "@/app/(admin)/dashboard/boards/users/page";
 import VideosPage from "@/app/(admin)/dashboard/boards/videos/page";
@@ -35,6 +36,7 @@ const TAB_TITLES: Record<DashboardTabValue, string> = {
   overview: "Overview",
   analytics: "Analytics",
   "events-approval": "Events",
+  "resources-approval": "Resources",
   testimonials: "Testimonials",
   projects: "Projects",
   blog: "Blog",
@@ -55,6 +57,13 @@ function DashboardTabPanel({ boardData }: { boardData: DashboardBoardData }) {
     case "events-approval":
       return (
         <EventsApproval error={boardData.error} events={boardData.events} />
+      );
+    case "resources-approval":
+      return (
+        <ResourcesApprovalPage
+          error={boardData.error}
+          resources={boardData.resources}
+        />
       );
     case "testimonials":
       return (

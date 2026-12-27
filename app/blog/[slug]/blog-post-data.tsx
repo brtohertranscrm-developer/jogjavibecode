@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, Clock, Eye } from "lucide-react";
+import { Calendar, Clock, Eye, Quote } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BlogViewTracker } from "@/components/blog/blog-view-tracker";
+import { PostReactionBar } from "@/components/blog/post-reaction-bar";
 import { PageBreadcrumbs } from "@/components/seo/page-breadcrumbs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +15,10 @@ import { useLocale } from "@/hooks/use-locale";
 import type { getComments } from "@/lib/actions/comments";
 import { formatDisplayDate } from "@/lib/date-format";
 import type { PublishedPostDetail } from "@/lib/server/blog-public";
+import type {
+  PostReactionSummary,
+  QuotedPostSummary,
+} from "@/lib/server/post-reactions-public";
 
 type InitialComments = Awaited<ReturnType<typeof getComments>>["comments"];
 
@@ -64,7 +69,10 @@ export interface BlogPostDataProps {
   /** Post body as sanitized HTML, rendered on the server (see blog.$slug.tsx). */
   contentHtml: string;
   initialComments: InitialComments;
+  initialReactions: PostReactionSummary;
   post: Omit<PublishedPostDetail, "content">;
+  quotedPost: QuotedPostSummary | null;
+  responses: QuotedPostSummary[];
   viewCount: number;
 }
 
@@ -73,8 +81,12 @@ export default function BlogPostData({
   contentHtml,
   viewCount,
   initialComments,
+  initialReactions,
+  quotedPost,
+  responses,
 }: BlogPostDataProps) {
   const { t } = useTranslation("common");
+  const { t: tArticle } = useTranslation("blogArticle");
   const locale = useLocale();
   const currentUser = useCurrentUser();
   const isLoggedIn = Boolean(currentUser);
@@ -206,6 +218,30 @@ export default function BlogPostData({
           </header>
 
           <div className="mx-auto max-w-4xl px-4 py-12 md:px-8">
+            {quotedPost ? (
+              <blockquote className="border-primary/50 bg-secondary/40 mb-8 space-y-1.5 rounded-r-lg border-l-2 p-4">
+                <p className="text-primary flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
+                  <Quote className="size-3.5" />
+                  {tArticle("inResponseTo")}
+                </p>
+                <Link
+                  className="text-foreground hover:text-primary block text-lg font-semibold transition-colors"
+                  params={{ slug: quotedPost.slug }}
+                  to="/blog/$slug"
+                >
+                  {quotedPost.title}
+                </Link>
+                {quotedPost.excerpt ? (
+                  <p className="text-muted-foreground line-clamp-2 text-sm">
+                    {quotedPost.excerpt}
+                  </p>
+                ) : null}
+                <p className="text-muted-foreground text-xs">
+                  {quotedPost.authorName}
+                </p>
+              </blockquote>
+            ) : null}
+
             {post.excerpt ? (
               <p className="text-muted-foreground mb-8 text-xl italic">
                 {post.excerpt}
@@ -218,6 +254,43 @@ export default function BlogPostData({
                 dangerouslySetInnerHTML={{ __html: contentHtml }}
               />
             </div>
+
+            <PostReactionBar
+              initialSummary={initialReactions}
+              isLoggedIn={isLoggedIn}
+              key={`reactions-${post.id}`}
+              postId={post.id}
+              postSlug={post.slug}
+            />
+
+            {responses.length > 0 ? (
+              <section className="mt-10 space-y-3">
+                <h2 className="text-foreground text-lg font-semibold">
+                  {tArticle("responsesTitle", { count: responses.length })}
+                </h2>
+                <ul className="border-border divide-border divide-y border-y">
+                  {responses.map((item) => (
+                    <li className="space-y-1 py-3" key={item.id}>
+                      <Link
+                        className="text-foreground hover:text-primary block font-medium transition-colors"
+                        params={{ slug: item.slug }}
+                        to="/blog/$slug"
+                      >
+                        {item.title}
+                      </Link>
+                      {item.excerpt ? (
+                        <p className="text-muted-foreground line-clamp-2 text-sm">
+                          {item.excerpt}
+                        </p>
+                      ) : null}
+                      <p className="text-muted-foreground text-xs">
+                        {item.authorName}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             {post.author ? (
               <BlogAuthorBio

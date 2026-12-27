@@ -47,7 +47,7 @@ export const Route = createFileRoute("/$username")({
     ).slice(0, 160);
 
     return publicPageHead({
-      title: `${name} (@${user.username}) | VibeDev ID`,
+      title: `${name} (@${user.username}) | VibeCodeJogja`,
       description,
       path: `/${user.username}`,
       image: user.avatar_url,

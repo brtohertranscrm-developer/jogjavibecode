@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { previewTrustedOrigins } from "@/lib/auth/trusted-origins";
 
-const SUFFIX = "-vibedevid.faizintifada.workers.dev";
+const SUFFIX = "-jogjavibecode.example.workers.dev";
 
 function post(url: string) {
   return new Request(url, { method: "POST" });
@@ -25,14 +25,17 @@ describe("previewTrustedOrigins", () => {
 
   it("adds nothing on the production host", () => {
     expect(
-      previewTrustedOrigins(post("https://vibedeveloper.id/api/auth/x"), SUFFIX)
+      previewTrustedOrigins(
+        post("https://jogjavibecode.my.id/api/auth/x"),
+        SUFFIX
+      )
     ).toEqual([]);
   });
 
   it("adds nothing for other workers or look-alike hosts", () => {
     for (const url of [
-      "https://other.faizintifada.workers.dev/x",
-      "https://vibedevid.faizintifada.workers.dev.evil.com/x",
+      "https://other.example.workers.dev/x",
+      "https://jogjavibecode.example.workers.dev.evil.com/x",
       `https://a.b${SUFFIX}/x`,
       `http://fix${SUFFIX}/x`,
       `https://${SUFFIX.slice(1)}/x`,

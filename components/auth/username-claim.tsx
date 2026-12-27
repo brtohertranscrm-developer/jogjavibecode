@@ -59,7 +59,7 @@ function useMessage(
       return {
         tone: "success",
         text: t("username.available", {
-          url: `vibedeveloper.id/${state.username}`,
+          url: `jogjavibecode.my.id/${state.username}`,
         }),
       };
     case "taken":

@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 
-const siteUrl = process.env.DEPLOY_SITE_URL ?? "https://vibedeveloper.id";
+const siteUrl = process.env.DEPLOY_SITE_URL ?? "https://jogjavibecode.my.id";
 const checkOnly =
   process.argv.includes("--check") || process.argv.includes("--dry-run");
 

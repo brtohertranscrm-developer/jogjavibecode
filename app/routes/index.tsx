@@ -8,6 +8,7 @@ import { getDb } from "@/lib/db";
 import { vibeVideos } from "@/lib/db/schema";
 import { parseSortParam } from "@/lib/routes/helpers";
 import { staticPageHead } from "@/lib/seo/page-meta";
+import { fetchHomeCommunityData } from "@/lib/server/home-community";
 import { loadHomeProjects } from "@/lib/server/home-projects";
 import {
   getCachedJson,
@@ -107,13 +108,19 @@ const loadHomeData = createServerFn({ method: "GET" })
       }
     );
 
-    const [categories, initialVibeVideos, initialTestimonials, projectResult] =
-      await Promise.all([
-        categoriesPromise,
-        getVibeVideos(),
-        getApprovedTestimonials(),
-        projectsPromise,
-      ]);
+    const [
+      categories,
+      initialVibeVideos,
+      initialTestimonials,
+      projectResult,
+      communityData,
+    ] = await Promise.all([
+      categoriesPromise,
+      getVibeVideos(),
+      getApprovedTestimonials(),
+      projectsPromise,
+      fetchHomeCommunityData(),
+    ]);
 
     const categoryOptions: ProjectFilterOption[] = (categories ?? []).map(
       (category) => ({
@@ -131,6 +138,7 @@ const loadHomeData = createServerFn({ method: "GET" })
       initialSort,
       initialVibeVideos,
       initialTestimonials,
+      communityData,
     };
   });
 

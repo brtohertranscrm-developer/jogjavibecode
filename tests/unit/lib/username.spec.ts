@@ -90,7 +90,7 @@ describe("availabilityReason", () => {
 
 describe("validateUsername with system names", () => {
   it("rejects reserved system names", () => {
-    for (const name of ["support", "Moderator", "signup", "vibedevid"]) {
+    for (const name of ["support", "Moderator", "signup", "jogjavibecode"]) {
       expect(validateUsername(name)).toEqual({ ok: false, error: "reserved" });
     }
   });

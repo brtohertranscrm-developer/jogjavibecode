@@ -23,7 +23,17 @@ export function ogLocale(locale: string | undefined): "id_ID" | "en_US" {
   return locale === "en" ? "en_US" : "id_ID";
 }
 
-type StaticPage = "home" | "projects" | "blog" | "events" | "privacy" | "terms";
+type StaticPage =
+  | "home"
+  | "projects"
+  | "blog"
+  | "events"
+  | "resources"
+  | "members"
+  | "about"
+  | "codeOfConduct"
+  | "privacy"
+  | "terms";
 
 /** `publicPageHead` for a page whose title and description live in `metadata.pages`. */
 export function staticPageHead(

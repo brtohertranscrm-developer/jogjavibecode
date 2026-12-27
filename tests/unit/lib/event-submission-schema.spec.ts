@@ -8,7 +8,7 @@ const valid = {
   locationType: "offline",
   locationDetail: "Jakarta",
   description: "Hands-on workshop",
-  organizer: "VibeDev ID",
+  organizer: "VibeCodeJogja",
   registrationUrl: "https://example.com/register",
   coverImage: "https://utfs.io/f/cover.webp",
   category: "workshop",

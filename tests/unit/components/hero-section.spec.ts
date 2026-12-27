@@ -109,7 +109,7 @@ describe("HeroSection", () => {
     expect(screen.getByText("Today").tagName).toBe("SPAN");
   });
 
-  it("links the announcement banner to the WhatsApp community", () => {
+  it("links the announcement banner to the community page", () => {
     render(
       React.createElement(HeroSection, {
         joinHref: "https://example.com/join",
@@ -119,20 +119,20 @@ describe("HeroSection", () => {
 
     expect(screen.getByText("Announcement").closest("a")).toHaveAttribute(
       "href",
-      "https://wa.vibedeveloper.id"
+      "https://jogjavibecode.my.id/about"
     );
   });
 
   it("links Join Community to the given join href", () => {
     render(
       React.createElement(HeroSection, {
-        joinHref: "https://wa.vibedeveloper.id",
+        joinHref: "https://jogjavibecode.my.id/about",
         handleViewShowcase: vi.fn(),
       })
     );
 
     expect(
       screen.getByRole("link", { name: JOIN_COMMUNITY_RE })
-    ).toHaveAttribute("href", "https://wa.vibedeveloper.id");
+    ).toHaveAttribute("href", "https://jogjavibecode.my.id/about");
   });
 });

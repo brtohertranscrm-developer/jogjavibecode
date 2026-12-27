@@ -15,7 +15,16 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { ORIGIN_BADGES, ROLE_TAGS } from "@/lib/taxonomy";
 import { uploadErrorMessage } from "@/lib/upload-error";
 import { useUploadThing } from "@/lib/uploadthing-client";
 import { USERNAME_MAX_LENGTH, validateUsername } from "@/lib/username";
@@ -45,6 +54,9 @@ interface ProfileEditFormData {
   github_url: string;
   instagram_url: string;
   location: string;
+  open_to_collab?: boolean;
+  origin_badge?: string | null;
+  role_tags?: string[];
   threads_url: string;
   username: string;
   website: string;
@@ -58,6 +70,9 @@ interface ProfileEditDialogProps {
     avatar: string;
     bio: string;
     location?: string;
+    origin_badge?: string | null;
+    role_tags?: string[];
+    open_to_collab?: boolean;
     website?: string;
     github_url?: string;
     x_url?: string;
@@ -112,14 +127,32 @@ function ProfileEditForm({
   onCancel: () => void;
   saving: boolean;
 }) {
+  const { t: tProfile } = useTranslation("profile");
   const originalUsername = defaultValues?.username || "";
   // Controlled: the uploader writes the avatar, and the username is
   // lowercased and re-checked as the user types.
   const [avatar, setAvatar] = useState(defaultValues?.avatar || "");
   const [username, setUsername] = useState(originalUsername);
   const [usernameError, setUsernameError] = useState<string | null>(null);
+  const [originBadge, setOriginBadge] = useState(
+    defaultValues?.origin_badge || "none"
+  );
+  const [roleTags, setRoleTags] = useState<string[]>(
+    defaultValues?.role_tags ?? []
+  );
+  const [openToCollab, setOpenToCollab] = useState(
+    defaultValues?.open_to_collab ?? false
+  );
   const [uploaderOpen, setUploaderOpen] = useState(false);
   const usernameRef = useRef<HTMLInputElement>(null);
+
+  const toggleRoleTag = (value: string) => {
+    setRoleTags((prev) =>
+      prev.includes(value)
+        ? prev.filter((item) => item !== value)
+        : [...prev, value]
+    );
+  };
 
   const { startUpload, isUploading } = useUploadThing("avatarUploader", {
     onUploadError: (error) => {
@@ -155,6 +188,9 @@ function ProfileEditForm({
       username,
       bio: formString(form, "bio"),
       location: formString(form, "location"),
+      origin_badge: originBadge === "none" ? null : originBadge,
+      role_tags: roleTags,
+      open_to_collab: openToCollab,
       website: formString(form, "website"),
       github_url: formString(form, "github_url"),
       x_url: formString(form, "x_url"),
@@ -292,6 +328,74 @@ function ProfileEditForm({
           placeholder="A short description about you..."
           rows={3}
         />
+      </div>
+
+      <div className="grid gap-4">
+        <div className="grid gap-2">
+          <Label
+            className="text-foreground text-sm"
+            htmlFor="profile-origin-badge"
+          >
+            {tProfile("originBadgeLabel")}
+          </Label>
+          <Select onValueChange={setOriginBadge} value={originBadge}>
+            <SelectTrigger className="w-full" id="profile-origin-badge">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">
+                {tProfile("originBadgeNone")}
+              </SelectItem>
+              {ORIGIN_BADGES.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {tProfile(`origins.${item.value}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="grid gap-2">
+          <p className="text-foreground text-sm leading-none font-medium select-none">
+            {tProfile("roleTagsLabel")}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {ROLE_TAGS.map((item) => {
+              const active = roleTags.includes(item.value);
+              return (
+                <Button
+                  aria-pressed={active}
+                  key={item.value}
+                  onClick={() => toggleRoleTag(item.value)}
+                  size="sm"
+                  type="button"
+                  variant={active ? "default" : "outline"}
+                >
+                  {tProfile(`roles.${item.value}`)}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="border-border flex items-center justify-between gap-4 rounded-lg border p-3">
+          <div className="space-y-0.5">
+            <Label
+              className="text-foreground text-sm"
+              htmlFor="open-to-collab-switch"
+            >
+              {tProfile("openToCollabLabel")}
+            </Label>
+            <p className="text-muted-foreground text-xs">
+              {tProfile("openToCollabHint")}
+            </p>
+          </div>
+          <Switch
+            checked={openToCollab}
+            id="open-to-collab-switch"
+            onCheckedChange={setOpenToCollab}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4">

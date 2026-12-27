@@ -2,7 +2,7 @@ export type GitHubImportErrorCode =
   "notFound" | "rateLimited" | "invalidUrl" | "failed";
 
 /** GitHub's REST API rejects requests without a User-Agent (403), and Workers fetch sends none. */
-export const GITHUB_USER_AGENT = "vibedevid-github-import";
+export const GITHUB_USER_AGENT = "jogjavibecode-github-import";
 
 export function githubApiHeaders(token?: string): Record<string, string> {
   const headers: Record<string, string> = {

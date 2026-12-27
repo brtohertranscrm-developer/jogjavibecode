@@ -1,6 +1,6 @@
 /**
  * Cloudflare preview URLs of this worker look like
- * `https://<branch-or-version>-vibedevid.<account>.workers.dev`. They share the
+ * `https://<branch-or-version>-jogjavibecode.<account>.workers.dev`. They share the
  * production vars, so BETTER_AUTH_URL still points at the production host and
  * Better Auth rejects the preview's own Origin (INVALID_ORIGIN).
  *

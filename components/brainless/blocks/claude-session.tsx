@@ -15,7 +15,7 @@ import { ClaudePrompt } from "@/components/brainless/claude/claude-prompt";
 export function ClaudeSession() {
   return (
     <div className="space-y-3 font-mono text-[13px] leading-[1.6] text-[#c0caf5]">
-      <ClaudeHeader cwd="~/dev/vibedevid" />
+      <ClaudeHeader cwd="~/dev/jogjavibecode" />
 
       <div style={{ color: "#e0af68" }}>
         <span aria-hidden>⚠ </span>3 MCP servers need authentication · run /mcp

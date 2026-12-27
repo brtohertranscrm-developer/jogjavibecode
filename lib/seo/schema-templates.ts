@@ -20,7 +20,7 @@ import type { ProjectDetail } from "@/lib/server/project-public";
 import type { EventDto } from "@/types/domain";
 
 function siteLogoUrl(): string {
-  return absoluteUrl("/vibedevid_final_black.svg");
+  return absoluteUrl("/default-favicon.svg");
 }
 
 /**
@@ -33,7 +33,7 @@ export function blogPostingSchema(
 ) {
   const url = absoluteUrl(`/blog/${slug}`);
   const { author } = post;
-  const authorName = author?.display_name || "VibeDev ID";
+  const authorName = author?.display_name || "VibeCodeJogja";
   const image = post.cover_image || undefined;
   const keywords = post.tags
     .map((t) => t.post_tags?.name)
@@ -58,7 +58,7 @@ export function blogPostingSchema(
     },
     publisher: {
       "@type": "Organization",
-      name: "VibeDev ID",
+      name: "VibeCodeJogja",
       logo: {
         "@type": "ImageObject",
         url: siteLogoUrl(),

@@ -45,9 +45,26 @@ function initI18n() {
   });
 }
 
-export const i18nInit: Promise<unknown> = i18n.isInitialized
-  ? Promise.resolve()
-  : initI18n();
+function syncLocaleBundles() {
+  const bundles = {
+    id: buildLocaleResources(id),
+    en: buildLocaleResources(en),
+  };
+  for (const [lng, namespaces] of Object.entries(bundles)) {
+    for (const [ns, bundle] of Object.entries(namespaces)) {
+      i18n.addResourceBundle(lng, ns, bundle, true, true);
+    }
+  }
+}
+
+export const i18nInit: Promise<unknown> = (() => {
+  if (i18n.isInitialized) {
+    // Keep the singleton in sync when Vite SSR reloads message JSON files.
+    syncLocaleBundles();
+    return Promise.resolve();
+  }
+  return initI18n();
+})();
 
 /**
  * Apply a locale to the shared i18n instance. Bundled resources make

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
@@ -65,21 +66,11 @@ export function AuthCard({
 
 export function AuthLogo() {
   return (
-    <div aria-hidden="true" className="mb-5">
-      <img
-        alt=""
-        className="block h-auto w-7 dark:hidden"
-        height={28}
-        src="/V_vibedevid_black.svg"
-        width={28}
-      />
-      <img
-        alt=""
-        className="hidden h-auto w-7 dark:block"
-        height={28}
-        src="/V_vibedevid_white.svg"
-        width={28}
-      />
+    <div
+      aria-hidden="true"
+      className="bg-primary text-primary-foreground mb-5 inline-flex size-9 items-center justify-center rounded-lg"
+    >
+      <Logo height={22} width={22} />
     </div>
   );
 }

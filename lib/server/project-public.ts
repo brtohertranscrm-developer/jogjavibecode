@@ -351,7 +351,7 @@ export async function fetchProjectPage(options: {
         name: row.authorDisplayName || "Unknown",
         username: row.authorUsername || "unknown",
         role: row.authorRole ?? null,
-        avatar: row.authorAvatarUrl || "/vibedev-guest-avatar.png",
+        avatar: row.authorAvatarUrl || "/placeholder-user.jpg",
       },
       url: row.websiteUrl || undefined,
       category: categoryDisplayName,

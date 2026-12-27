@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "vibedevid",
+  "name": "jogjavibecode",
   "main": ".output/server/index.mjs",
   // Nitro already bundles the server. Upload its modules as-is (Nitro's own default for
   // cloudflare_module). Re-bundling with esbuild added `__name()` wrappers to functions,
@@ -13,19 +13,9 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
-  // Postgres 17 on the VPS (db.vibedeveloper.id, behind Cloudflare Tunnel + Access), via Hyperdrive.
-  // Hyperdrive config with caching disabled (reads must see writes immediately).
-  // Local dev (`bun run dev`) and scripts use DATABASE_URL. Under `wrangler dev`, set
-  // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
-  "hyperdrive": [
-    {
-      "binding": "HYPERDRIVE",
-      "id": "0bdd0350694b41589bbe89fa801db883"
-    }
-  ],
-  // Run the Worker next to the DB (VPS in Jakarta) instead of at the visitor's edge colo.
-  // Each request makes several serial DB round trips; Indonesian traffic was landing in
-  // SJC/MRS/CDG, ~200 ms per round trip. Revert by deleting this block.
+  // Recommended easy & free production DB: Neon Postgres or Supabase Postgres.
+  // Set DATABASE_URL as a Worker secret (`bunx wrangler secret put DATABASE_URL`),
+  // or attach your own Cloudflare Hyperdrive binding later if desired.
   "placement": {
     "region": "gcp:asia-southeast2"
   },
@@ -34,10 +24,6 @@
     "head_sampling_rate": 1
   },
   "vars": {
-    "EMAIL_FROM": "noreply@vibedeveloper.id",
-    // NEW_ACCOUNT_ALLOWED_EMAILS is a Worker secret (scripts/sync-wrangler-secrets.ts),
-    // so personal addresses stay out of the repo.
-    // Preview URLs of this worker (<branch>-vibedevid...) trust their own origin for auth.
-    "AUTH_PREVIEW_HOST_SUFFIX": "-vibedevid.faizintifada.workers.dev"
+    "EMAIL_FROM": "noreply@jogjavibecode.my.id"
   }
 }

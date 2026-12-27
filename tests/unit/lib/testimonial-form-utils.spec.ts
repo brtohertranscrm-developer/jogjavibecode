@@ -8,7 +8,7 @@ import {
 const validFields = {
   fullName: "Rizki Pratama",
   role: "Frontend Developer, Tokopedia",
-  body: "VibeDev ID ngubah cara gue belajar coding bareng komunitas.",
+  body: "VibeCodeJogja ngubah cara gue belajar coding bareng komunitas.",
 };
 
 describe("validateTestimonialFields", () => {

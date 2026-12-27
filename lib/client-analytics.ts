@@ -33,7 +33,7 @@ function generateSessionId(): string {
  * Sessions expire after 30 minutes of inactivity
  */
 function getOrCreateSession(): ViewSession {
-  const SESSION_KEY = "vibedev_session";
+  const SESSION_KEY = "vcj_session";
   const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes in milliseconds
 
   try {

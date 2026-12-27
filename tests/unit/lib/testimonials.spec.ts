@@ -38,7 +38,7 @@ const validAvatar = makeFile(PNG_BYTES, "image/png", "avatar.png");
 const validInput = {
   fullName: "Rizki Pratama",
   role: "Frontend Developer, Tokopedia",
-  body: "VibeDev ID ngubah cara gue belajar coding bareng komunitas.",
+  body: "VibeCodeJogja ngubah cara gue belajar coding bareng komunitas.",
   honeypot: "",
   avatar: validAvatar,
   ipHash: "abc123",

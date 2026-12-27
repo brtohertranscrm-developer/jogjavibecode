@@ -1,17 +1,17 @@
 import { serialize } from "cookie-es";
 import { LOCALE_COOKIE_MAX_AGE, LOCALE_COOKIE_NAME } from "@/lib/locale";
 
-const DEFAULT_PRODUCTION_SITE_URL = "https://vibedeveloper.id";
+const DEFAULT_PRODUCTION_SITE_URL = "https://jogjavibecode.my.id";
 const DEFAULT_DEVELOPMENT_SITE_URL = "http://localhost:3000";
 const URL_SCHEME_PATTERN = /^[a-zA-Z][a-zA-Z0-9+.-]*:/u;
 const TRAILING_DOTS_PATTERN = /\.+$/u;
 const TRAILING_SLASH_PATTERN = /\/$/u;
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
-/** Apex host Google should index. No `www`, no legacy `vibedevid.com`. */
-const CANONICAL_SITE_HOST = "vibedeveloper.id";
+/** Apex host Google should index. No `www`. */
+const CANONICAL_SITE_HOST = "jogjavibecode.my.id";
 export const CANONICAL_SITE_ORIGIN = `https://${CANONICAL_SITE_HOST}`;
-export const JOIN_COMMUNITY_URL = "https://wa.vibedeveloper.id";
+export const JOIN_COMMUNITY_URL = "https://jogjavibecode.my.id/about";
 
 /**
  * Hosts that serve (or used to serve) the same site. Requests to these hosts
@@ -19,11 +19,7 @@ export const JOIN_COMMUNITY_URL = "https://wa.vibedeveloper.id";
  * `getSiteUrl()` also rewrites them so robots, sitemap, and canonical tags stay
  * on the apex even if an env var still holds the old domain.
  */
-const SITE_HOST_ALIASES = new Set([
-  "www.vibedeveloper.id",
-  "vibedevid.com",
-  "www.vibedevid.com",
-]);
+const SITE_HOST_ALIASES = new Set(["www.jogjavibecode.my.id"]);
 
 type EnvRecord = Record<string, string | undefined>;
 
@@ -71,7 +67,7 @@ function normalizeUrl(input: string | undefined | null): URL | null {
   }
 }
 
-/** Lowercase host and strip a DNS trailing-dot FQDN (`vibedevid.com.`). */
+/** Lowercase host and strip a DNS trailing-dot FQDN (`jogjavibecode.my.id.`). */
 export function normalizeHostname(hostname: string): string {
   return hostname.trim().toLowerCase().replace(TRAILING_DOTS_PATTERN, "");
 }
@@ -232,7 +228,7 @@ function getIndexableRedirect(request: Request): IndexableRedirect | null {
 }
 
 /**
- * Redirect alias hosts (`www`, legacy `vibedevid.com`) and public path aliases
+ * Redirect alias hosts (`www`) and public path aliases
  * to the canonical URL. GET/HEAD use 301; other methods use 308 so POST bodies
  * stay intact. Runs for every path, including `/robots.txt` and `/sitemap.xml`.
  */

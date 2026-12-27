@@ -134,7 +134,7 @@ export function ProminentLikeButton({
             <AlertDialogTitle>Masuk untuk Memberi Like</AlertDialogTitle>
             <AlertDialogDescription>
               Kamu harus masuk untuk memberi like pada project ini. Yuk, gabung
-              ke VibeDev community!
+              ke VibeCodeJogja community!
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

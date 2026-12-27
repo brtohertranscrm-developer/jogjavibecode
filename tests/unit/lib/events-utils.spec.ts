@@ -3,6 +3,7 @@ import {
   applyFilters,
   formatEventDateRange,
   formatEventTime,
+  formatEventWibUtc,
 } from "@/lib/events-utils";
 import type { AIEvent } from "@/types/events";
 
@@ -15,7 +16,7 @@ function makeEvent(
     locationType: "offline",
     locationDetail: "Jakarta",
     description: "Community event",
-    organizer: "VibeDev ID",
+    organizer: "VibeCodeJogja",
     registrationUrl: "https://example.com/register",
     coverImage: "",
     category: "workshop",
@@ -147,5 +148,17 @@ describe("formatEventTime", () => {
 
   it("shows text that is not a clock time as it is", () => {
     expect(formatEventTime(" TBA ")).toBe("TBA");
+  });
+});
+
+describe("formatEventWibUtc", () => {
+  it("formats WIB and UTC side by side", () => {
+    expect(formatEventWibUtc("2030-01-15", "19:00:00")).toBe(
+      "19:00 WIB · 12:00 UTC"
+    );
+  });
+
+  it("falls back when date or time cannot be parsed", () => {
+    expect(formatEventWibUtc("invalid", "TBA")).toBe("TBA");
   });
 });

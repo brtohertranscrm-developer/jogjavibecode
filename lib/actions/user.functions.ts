@@ -11,6 +11,12 @@ const updateProfileSchema = z.object({
     bio: z.string(),
     avatar_url: z.string(),
     location: z.string(),
+    origin_badge: z
+      .enum(["jogja_local", "jogja_diaspora", "global_member"])
+      .nullable()
+      .optional(),
+    role_tags: z.array(z.string().trim().min(1).max(40)).max(6).optional(),
+    open_to_collab: z.boolean().optional(),
     website: z.string(),
     github_url: z.string(),
     x_url: z.string(),

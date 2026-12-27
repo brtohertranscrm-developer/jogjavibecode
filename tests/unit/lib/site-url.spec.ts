@@ -33,19 +33,19 @@ afterEach(() => {
 });
 
 describe("getSiteUrl", () => {
-  it("rewrites the legacy domain and www to the canonical apex", () => {
-    vi.stubEnv("SITE_URL", "https://vibedevid.com/");
+  it("rewrites www to the canonical apex", () => {
+    vi.stubEnv("SITE_URL", "https://www.jogjavibecode.my.id/");
     expect(getSiteUrl()).toBe(CANONICAL_SITE_ORIGIN);
 
-    vi.stubEnv("SITE_URL", "https://www.vibedeveloper.id");
+    vi.stubEnv("SITE_URL", "https://www.jogjavibecode.my.id");
     expect(getSiteUrl()).toBe(CANONICAL_SITE_ORIGIN);
   });
 
   it("strips a DNS trailing-dot FQDN before rewriting the origin", () => {
-    vi.stubEnv("SITE_URL", "https://vibedevid.com.");
+    vi.stubEnv("SITE_URL", "https://www.jogjavibecode.my.id.");
     expect(getSiteUrl()).toBe(CANONICAL_SITE_ORIGIN);
 
-    vi.stubEnv("SITE_URL", "https://vibedeveloper.id.");
+    vi.stubEnv("SITE_URL", "https://jogjavibecode.my.id.");
     expect(getSiteUrl()).toBe(CANONICAL_SITE_ORIGIN);
   });
 
@@ -53,7 +53,7 @@ describe("getSiteUrl", () => {
     vi.stubEnv("SITE_URL", "");
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
     (globalThis as { __env__?: Record<string, string> }).__env__ = {
-      SITE_URL: "https://www.vibedevid.com",
+      SITE_URL: "https://www.jogjavibecode.my.id",
     };
 
     expect(getSiteUrl()).toBe(CANONICAL_SITE_ORIGIN);
@@ -80,7 +80,7 @@ describe("getSiteUrl", () => {
 
 describe("absoluteUrl", () => {
   it("builds a path on the canonical origin", () => {
-    vi.stubEnv("SITE_URL", "https://vibedevid.com");
+    vi.stubEnv("SITE_URL", "https://www.jogjavibecode.my.id");
     expect(absoluteUrl("/blog/hello")).toBe(
       `${CANONICAL_SITE_ORIGIN}/blog/hello`
     );
@@ -90,7 +90,7 @@ describe("absoluteUrl", () => {
 describe("canonicalHostRedirectResponse", () => {
   it("301s alias hosts to the same path on the apex", () => {
     const request = new Request(
-      "https://www.vibedeveloper.id/blog/hello?ref=nav"
+      "https://www.jogjavibecode.my.id/blog/hello?ref=nav"
     );
     expect(redirectLocation(request)).toBe(
       `${CANONICAL_SITE_ORIGIN}/blog/hello?ref=nav`
@@ -99,7 +99,7 @@ describe("canonicalHostRedirectResponse", () => {
 
   it("uses the Host header when the request URL host differs", () => {
     const request = new Request("https://example.workers.dev/robots.txt", {
-      headers: { host: "vibedevid.com" },
+      headers: { host: "www.jogjavibecode.my.id" },
     });
     expect(redirectLocation(request)).toBe(
       `${CANONICAL_SITE_ORIGIN}/robots.txt`
@@ -108,7 +108,7 @@ describe("canonicalHostRedirectResponse", () => {
 
   it("does not redirect the canonical host or localhost", () => {
     expect(
-      redirectLocation(new Request("https://vibedeveloper.id/blog"))
+      redirectLocation(new Request("https://jogjavibecode.my.id/blog"))
     ).toBeNull();
     expect(redirectLocation(new Request("http://localhost:3000/"))).toBeNull();
   });
@@ -116,41 +116,41 @@ describe("canonicalHostRedirectResponse", () => {
   it("collapses host, locale prefix, trailing slash, and path aliases into one hop", () => {
     expect(
       redirectLocation(
-        new Request("https://www.vibedeveloper.id/en/calendar/?ref=nav")
+        new Request("https://www.jogjavibecode.my.id/en/calendar/?ref=nav")
       )
     ).toBe(`${CANONICAL_SITE_ORIGIN}/event/list?ref=nav`);
     expect(
-      redirectLocation(new Request("https://vibedeveloper.id/blog/"))
+      redirectLocation(new Request("https://jogjavibecode.my.id/blog/"))
     ).toBe(`${CANONICAL_SITE_ORIGIN}/blog`);
     expect(
-      redirectLocation(new Request("https://vibedeveloper.id/terms"))
+      redirectLocation(new Request("https://jogjavibecode.my.id/terms"))
     ).toBe(`${CANONICAL_SITE_ORIGIN}/terms-of-service`);
     expect(
-      redirectLocation(new Request("https://vibedevid.com/en/blog/"))
+      redirectLocation(new Request("https://www.jogjavibecode.my.id/en/blog/"))
     ).toBe(`${CANONICAL_SITE_ORIGIN}/blog`);
     expect(
       redirectLocation(
-        new Request("https://vibedeveloper.id/api/auth/sign-in/")
+        new Request("https://jogjavibecode.my.id/api/auth/sign-in/")
       )
     ).toBeNull();
   });
 
   it("uses a temporary redirect and a private cache header when the only change is /en", () => {
     const response = canonicalHostRedirectResponse(
-      new Request("https://vibedeveloper.id/en/blog?ref=nav")
+      new Request("https://jogjavibecode.my.id/en/blog?ref=nav")
     );
     expect(response?.status).toBe(302);
     expect(response?.headers.get("Location")).toBe(
       `${CANONICAL_SITE_ORIGIN}/blog?ref=nav`
     );
     expect(response?.headers.get("Cache-Control")).toBe("private, no-store");
-    expect(response?.headers.get("set-cookie")).toContain("vibedev_locale=en");
+    expect(response?.headers.get("set-cookie")).toContain("vcj_locale=en");
     expect(response?.headers.get("Cache-Control")).not.toContain("public");
   });
 
   it("keeps a public 301 for a trailing slash and does not set a cookie", () => {
     const response = canonicalHostRedirectResponse(
-      new Request("https://vibedeveloper.id/blog/")
+      new Request("https://jogjavibecode.my.id/blog/")
     );
     expect(response?.status).toBe(301);
     expect(response?.headers.get("Location")).toBe(
@@ -162,19 +162,19 @@ describe("canonicalHostRedirectResponse", () => {
 
   it("uses 301 without a public cache when /en is combined with another canonical change", () => {
     const response = canonicalHostRedirectResponse(
-      new Request("https://www.vibedeveloper.id/en/calendar/?ref=nav")
+      new Request("https://www.jogjavibecode.my.id/en/calendar/?ref=nav")
     );
     expect(response?.status).toBe(301);
     expect(response?.headers.get("Location")).toBe(
       `${CANONICAL_SITE_ORIGIN}/event/list?ref=nav`
     );
     expect(response?.headers.get("Cache-Control")).toBe("private, no-store");
-    expect(response?.headers.get("set-cookie")).toContain("vibedev_locale=en");
+    expect(response?.headers.get("set-cookie")).toContain("vcj_locale=en");
   });
 
   it("returns a 301 response for GET and HEAD on alias hosts", () => {
     const getResponse = canonicalHostRedirectResponse(
-      new Request("https://vibedevid.com/sitemap.xml")
+      new Request("https://www.jogjavibecode.my.id/sitemap.xml")
     );
     expect(getResponse?.status).toBe(301);
     expect(getResponse?.headers.get("Location")).toBe(
@@ -182,7 +182,7 @@ describe("canonicalHostRedirectResponse", () => {
     );
 
     const headResponse = canonicalHostRedirectResponse(
-      new Request("https://www.vibedeveloper.id/sitemap.xml", {
+      new Request("https://www.jogjavibecode.my.id/sitemap.xml", {
         method: "HEAD",
       })
     );
@@ -194,7 +194,9 @@ describe("canonicalHostRedirectResponse", () => {
 
   it("returns a 308 response for POST on alias hosts so the method is preserved", () => {
     const response = canonicalHostRedirectResponse(
-      new Request("https://vibedevid.com/api/auth/sign-in", { method: "POST" })
+      new Request("https://www.jogjavibecode.my.id/api/auth/sign-in", {
+        method: "POST",
+      })
     );
     expect(response?.status).toBe(308);
     expect(response?.headers.get("Location")).toBe(
@@ -203,25 +205,25 @@ describe("canonicalHostRedirectResponse", () => {
   });
 
   it("redirects DNS trailing-dot alias and canonical hosts", () => {
-    expect(redirectLocation(new Request("https://vibedevid.com./blog"))).toBe(
-      `${CANONICAL_SITE_ORIGIN}/blog`
-    );
+    expect(
+      redirectLocation(new Request("https://www.jogjavibecode.my.id./blog"))
+    ).toBe(`${CANONICAL_SITE_ORIGIN}/blog`);
     expect(
       redirectLocation(
         new Request("https://example.workers.dev/robots.txt", {
-          headers: { host: "www.vibedeveloper.id." },
+          headers: { host: "www.jogjavibecode.my.id." },
         })
       )
     ).toBe(`${CANONICAL_SITE_ORIGIN}/robots.txt`);
     expect(
-      redirectLocation(new Request("https://vibedeveloper.id./event/list"))
+      redirectLocation(new Request("https://jogjavibecode.my.id./event/list"))
     ).toBe(`${CANONICAL_SITE_ORIGIN}/event/list`);
   });
 });
 
 describe("JOIN_COMMUNITY_URL", () => {
-  it("points at the WhatsApp subdomain of the canonical host", () => {
-    expect(JOIN_COMMUNITY_URL).toBe("https://wa.vibedeveloper.id");
+  it("points at the community about page on the canonical host", () => {
+    expect(JOIN_COMMUNITY_URL).toBe("https://jogjavibecode.my.id/about");
   });
 });
 

@@ -1,5 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
+import { Quote } from "lucide-react";
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { BlogGuideModal } from "@/components/blog/blog-guide-modal";
 import { CoverImageUploader } from "@/components/blog/cover-image-uploader";
@@ -16,6 +18,7 @@ import {
   getTagsFn,
   updateBlogPostFn,
 } from "@/lib/actions/blog.functions";
+import type { QuotedPostSummary } from "@/lib/server/post-reactions-public";
 import { uploadErrorMessage } from "@/lib/upload-error";
 
 const NovelEditor = lazy(() =>
@@ -61,6 +64,7 @@ const EMPTY_DOC: EditorContent = { type: "doc", content: [] };
 interface BlogEditorClientProps {
   initialData?: BlogEditorInitialData;
   mode?: "create" | "edit";
+  quotedPost?: QuotedPostSummary | null;
 }
 
 /**
@@ -179,7 +183,9 @@ function parseHttpOrHttpsUrl(
 export default function BlogEditorClient({
   initialData,
   mode = "create",
+  quotedPost = null,
 }: BlogEditorClientProps) {
+  const { t: tArticle } = useTranslation("blogArticle");
   // The editor routes' beforeLoad guarantees a signed-in user.
   const user = useCurrentUser();
   const router = useRouter();
@@ -200,6 +206,8 @@ export default function BlogEditorClient({
       (initialData?.content as EditorContent | null | undefined) || EMPTY_DOC,
     [initialData]
   );
+
+  const quotedPostId = mode === "create" ? quotedPost?.id : undefined;
 
   const handleSave = useCallback(
     async (status: "published" | "draft") => {
@@ -225,6 +233,7 @@ export default function BlogEditorClient({
           excerpt: excerpt.trim() || undefined,
           content: contentJson,
           cover_image: parsedCoverImageUrl?.url || undefined,
+          quoted_post_id: quotedPostId,
           status,
           tags: selectedTags.map((t) => t.label),
         };
@@ -259,6 +268,7 @@ export default function BlogEditorClient({
       router,
       mode,
       initialData,
+      quotedPostId,
       selectedTags,
     ]
   );
@@ -313,6 +323,22 @@ export default function BlogEditorClient({
           </div>
 
           <div className="space-y-6" data-editor>
+            {quotedPost && mode === "create" ? (
+              <div className="border-primary/40 bg-secondary/50 space-y-1 rounded-lg border-l-2 p-4">
+                <p className="text-primary flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
+                  <Quote className="size-3.5" />
+                  {tArticle("quotingLabel")}
+                </p>
+                <p className="text-foreground font-semibold">
+                  {quotedPost.title}
+                </p>
+                <p className="text-muted-foreground text-xs">
+                  {quotedPost.authorName}
+                  {quotedPost.excerpt ? ` · ${quotedPost.excerpt}` : ""}
+                </p>
+              </div>
+            ) : null}
+
             <div className="space-y-2">
               <Label htmlFor="title">Title</Label>
               <Input

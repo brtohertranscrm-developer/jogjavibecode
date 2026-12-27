@@ -143,10 +143,11 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
   };
 
   const navLinks: NavLink[] = [
-    { label: t("navbar.home"), href: "/" },
-    { label: t("navbar.projects"), href: "/project/list" },
-    { label: t("navbar.blogs"), href: "/blog" },
-    { label: t("navbar.events"), href: "/event/list" },
+    { label: t("navbar.showcase"), href: "/showcase" },
+    { label: t("navbar.resources"), href: "/resources" },
+    { label: t("navbar.events"), href: "/events" },
+    { label: t("navbar.members"), href: "/members" },
+    { label: t("navbar.about"), href: "/about" },
   ];
 
   return (
@@ -172,7 +173,7 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
             )}
             to="/"
           >
-            <AdaptiveLogo className="aspect-auto h-7 w-35 md:h-8" />
+            <AdaptiveLogo className="aspect-auto h-7 w-auto md:h-8" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -288,7 +289,7 @@ function MobileMenu({
       <div className="flex h-16 items-center justify-between px-4">
         <SheetTitle className="sr-only">{t("navbar.menu")}</SheetTitle>
         <Link className="flex items-center gap-2" onClick={closeMenu} to="/">
-          <AdaptiveLogo className="aspect-auto h-7 w-35" />
+          <AdaptiveLogo className="aspect-auto h-7 w-auto" />
         </Link>
         <SheetClose asChild>
           <Button

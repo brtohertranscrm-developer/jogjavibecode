@@ -69,16 +69,14 @@ export const Route = createRootRoute({
         content:
           "width=device-width, initial-scale=1, interactive-widget=resizes-content",
       },
-      { title: "VibeDev ID" },
+      { title: "VibeCodeJogja" },
       {
         name: "description",
         content: metaT(match.context.locale)("siteDescription"),
       },
-      { property: "og:site_name", content: "VibeDev ID" },
+      { property: "og:site_name", content: "VibeCodeJogja" },
       { property: "og:locale", content: ogLocale(match.context.locale) },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@vibedevid" },
-      { name: "twitter:creator", content: "@vibedevid" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -127,20 +125,15 @@ function RootLayout() {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "VibeDev ID",
-            alternateName: [
-              "Komunitas Vibe Coding Indonesia",
-              "VibeDev Indonesia",
-            ],
+            name: "VibeCodeJogja",
+            alternateName: ["Jogja Vibe Code", "Vibe Coding Yogyakarta"],
             url: siteUrl,
-            logo: `${siteUrl}/vibedevid_final_black.svg`,
+            logo: `${siteUrl}/default-favicon.svg`,
             description:
-              "Komunitas vibe coding Indonesia No. 1 untuk developer, AI enthusiasts, dan tech innovators. Tempat belajar coding pake AI, kolaborasi project open source, dan networking dengan vibe coder Indonesia terbaik.",
-            foundingDate: "2024",
+              "Komunitas vibe coding Yogyakarta dengan prinsip Local Roots, Global Reach. Berbagi karya, template open-source, API, tools, dan kolaborasi lintas daerah maupun global.",
+            foundingDate: "2026",
             sameAs: [
-              "https://x.com/vibedevid",
-              "https://github.com/vibedevid",
-              "https://instagram.com/vibedev.id",
+              "https://github.com/brtohertranscrm-developer/jogjavibecode",
             ],
           })}
         </script>
@@ -148,7 +141,7 @@ function RootLayout() {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "VibeDev ID",
+            name: "VibeCodeJogja",
             url: siteUrl,
             inLanguage: "id-ID",
           })}

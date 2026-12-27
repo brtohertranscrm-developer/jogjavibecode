@@ -56,6 +56,26 @@ export function formatEventDateRange(
   return format.formatRange(start, end);
 }
 
+/**
+ * Format an event start time in both WIB (UTC+7) and UTC, e.g.
+ * "19:00 WIB · 12:00 UTC". Falls back to `formatEventTime(time)` when invalid.
+ */
+export function formatEventWibUtc(date: string, time: string): string {
+  const cleanTime = formatEventTime(time);
+  const instant = toEventInstant(date, cleanTime);
+  if (Number.isNaN(instant.getTime())) {
+    return cleanTime;
+  }
+  const fmt = (tz: string) =>
+    new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: tz,
+    }).format(instant);
+  return `${fmt("Asia/Jakarta")} WIB · ${fmt("UTC")} UTC`;
+}
+
 export interface EventFilters {
   category?: EventCategory | "All";
   locationType?: EventLocationType | "All";

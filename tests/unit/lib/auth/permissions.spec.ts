@@ -44,7 +44,7 @@ beforeEach(() => {
 
 describe("getUserRole request cache", () => {
   it("queries once per user within one request", async () => {
-    h.request = new Request("https://vibedeveloper.id/dashboard");
+    h.request = new Request("https://jogjavibecode.my.id/dashboard");
     await expect(getUserRole("u1")).resolves.toBe(1);
     await expect(getUserRole("u1")).resolves.toBe(1);
     expect(h.queries).toBe(1);
@@ -54,10 +54,10 @@ describe("getUserRole request cache", () => {
   });
 
   it("does not share roles across requests", async () => {
-    h.request = new Request("https://vibedeveloper.id/a");
+    h.request = new Request("https://jogjavibecode.my.id/a");
     await getUserRole("u1");
 
-    h.request = new Request("https://vibedeveloper.id/b");
+    h.request = new Request("https://jogjavibecode.my.id/b");
     h.role = 0;
     await expect(getUserRole("u1")).resolves.toBe(0);
     expect(h.queries).toBe(2);
@@ -70,7 +70,7 @@ describe("getUserRole request cache", () => {
   });
 
   it("retries after a failed lookup in the same request", async () => {
-    h.request = new Request("https://vibedeveloper.id/dashboard");
+    h.request = new Request("https://jogjavibecode.my.id/dashboard");
     h.fail = true;
     await expect(getUserRole("u1")).rejects.toThrow("db down");
 

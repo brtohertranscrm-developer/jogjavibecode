@@ -19,6 +19,7 @@ export interface BlogPostListItem {
   excerpt: string | null;
   id: string;
   published_at: string | null;
+  quoted_post_id?: string | null;
   read_time_minutes: number | null;
   slug: string;
   tags?: BlogPostTag[];
@@ -43,6 +44,7 @@ export interface PublishedPostDetail {
   featured: boolean;
   id: string;
   published_at: string | null;
+  quoted_post_id?: string | null;
   read_time_minutes: number | null;
   slug: string;
   status: string;
@@ -126,6 +128,7 @@ export async function fetchPostDetailBySlug(
     excerpt: mappedPost.excerpt,
     cover_image: mappedPost.coverImage,
     author_id: mappedPost.authorId,
+    quoted_post_id: mappedPost.quotedPostId ?? null,
     status: mappedPost.status,
     published_at: mappedPost.publishedAt,
     created_at: mappedPost.createdAt,

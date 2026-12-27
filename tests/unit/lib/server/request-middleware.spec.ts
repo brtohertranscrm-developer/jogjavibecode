@@ -35,7 +35,7 @@ describe("shouldSkipRequestMiddleware", () => {
 describe("applyAuthMiddleware", () => {
   const getSession = vi.mocked(getServerSession);
   const request = (path: string) =>
-    new Request(`https://vibedeveloper.id${path}`);
+    new Request(`https://jogjavibecode.my.id${path}`);
 
   it("skips the session lookup for server functions and API routes", async () => {
     getSession.mockClear();
@@ -58,7 +58,7 @@ describe("applyAuthMiddleware", () => {
 describe("applyLocaleMiddleware on the homepage", () => {
   const homeCookies = (cookie?: string) =>
     applyLocaleMiddleware(
-      new Request("https://vibedeveloper.id/", {
+      new Request("https://jogjavibecode.my.id/", {
         headers: cookie ? { cookie } : {},
       }),
       "/"
@@ -69,12 +69,12 @@ describe("applyLocaleMiddleware on the homepage", () => {
   });
 
   it("keeps a locale the visitor chose without rewriting the cookie", () => {
-    expect(homeCookies("vibedev_locale=en")).toEqual([]);
+    expect(homeCookies("vcj_locale=en")).toEqual([]);
   });
 
   it("replaces unknown cookie values with the default", () => {
-    expect(homeCookies("vibedev_locale=fr")).toEqual([
-      expect.objectContaining({ name: "vibedev_locale", value: "id" }),
+    expect(homeCookies("vcj_locale=fr")).toEqual([
+      expect.objectContaining({ name: "vcj_locale", value: "id" }),
     ]);
   });
 });
@@ -82,13 +82,13 @@ describe("applyLocaleMiddleware on the homepage", () => {
 describe("legacy locale cookie migration", () => {
   it("carries NEXT_LOCALE over to the new cookie and expires the old one", () => {
     const cookies = applyLocaleMiddleware(
-      new Request("https://vibedeveloper.id/blog", {
+      new Request("https://jogjavibecode.my.id/blog", {
         headers: { cookie: "NEXT_LOCALE=en" },
       }),
       "/blog"
     );
     expect(cookies).toEqual([
-      expect.objectContaining({ name: "vibedev_locale", value: "en" }),
+      expect.objectContaining({ name: "vcj_locale", value: "en" }),
       expect.objectContaining({
         name: "NEXT_LOCALE",
         value: "",
@@ -101,7 +101,7 @@ describe("legacy locale cookie migration", () => {
 describe("first visit locale", () => {
   const firstVisitCookies = (headers: Record<string, string>) =>
     applyLocaleMiddleware(
-      new Request("https://vibedeveloper.id/blog", { headers }),
+      new Request("https://jogjavibecode.my.id/blog", { headers }),
       "/blog"
     );
 
@@ -117,7 +117,7 @@ describe("first visit locale", () => {
     expect(
       firstVisitCookies({
         "accept-language": "en-US",
-        cookie: "vibedev_locale=en",
+        cookie: "vcj_locale=en",
       })
     ).toEqual([]);
   });

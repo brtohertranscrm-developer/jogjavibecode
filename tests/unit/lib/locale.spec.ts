@@ -47,7 +47,7 @@ describe("locale registry — the single source both server and i18n use", () =>
   });
 
   it("owns the cookie contract constants", () => {
-    expect(LOCALE_COOKIE_NAME).toBe("vibedev_locale");
+    expect(LOCALE_COOKIE_NAME).toBe("vcj_locale");
     expect(LOCALE_COOKIE_MAX_AGE).toBe(60 * 60 * 24 * 365);
   });
 
@@ -96,15 +96,15 @@ describe("readLocaleCookie — cookie only, never navigator", () => {
   });
 
   it("returns en for an en cookie header", () => {
-    expect(readLocaleCookie("vibedev_locale=en")).toBe("en");
+    expect(readLocaleCookie("vcj_locale=en")).toBe("en");
   });
 
   it("returns id for an id cookie header", () => {
-    expect(readLocaleCookie("vibedev_locale=id; other=1")).toBe("id");
+    expect(readLocaleCookie("vcj_locale=id; other=1")).toBe("id");
   });
 
   it("falls back to id for garbage cookie values", () => {
-    expect(readLocaleCookie("vibedev_locale=fr")).toBe("id");
+    expect(readLocaleCookie("vcj_locale=fr")).toBe("id");
   });
 
   it("falls back to id when the header is missing", () => {
@@ -126,7 +126,7 @@ describe("readLocaleCookie — cookie only, never navigator", () => {
     Object.defineProperty(document, "cookie", {
       configurable: true,
       get() {
-        return "vibedev_locale=en";
+        return "vcj_locale=en";
       },
     });
     expect(readLocaleCookie()).toBe("en");
@@ -140,7 +140,7 @@ describe("SSR locale marker — hydration without client beforeLoad", () => {
   );
 
   afterEach(() => {
-    window.__VIBEDEV_LOCALE__ = undefined;
+    window.__VCJ_LOCALE__ = undefined;
     if (originalCookie) {
       Object.defineProperty(document, "cookie", originalCookie);
     }
@@ -152,12 +152,12 @@ describe("SSR locale marker — hydration without client beforeLoad", () => {
   });
 
   it("reads a valid marker from window", () => {
-    window.__VIBEDEV_LOCALE__ = "en";
+    window.__VCJ_LOCALE__ = "en";
     expect(readSsrLocaleMarker()).toBe("en");
   });
 
   it("ignores an invalid marker", () => {
-    window.__VIBEDEV_LOCALE__ = "fr";
+    window.__VCJ_LOCALE__ = "fr";
     expect(readSsrLocaleMarker()).toBeUndefined();
   });
 
@@ -165,10 +165,10 @@ describe("SSR locale marker — hydration without client beforeLoad", () => {
     Object.defineProperty(document, "cookie", {
       configurable: true,
       get() {
-        return "vibedev_locale=id";
+        return "vcj_locale=id";
       },
     });
-    window.__VIBEDEV_LOCALE__ = "en";
+    window.__VCJ_LOCALE__ = "en";
     expect(getBrowserInitialLocale()).toBe("en");
   });
 
@@ -176,7 +176,7 @@ describe("SSR locale marker — hydration without client beforeLoad", () => {
     Object.defineProperty(document, "cookie", {
       configurable: true,
       get() {
-        return "vibedev_locale=en";
+        return "vcj_locale=en";
       },
     });
     expect(getBrowserInitialLocale()).toBe("en");
@@ -189,28 +189,26 @@ describe("legacy NEXT_LOCALE cookie", () => {
   });
 
   it("loses to the new cookie", () => {
-    expect(readLocaleCookie("NEXT_LOCALE=en; vibedev_locale=id")).toBe("id");
+    expect(readLocaleCookie("NEXT_LOCALE=en; vcj_locale=id")).toBe("id");
   });
 });
 
 describe("readLocaleCookieValue — raw Cookie header parsing", () => {
   it("returns the raw value without validating it", () => {
-    expect(readLocaleCookieValue("vibedev_locale=fr")).toBe("fr");
+    expect(readLocaleCookieValue("vcj_locale=fr")).toBe("fr");
   });
 
   it("keeps the first value when a name repeats", () => {
-    expect(readLocaleCookieValue("vibedev_locale=en; vibedev_locale=id")).toBe(
-      "en"
-    );
+    expect(readLocaleCookieValue("vcj_locale=en; vcj_locale=id")).toBe("en");
   });
 
   it("decodes percent-encoding and keeps malformed values as-is", () => {
-    expect(readLocaleCookieValue("vibedev_locale=%65n")).toBe("en");
-    expect(readLocaleCookieValue("vibedev_locale=%E0%A4%A")).toBe("%E0%A4%A");
+    expect(readLocaleCookieValue("vcj_locale=%65n")).toBe("en");
+    expect(readLocaleCookieValue("vcj_locale=%E0%A4%A")).toBe("%E0%A4%A");
   });
 
   it("ignores whitespace and pairs without a value separator", () => {
-    expect(readLocaleCookieValue("junk;  vibedev_locale=en ")).toBe("en");
+    expect(readLocaleCookieValue("junk;  vcj_locale=en ")).toBe("en");
   });
 
   it("returns undefined when neither cookie is present", () => {

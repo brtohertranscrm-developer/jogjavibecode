@@ -3,45 +3,61 @@
     "siteDescription": "Indonesia's vibe coding community.",
     "pages": {
       "home": {
-        "title": "VibeDev ID — Vibe Coding Community #1 in Indonesia",
+        "title": "VibeCodeJogja — Yogyakarta Vibe Coding Community — Local Roots, Global Reach",
         "description": "Indonesia's vibe coding community. Project showcase, events, blog, and learning to code with AI."
       },
       "projects": {
-        "title": "Indonesian Vibe Coding Project Showcase | VibeDev ID",
+        "title": "Indonesian Vibe Coding Project Showcase | VibeCodeJogja",
         "description": "Browse and filter projects from Indonesia's vibe coding community. See what Indonesian developers build with AI coding tools."
       },
       "blog": {
-        "title": "Blog | VibeDev ID",
-        "description": "Articles, tutorials, and stories about vibe coding, AI, and software development from the VibeDev ID community."
+        "title": "Blog | VibeCodeJogja",
+        "description": "Articles, tutorials, and stories about vibe coding, AI, and software development from the VibeCodeJogja community."
       },
       "events": {
-        "title": "AI & Coding Events in Indonesia | VibeDev ID",
-        "description": "Events, meetups, and workshops about AI and coding in Indonesia from the VibeDev ID community."
+        "title": "AI & Coding Events in Indonesia | VibeCodeJogja",
+        "description": "Events, meetups, and workshops about AI and coding in Indonesia from the VibeCodeJogja community."
       },
       "privacy": {
-        "title": "Privacy Policy | VibeDev ID",
-        "description": "The VibeDev ID Privacy Policy explains how personal data is collected, used, and protected, and the rights users have over it."
+        "title": "Privacy Policy | VibeCodeJogja",
+        "description": "The VibeCodeJogja Privacy Policy explains how personal data is collected, used, and protected, and the rights users have over it."
       },
       "terms": {
-        "title": "Terms of Service | VibeDev ID",
-        "description": "The VibeDev ID Terms of Service cover account use, content contributions, moderation, and the legal terms of the community platform."
+        "title": "Terms of Service | VibeCodeJogja",
+        "description": "The VibeCodeJogja Terms of Service cover account use, content contributions, moderation, and the legal terms of the community platform."
       },
       "auth": {
-        "title": "Sign In | VibeDev ID"
+        "title": "Sign In | VibeCodeJogja"
       },
       "testimonial": {
-        "title": "Send a testimonial | VibeDev ID"
+        "title": "Send a testimonial | VibeCodeJogja"
       },
       "onboarding": {
-        "title": "Choose a username | VibeDev ID"
+        "title": "Choose a username | VibeCodeJogja"
+      },
+      "resources": {
+        "title": "Resources & Tools Directory | VibeCodeJogja",
+        "description": "A curated directory of open-source templates, API providers, vibe coding tools, UI assets, and rules/prompts from VibeCodeJogja."
+      },
+      "members": {
+        "title": "Members Directory | VibeCodeJogja",
+        "description": "Meet Jogja locals, diaspora, and global builders across the VibeCodeJogja community who are open to collaborate."
+      },
+      "about": {
+        "title": "About VibeCodeJogja — Local Roots, Global Reach",
+        "description": "Our vision, community code of conduct, and how to contribute to VibeCodeJogja."
+      },
+      "codeOfConduct": {
+        "title": "Code of Conduct | VibeCodeJogja",
+        "description": "Shared community guidelines, discussion etiquette, open-source attribution, and hybrid event standards at VibeCodeJogja."
       }
     },
-    "projectNotFound": "Project Not Found | VibeDev ID",
-    "postNotFound": "Post Not Found | VibeDev ID",
+    "projectNotFound": "Project Not Found | VibeCodeJogja",
+    "postNotFound": "Post Not Found | VibeCodeJogja",
     "postNotFoundDescription": "The blog post you are looking for does not exist.",
-    "postDescription": "Read {{title}} on the VibeDev ID blog.",
-    "eventNotFound": "Event Not Found | VibeDev ID",
-    "profileDescription": "{{name}}'s profile on VibeDev ID"
+    "postDescription": "Read {{title}} on the VibeCodeJogja blog.",
+    "eventNotFound": "Event Not Found | VibeCodeJogja",
+    "profileDescription": "{{name}}'s profile on VibeCodeJogja"
   },
   "eventList": {
     "category": "Category",
@@ -56,7 +72,11 @@
     "empty": "No events match these filters",
     "resetFilters": "Reset filters",
     "showing_one": "Showing {{count}} AI event in Indonesia",
-    "showing_other": "Showing {{count}} AI events in Indonesia"
+    "showing_other": "Showing {{count}} AI events in Indonesia",
+    "offlineJogja": "Offline (Jogja)",
+    "onlineGlobal": "Online (Global)",
+    "hybrid": "Hybrid",
+    "wibUtcNote": "Times are shown in WIB (UTC+7) and UTC."
   },
   "common": {
     "signIn": "Sign In",
@@ -75,9 +95,9 @@
     "loadingPage": "Loading page",
     "viewCount": "{{count}} views",
     "author": "Author",
-    "blogIntro": "Articles, tutorials, and stories about vibe coding, AI, and software from the VibeDev ID community.",
+    "blogIntro": "Articles, tutorials, and stories about vibe coding, AI, and software from the VibeCodeJogja community.",
     "eventsTitle": "AI and coding events in Indonesia",
-    "eventsIntro": "Workshops, meetups, conferences, and hackathons about AI and coding from the VibeDev ID community.",
+    "eventsIntro": "Workshops, meetups, conferences, and hackathons about AI and coding from the VibeCodeJogja community.",
     "editProfileDescription": "Update your photo, name, username, bio, location, and links.",
     "uploadImageDescription": "Choose a JPG, PNG, or WebP image, then drag and zoom to crop it.",
     "breadcrumbs": {
@@ -86,7 +106,11 @@
       "blog": "Blog",
       "events": "Events",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
+      "terms": "Terms of Service",
+      "resources": "Resources",
+      "members": "Members",
+      "about": "About",
+      "codeOfConduct": "Code of Conduct"
     }
   },
   "settings": {
@@ -101,19 +125,34 @@
     "events": "Event",
     "menu": "Menu",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "showcase": "Showcase",
+    "resources": "Resources",
+    "members": "Members",
+    "about": "About"
   },
   "hero": {
-    "announcement": "2000+ Members Active",
+    "announcement": "Sugeng Rawuh",
     "readLatest": "",
-    "titleLine1": "Vibe Coding Community",
-    "titleLine2": "#1 in Indonesia",
-    "subtitle": "Indonesia's vibe coding community for those who want to level up, learn AI-powered coding, collaborate on open source projects, and join weekly sharing sessions.",
-    "joinCommunity": "Join Community",
-    "ourShowcase": "Our Showcase"
+    "titleLine1": "A Warm Space to Build Together",
+    "titleLine2": "from Yogyakarta to the World",
+    "subtitle": "Welcome to VibeCodeJogja. A welcoming home for developers, designers, students, local founders, diaspora, and global builders to learn vibe coding, share work, and grow together.",
+    "joinCommunity": "Join the Community",
+    "ourShowcase": "Explore Showcase",
+    "shortcuts": {
+      "label": "Explore Community",
+      "showcaseTitle": "Project Showcase",
+      "showcaseDesc": "Local Jogja, diaspora & global builds",
+      "resourcesTitle": "Resources & Tools",
+      "resourcesDesc": "Open-source templates, APIs & .cursorrules",
+      "eventsTitle": "Hybrid Events",
+      "eventsDesc": "Jogja Meetups (WIB) · Global Night (UTC)",
+      "membersTitle": "Members Directory",
+      "membersDesc": "Find partners & Open-to-Collab builders"
+    }
   },
   "toast": {
-    "signOutSuccess": "Successfully signed out! 👋 See you again!",
+    "signOutSuccess": "Successfully signed out. See you again.",
     "signOutError": "Failed to sign out. Please try again!",
     "generalError": "An error occurred while signing out",
     "uploadFailed": "The upload failed. Try again in a moment.",
@@ -123,7 +162,7 @@
   },
   "projectShowcase": {
     "title": "Indonesian Developer Project Showcase",
-    "description": "Find projects from the VibeDev ID community. Filter work by category.",
+    "description": "Find projects from the VibeCodeJogja community. Filter work by category.",
     "submitButton": "Submit Project",
     "loadMoreButton": "Load More Projects",
     "trendingOptions": {
@@ -142,7 +181,7 @@
     "error": "Failed to load videos. Please try refreshing the page!"
   },
   "features": {
-    "title": "Why Join VibeDev ID?",
+    "title": "Why Join VibeCodeJogja?",
     "subtitle": "A supportive, collaborative Indonesian vibe coding community ready to help you grow into a better developer",
     "stats": {
       "title": "Active Vibe Coders",
@@ -195,32 +234,32 @@
     "subtitle": "Real testimonials from Indonesian developers who have joined our community",
     "testimonials": {
       "0": {
-        "text": "VibeDev ID changed how I learn coding! From being stuck alone, now I have solid friends for discussion and project collaboration. Networking here is top-notch!",
+        "text": "VibeCodeJogja changed how I learn coding! From being stuck alone, now I have solid friends for discussion and project collaboration. Networking here is top-notch!",
         "name": "Rizki Pratama",
         "role": "Frontend Developer, Tokopedia"
       },
       "1": {
-        "text": "A truly supportive community! I successfully launched my first fintech startup thanks to feedback and mentorship from senior developers at VibeDev ID. A real game changer!",
+        "text": "A truly supportive community! I successfully launched my first fintech startup thanks to feedback and mentorship from senior developers at VibeCodeJogja. A real game changer!",
         "name": "Sari Indrawati",
         "role": "Founder, PayKita"
       },
       "2": {
-        "text": "As a fresh graduate, VibeDev ID gave me exposure to real-world projects and quality code reviews. Now I'm confident working at a big tech company.",
+        "text": "As a fresh graduate, VibeCodeJogja gave me exposure to real-world projects and quality code reviews. Now I'm confident working at a big tech company.",
         "name": "Amanda Putri",
         "role": "Backend Developer, Gojek"
       },
       "3": {
-        "text": "The project showcase at VibeDev ID became my best portfolio. Many recruiters approached me after seeing the works I shared on this platform.",
+        "text": "The project showcase at VibeCodeJogja became my best portfolio. Many recruiters approached me after seeing the works I shared on this platform.",
         "name": "Budi Santoso",
         "role": "Full Stack Developer, Bukalapak"
       },
       "4": {
-        "text": "From hobby project to profitable business! Collaborating with VibeDev ID members helped me find the right co-founder and now our startup has secured seed funding.",
+        "text": "From hobby project to profitable business! Collaborating with VibeCodeJogja members helped me find the right co-founder and now our startup has secured seed funding.",
         "name": "Dimas Ardiansyah",
         "role": "CTO, EduTech Solutions"
       },
       "5": {
-        "text": "Workshops and tech talks at VibeDev ID are always up to date with the latest tech. I can keep up with React, Next.js, and AI development trends thanks to this community.",
+        "text": "Workshops and tech talks at VibeCodeJogja are always up to date with the latest tech. I can keep up with React, Next.js, and AI development trends thanks to this community.",
         "name": "Maya Sari",
         "role": "Senior React Developer, Traveloka"
       }
@@ -228,7 +267,7 @@
   },
   "testimonialSubmit": {
     "title": "Send a testimonial",
-    "description": "Tell us about your experience at VibeDev ID. We review each testimonial before it appears on the home page.",
+    "description": "Tell us about your experience at VibeCodeJogja. We review each testimonial before it appears on the home page.",
     "fullName": "Full name",
     "fullNamePlaceholder": "Your full name",
     "role": "Role",
@@ -252,13 +291,17 @@
     "button": "Join Community"
   },
   "footer": {
-    "copyright": "© {{year}} VibeDev ID - The largest Indonesian vibe coding community for future developers.",
+    "copyright": "© {{year}} VibeCodeJogja - The largest Indonesian vibe coding community for future developers.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "terms": "Terms of Service",
+    "about": "About",
+    "resources": "Resources",
+    "members": "Members",
+    "codeOfConduct": "Code of Conduct"
   },
   "projectList": {
     "title": "Indonesian Developer Project Showcase",
-    "description": "Find projects from the VibeDev ID community. Filter work by category.",
+    "description": "Find projects from the VibeCodeJogja community. Filter work by category.",
     "filter": "Filter",
     "submitButton": "Submit Project",
     "noProjects": "No projects found with the selected filter",
@@ -273,7 +316,7 @@
   },
   "projectSubmit": {
     "title": "Submit your project",
-    "description": "Share what you built with the VibeDev community.",
+    "description": "Share what you built with the VibeCodeJogja community.",
     "steps": {
       "source": "Source",
       "basics": "Basics",
@@ -401,7 +444,7 @@
   },
   "auth": {
     "email": {
-      "title": "Sign in to VibeDev ID",
+      "title": "Sign in to VibeCodeJogja",
       "subtitle": "No account yet? We'll make one. We'll send a 6-digit code to your email.",
       "label": "Email",
       "placeholder": "name@gmail.com",
@@ -469,8 +512,8 @@
     "subtitle": "Everything you need to know about joining the largest Indonesian vibe coder community",
     "items": {
       "0": {
-        "question": "What is VibeDev ID?",
-        "answer": "VibeDev ID is the #1 Indonesian vibe coding community for developers, AI enthusiasts, and tech innovators who share a vision to create cool digital products. We connect like-minded Indonesian vibe coders to collaborate, learn coding with AI, and grow together."
+        "question": "What is VibeCodeJogja?",
+        "answer": "VibeCodeJogja is a Yogyakarta-rooted global vibe coding community for developers, AI enthusiasts, and tech innovators who share a vision to create cool digital products. We connect like-minded local, diaspora, and global vibe coders to collaborate, learn coding with AI, and grow together."
       },
       "1": {
         "question": "How do I join this vibe coding community?",
@@ -478,16 +521,270 @@
       },
       "2": {
         "question": "Is there a cost to join the Indonesian vibe coding community?",
-        "answer": "Basic membership in our vibe coding community is 100% free! You get access to community forums, project showcases, networking opportunities, and learning to code with AI alongside other members. All core features are free for all Indonesian vibe coders."
+        "answer": "Basic membership in our vibe coding community is 100% free! You get access to community forums, project showcases, networking opportunities, and learning to code with AI alongside other members. All core features are free for all local, diaspora, and global vibe coders."
       },
       "3": {
         "question": "Can I collaborate on projects with other members?",
-        "answer": "Collaboration is the core of our vibe coding community! You can find teammates to code with AI, join existing open source projects, or start your own project. Many Indonesian vibe coders here have successfully built startups together."
+        "answer": "Collaboration is the core of our vibe coding community! You can find teammates to code with AI, join existing open source projects, or start your own project. Many local, diaspora, and global vibe coders here have successfully built startups together."
       },
       "4": {
         "question": "What technology and AI tools are supported?",
         "answer": "Members here use React, Next.js, Python, AI/ML frameworks, and AI coding tools such as GitHub Copilot, ChatGPT, and Claude."
       }
     }
+  },
+  "resources": {
+    "title": "Resources & Tools Directory",
+    "subtitle": "Curated open-source templates, API providers, vibe coding tools, UI assets, and rules/prompts from VibeCodeJogja.",
+    "searchPlaceholder": "Search resources, tools, APIs, or templates...",
+    "allCategories": "All Categories",
+    "allPricing": "All Pricing",
+    "submitButton": "Submit Resource",
+    "signInToSubmit": "Sign in to Submit",
+    "empty": "No resources match these filters yet.",
+    "resetFilters": "Reset filters",
+    "showing_one": "Showing {{count}} resource",
+    "showing_other": "Showing {{count}} resources",
+    "visitLink": "Visit Link",
+    "repoLink": "Repo",
+    "verified": "Verified",
+    "communityPick": "Community Pick",
+    "categories": {
+      "open_source_templates": "Open-Source Templates",
+      "api_providers": "API Providers",
+      "vibe_coding_tools": "Vibe Coding Tools",
+      "ui_design_assets": "UI & Design Assets",
+      "rules_prompts": "Rules & Prompts"
+    },
+    "pricing": {
+      "open_source": "Open Source",
+      "free": "Free",
+      "freemium": "Freemium",
+      "paid": "Paid"
+    },
+    "form": {
+      "title": "Submit a Resource",
+      "description": "Your submission will be reviewed by an admin/moderator before appearing in the directory to keep it spam-free.",
+      "nameLabel": "Resource Name",
+      "namePlaceholder": "e.g. Cursor Rules Starter",
+      "descLabel": "Short Description",
+      "descPlaceholder": "Briefly describe what this resource does...",
+      "urlLabel": "Primary URL",
+      "urlPlaceholder": "https://example.com",
+      "repoUrlLabel": "Repository URL (Optional)",
+      "repoUrlPlaceholder": "https://github.com/...",
+      "categoryLabel": "Category",
+      "pricingLabel": "Pricing Model",
+      "tagsLabel": "Tags (comma-separated)",
+      "tagsPlaceholder": "cursor, template, nextjs",
+      "cancel": "Cancel",
+      "submit": "Submit for Review",
+      "submitting": "Submitting...",
+      "success": "Submitted! Waiting for admin approval.",
+      "error": "Could not submit resource. Please check your input."
+    }
+  },
+  "members": {
+    "title": "Members Directory",
+    "subtitle": "Connect with Yogyakarta locals, diaspora, and global builders who are ready to collaborate.",
+    "searchPlaceholder": "Search name or @username...",
+    "allOrigins": "All Origins",
+    "allRoles": "All Roles",
+    "openToCollabOnly": "Open to Collab only",
+    "openToCollabBadge": "Open to Collab",
+    "empty": "No members match these filters.",
+    "resetFilters": "Reset filters",
+    "showing_one": "Showing {{count}} member",
+    "showing_other": "Showing {{count}} members",
+    "viewProfile": "View Profile",
+    "origins": {
+      "jogja_local": "Jogja Local",
+      "jogja_diaspora": "Jogja Diaspora",
+      "global_member": "Global Citizen"
+    },
+    "roles": {
+      "vibe-coder": "Vibe Coder",
+      "software-engineer": "Software Engineer",
+      "designer-creative": "Designer / Creative",
+      "founder-umkm": "Founder / UMKM"
+    }
+  },
+  "profile": {
+    "originBadgeLabel": "Origin Badge",
+    "originBadgeNone": "Not set",
+    "roleTagsLabel": "Role Tags",
+    "openToCollabLabel": "Open to Collab",
+    "openToCollabHint": "Show that you are open to collaborating on projects or hackathons.",
+    "openToCollabBadge": "Open to Collab",
+    "origins": {
+      "jogja_local": "Jogja Local",
+      "jogja_diaspora": "Jogja Diaspora",
+      "global_member": "Global Citizen"
+    },
+    "roles": {
+      "vibe-coder": "Vibe Coder",
+      "software-engineer": "Software Engineer",
+      "designer-creative": "Designer / Creative",
+      "founder-umkm": "Founder / UMKM"
+    }
+  },
+  "about": {
+    "eyebrow": "Local Roots, Global Reach",
+    "title": "About VibeCodeJogja",
+    "intro": "VibeCodeJogja is a vibe coding community rooted in Yogyakarta and open to builders worldwide. We bring together developers, designers, students, local business owners, and diaspora to learn, ship real products, and share open-source resources.",
+    "pillarsTitle": "Three Community Pillars",
+    "pillars": {
+      "localTitle": "#JogjaLocal",
+      "localDesc": "Developers, non-technical vibe coders, designers, students, and UMKM owners in Yogyakarta building together and meeting offline.",
+      "diasporaTitle": "#JogjaDiaspora",
+      "diasporaDesc": "Yogyakarta locals and alumni living elsewhere who stay connected and contribute back to the ecosystem.",
+      "globalTitle": "#GlobalMember",
+      "globalDesc": "International vibe coding enthusiasts joining online demo nights, exchanging rules/prompts, and collaborating across time zones."
+    },
+    "cocTitle": "Community Code of Conduct",
+    "cocItems": {
+      "one": "Be respectful and welcoming to beginners and seasoned builders alike.",
+      "two": "Share projects, feedback, and critiques constructively.",
+      "three": "No spam, aggressive self-promotion, or uncredited plagiarism.",
+      "four": "Respect open-source licenses and every member’s privacy."
+    },
+    "contributeTitle": "How to Contribute",
+    "contributeDesc": "Start by sharing a project in Showcase, submitting templates or tools in the Resources directory, joining hybrid events, or contributing to this platform on GitHub.",
+    "ctaShowcase": "Explore Showcase",
+    "ctaResources": "Browse Resources",
+    "ctaGithub": "View GitHub Repo"
+  },
+  "homePortal": {
+    "greeting": "Sugeng Rawuh",
+    "headline": "Yogyakarta Vibe Coding Community Hub",
+    "subheadline": "A welcoming space to share articles, showcase builds, exchange open-source tools, and connect with builders from Jogja to the world.",
+    "topicsTitle": "Project Categories",
+    "aboutLink": "About Community",
+    "feedTitle": "Community Feed",
+    "hotThread": "Hot Thread",
+    "moreThreads": "More Hot Threads",
+    "writeArticle": "Write Article",
+    "submitProject": "Submit Project",
+    "quickNav": {
+      "articles": "Articles",
+      "showcase": "Showcase",
+      "resources": "Resources & Tools",
+      "events": "Hybrid Events",
+      "members": "Members"
+    },
+    "topArticles": {
+      "title": "Top Articles",
+      "subtitle": "Most read and appreciated posts from the community",
+      "viewAll": "All articles",
+      "emptyTitle": "No published articles yet",
+      "emptyDesc": "Be the first contributor to share learning notes, vibe coding guides, or stories from your latest build.",
+      "emptyCta": "Write First Article",
+      "readMin": "{{count}} min read",
+      "views": "views",
+      "likes": "likes",
+      "comments": "comments"
+    },
+    "topContributors": {
+      "title": "Top Article Contributors",
+      "subtitle": "Most active writers sharing with the community",
+      "articlesCount_one": "{{count}} article",
+      "articlesCount_other": "{{count}} articles",
+      "empty": "No active contributors yet.",
+      "viewMembers": "Browse members"
+    },
+    "upcomingEvents": {
+      "title": "Upcoming Events",
+      "viewAll": "All events",
+      "empty": "No upcoming events scheduled yet."
+    },
+    "featuredResources": {
+      "title": "Featured Resources & Tools",
+      "viewAll": "Browse directory",
+      "empty": "No approved resources yet."
+    },
+    "stats": {
+      "title": "Community Snapshot",
+      "articles": "Articles",
+      "projects": "Projects",
+      "members": "Members",
+      "resources": "Resources"
+    },
+    "showcaseHeading": {
+      "title": "Community Project Showcase",
+      "viewAll": "View all projects"
+    },
+    "eventBanner": {
+      "label": "Next Meetup",
+      "rsvpButton": "Details & RSVP",
+      "allEvents": "All events"
+    },
+    "otherTitle": "Other",
+    "codeOfConduct": "Code of Conduct",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use"
+  },
+  "blogArticle": {
+    "reactions": {
+      "like": "Like",
+      "helpful": "Helpful",
+      "inspiring": "Inspiring"
+    },
+    "signInToReact": "Please sign in to react to this article.",
+    "reactionError": "Could not save reaction. Please try again.",
+    "requoteButton": "Respond to Article",
+    "quotingLabel": "Responding to article",
+    "inResponseTo": "In response to",
+    "responsesTitle_one": "Article Responses ({{count}})",
+    "responsesTitle_other": "Article Responses ({{count}})"
+  },
+  "codeOfConduct": {
+    "eyebrow": "Community Guidelines",
+    "title": "VibeCodeJogja Code of Conduct",
+    "updated": "Applies to all online spaces and offline meetups hosted by VibeCodeJogja.",
+    "intro": "VibeCodeJogja is a welcoming and inclusive home for developers, designers, students, local business owners, diaspora, and global builders. Our values are rooted in Yogyakarta hospitality (tepa selira): mutual respect, shared comfort, and openness to every background.",
+    "sections": {
+      "spirit": {
+        "title": "1. Community Spirit",
+        "body": "Local Roots, Global Reach means we honor our Yogyakarta roots while welcoming collaborators from anywhere in the world. Every member — from someone shipping their first AI-assisted app to seasoned engineers — deserves a safe space to ask questions, experiment, and share work."
+      },
+      "expected": {
+        "title": "2. Expected Behavior",
+        "items": [
+          "Use polite, warm, and constructive language in articles, comments, and discussions.",
+          "When using Respond to Article (requote), share disagreements or new perspectives respectfully toward the original author.",
+          "Give clear attribution when sharing templates, .cursorrules, CLAUDE.md, code, or open-source assets.",
+          "Stay open to feedback and help fellow members who are learning or troubleshooting.",
+          "Respect differences in time zones, languages (Indonesian/English), and experience levels."
+        ]
+      },
+      "unacceptable": {
+        "title": "3. Unacceptable Behavior",
+        "items": [
+          "Harassment, bullying, discrimination, or hate speech of any kind.",
+          "Belittling beginner projects or mocking the use of AI coding tools.",
+          "Spam, disguised referral links, aggressive self-promotion, or low-effort submissions in Showcase or Resources.",
+          "Exposing API keys, tokens, personal data (doxxing), or credentials belonging to yourself or others.",
+          "Plagiarizing or claiming someone else’s open-source project as your own without permission."
+        ]
+      },
+      "events": {
+        "title": "4. Hybrid Event Etiquette",
+        "items": [
+          "At offline Yogyakarta meetups (Ngoding & Ngopi, Demo Day), respect the host venue, fellow attendees, and house rules.",
+          "During global online sessions, practice courteous speaking etiquette and protect participant privacy while screen-sharing.",
+          "Ask permission before taking photos or posting recordings of other attendees or their work on social media."
+        ]
+      },
+      "reporting": {
+        "title": "5. Moderation & Reporting",
+        "body": "VibeCodeJogja admins and moderators may review, hide, or suspend content and accounts that violate this code of conduct. If you experience or witness a violation, please report it privately via email:",
+        "email": "support@jogjavibecode.my.id",
+        "note": "Every report will be handled fairly, thoughtfully, and confidentially."
+      }
+    },
+    "relatedTitle": "Related Documents",
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Use",
+    "aboutLink": "About VibeCodeJogja"
   }
 }

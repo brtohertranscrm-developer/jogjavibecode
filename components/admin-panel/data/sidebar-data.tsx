@@ -7,6 +7,7 @@ import {
   Quote,
   Shield,
   Users,
+  Wrench,
 } from "lucide-react";
 import { BrandYoutube } from "@/components/icons/brand-icons";
 import {
@@ -55,6 +56,11 @@ export const sidebarData: { navGroups: NavGroup[] } = {
           title: "Events",
           url: "/dashboard?tab=events-approval",
           icon: CalendarDays,
+        },
+        {
+          title: "Resources",
+          url: "/dashboard?tab=resources-approval",
+          icon: Wrench,
         },
         {
           title: "Testimonials",

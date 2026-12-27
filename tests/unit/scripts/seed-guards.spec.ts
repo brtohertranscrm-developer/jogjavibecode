@@ -12,15 +12,13 @@ const NON_SEED_USER_RE = /non-seed user/u;
 
 describe("isProductionSiteUrl", () => {
   it("treats production hosts as blocked", () => {
-    expect(isProductionSiteUrl("https://vibedevid.com")).toBe(true);
-    expect(isProductionSiteUrl("https://www.vibedevid.com")).toBe(true);
-    expect(isProductionSiteUrl("https://vibedeveloper.id")).toBe(true);
-    expect(isProductionSiteUrl("https://www.vibedeveloper.id")).toBe(true);
+    expect(isProductionSiteUrl("https://jogjavibecode.my.id")).toBe(true);
+    expect(isProductionSiteUrl("https://www.jogjavibecode.my.id")).toBe(true);
   });
 
   it("treats DNS trailing-dot production hosts as blocked", () => {
-    expect(isProductionSiteUrl("https://vibedeveloper.id.")).toBe(true);
-    expect(isProductionSiteUrl("https://www.vibedevid.com.")).toBe(true);
+    expect(isProductionSiteUrl("https://jogjavibecode.my.id.")).toBe(true);
+    expect(isProductionSiteUrl("https://www.jogjavibecode.my.id.")).toBe(true);
   });
 
   it("allows localhost and empty values", () => {
@@ -34,7 +32,7 @@ describe("assertSafeSeedTarget", () => {
   it("throws when a site URL is production and allowProduction is false", () => {
     expect(() =>
       assertSafeSeedTarget({
-        siteUrls: ["http://localhost:3000", "https://vibedevid.com"],
+        siteUrls: ["http://localhost:3000", "https://jogjavibecode.my.id"],
         allowProduction: false,
       })
     ).toThrow(REFUSING_TO_SEED_RE);
@@ -43,7 +41,7 @@ describe("assertSafeSeedTarget", () => {
   it("throws when a production URL uses a DNS trailing-dot host", () => {
     expect(() =>
       assertSafeSeedTarget({
-        siteUrls: ["https://vibedeveloper.id."],
+        siteUrls: ["https://jogjavibecode.my.id."],
         allowProduction: false,
       })
     ).toThrow(REFUSING_TO_SEED_RE);
@@ -52,7 +50,7 @@ describe("assertSafeSeedTarget", () => {
   it("allows production when SEED_ALLOW_PRODUCTION is set", () => {
     expect(() =>
       assertSafeSeedTarget({
-        siteUrls: ["https://vibedevid.com"],
+        siteUrls: ["https://jogjavibecode.my.id"],
         allowProduction: true,
       })
     ).not.toThrow();
@@ -61,10 +59,10 @@ describe("assertSafeSeedTarget", () => {
 
 describe("requestUrlIsProduction", () => {
   it("matches the live site and skips localhost", () => {
-    expect(requestUrlIsProduction("https://vibedeveloper.id/")).toBe(true);
+    expect(requestUrlIsProduction("https://jogjavibecode.my.id/")).toBe(true);
     expect(
       requestUrlIsProduction(
-        "https://www.vibedeveloper.id/project/seed-pointer-ai"
+        "https://www.jogjavibecode.my.id/project/seed-pointer-ai"
       )
     ).toBe(true);
     expect(requestUrlIsProduction("http://localhost:3000/")).toBe(false);

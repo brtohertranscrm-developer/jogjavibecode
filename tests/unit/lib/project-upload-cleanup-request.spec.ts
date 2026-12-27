@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { handleUploadCleanupRequest } from "@/lib/project-upload-cleanup-request";
 
-const URL_ = "https://vibedeveloper.id/api/project-uploads/cleanup";
+const URL_ = "https://jogjavibecode.my.id/api/project-uploads/cleanup";
 
-function post(body: unknown, origin = "https://vibedeveloper.id") {
+function post(body: unknown, origin = "https://jogjavibecode.my.id") {
   return new Request(URL_, {
     method: "POST",
     headers: { "Content-Type": "application/json", Origin: origin },

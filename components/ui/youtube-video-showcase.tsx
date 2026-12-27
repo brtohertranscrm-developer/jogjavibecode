@@ -12,13 +12,13 @@ import { cn } from "@/lib/utils";
 import type { VibeVideo, VideoIconKey } from "@/types/homepage";
 
 const applyThumbnailFallback = (target: HTMLImageElement) => {
-  if (target.src.includes("vibedev-guest-avatar.png")) {
+  if (target.src.includes("placeholder.svg")) {
     target.src =
       "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmMzRjNWQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmNDY4MmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgZmlsbD0idXJsKCNhKSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIwLjNlbSI+VmlkZW8gVGh1bWJuYWlsPC90ZXh0Pjwvc3ZnPg==";
     return;
   }
 
-  target.src = "/vibedev-guest-avatar.png";
+  target.src = "/placeholder.svg";
 };
 
 function getVideoIcon(iconKey: VideoIconKey) {
@@ -295,7 +295,7 @@ export function YouTubeVideoShowcase({
       <ScrollReveal className="mt-8 text-center">
         <a
           className="text-primary hover:text-primary/80 inline-flex items-center gap-2 font-medium transition-colors duration-200"
-          href="https://youtube.com/@vibecoding"
+          href="https://github.com/brtohertranscrm-developer/jogjavibecode"
           rel="noopener noreferrer"
           target="_blank"
         >

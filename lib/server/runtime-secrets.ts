@@ -9,7 +9,7 @@
 // NEVER import this module from client-reachable code — it exposes secrets.
 
 interface ServerRuntimeSecrets {
-  /** Not secret: host suffix of this worker's Cloudflare preview URLs, e.g. "-vibedevid.<account>.workers.dev". */
+  /** Not secret: host suffix of this worker's Cloudflare preview URLs, e.g. "-jogjavibecode.<account>.workers.dev". */
   authPreviewHostSuffix: string;
   betterAuthSecret: string;
   betterAuthUrl: string;

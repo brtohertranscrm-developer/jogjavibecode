@@ -35,8 +35,7 @@ export function UserAvatar({
   className,
   fallbackClassName,
 }: UserAvatarProps) {
-  const avatarUrl =
-    user?.avatar_url || user?.avatar || "/vibedev-guest-avatar.png";
+  const avatarUrl = user?.avatar_url || user?.avatar || "/placeholder-user.jpg";
 
   const getInitials = () => {
     const displayName =

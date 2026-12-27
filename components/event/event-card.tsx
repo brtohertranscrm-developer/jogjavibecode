@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { Calendar, Clock, ExternalLink, MapPin, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useLocale } from "@/hooks/use-locale";
 import { DISPLAY_TIME_ZONE, formatDisplayDate } from "@/lib/date-format";
-import { formatEventTime } from "@/lib/events-utils";
+import { formatEventTime, formatEventWibUtc } from "@/lib/events-utils";
 import { cn } from "@/lib/utils";
 import type { AIEvent } from "@/types/events";
 
@@ -48,10 +49,18 @@ function formatDateCompact(
 }
 
 export function EventCard({ event, variant = "grid" }: EventCardProps) {
+  const { t } = useTranslation("eventList");
   const categoryLabel = categoryLabels[event.category];
   const statusLabel = statusLabels[event.status];
+  const locationTypeLabels = {
+    offline: t("offlineJogja"),
+    online: t("onlineGlobal"),
+    hybrid: t("hybrid"),
+  };
+  const locationTypeLabel = locationTypeLabels[event.locationType];
   const locale = useLocale();
   const dateCompact = formatDateCompact(event.date, locale);
+  const wibUtcTime = formatEventWibUtc(event.date, event.time);
 
   if (variant === "list") {
     return (
@@ -125,7 +134,7 @@ export function EventCard({ event, variant = "grid" }: EventCardProps) {
                 data-testid="event-date"
               >
                 <Clock className="size-3.5 opacity-60" />
-                <span>{formatEventTime(event.time)}</span>
+                <span>{wibUtcTime}</span>
               </div>
               <div
                 className="flex items-center gap-1.5"
@@ -148,6 +157,7 @@ export function EventCard({ event, variant = "grid" }: EventCardProps) {
                 >
                   {categoryLabel}
                 </Badge>
+                <Badge variant="outline">{locationTypeLabel}</Badge>
                 <span
                   className="text-muted-foreground text-xs"
                   data-testid="event-organizer"
@@ -208,12 +218,17 @@ export function EventCard({ event, variant = "grid" }: EventCardProps) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         {/* Category Badge - Top Left */}
-        <div className="absolute top-3 left-3">
+        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <Badge
             className={cn("border px-2.5 py-1 text-xs font-medium", badgeStyle)}
             data-testid="category-badge"
           >
             {categoryLabel}
+          </Badge>
+          <Badge
+            className={cn("border px-2.5 py-1 text-xs font-medium", badgeStyle)}
+          >
+            {locationTypeLabel}
           </Badge>
         </div>
 
@@ -252,8 +267,8 @@ export function EventCard({ event, variant = "grid" }: EventCardProps) {
           <div className="flex items-center gap-2" data-testid="event-date">
             <Clock className="size-4 shrink-0 opacity-60" />
             <span>
-              {formatEventTime(event.time)}
-              {event.endTime ? ` - ${formatEventTime(event.endTime)}` : null}
+              {wibUtcTime}
+              {event.endTime ? ` (${formatEventTime(event.endTime)})` : null}
             </span>
           </div>
 

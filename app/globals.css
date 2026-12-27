@@ -7,26 +7,25 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Dark is the default theme (see client-theme-provider.tsx); light is the toggle option.
- * Both themes share one achromatic OKLCH ramp. Two hues only: tomato for destructive
- * actions and errors, blue for the brand button and charts (Radix, via Interfere).
- * Components use the semantic names below, never raw values. See DESIGN.md.
+ * Dark is the default theme (Warm Night Studio: warm charcoal + amber accent);
+ * light mode uses a matching warm paper surface. Components use the semantic
+ * tokens below, never raw palette values.
  */
 :root {
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.145 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.439 0 0);
-  --accent: oklch(0.94 0 0);
-  --accent-foreground: oklch(0.145 0 0);
+  --background: #f8f6f2;
+  --foreground: #1f1b17;
+  --card: #ffffff;
+  --card-foreground: #1f1b17;
+  --popover: #ffffff;
+  --popover-foreground: #1f1b17;
+  --primary: #1f1b17;
+  --primary-foreground: #f8f6f2;
+  --secondary: #f0ece4;
+  --secondary-foreground: #1f1b17;
+  --muted: #f2eee7;
+  --muted-foreground: #5d554d;
+  --accent: #f0ece4;
+  --accent-foreground: #1f1b17;
   --destructive: #e54d2e;
   --destructive-hover: #dd4425;
   --destructive-active: #d13415;
@@ -35,8 +34,8 @@
   --danger-subtle-hover: #f52b0018;
   --danger-subtle-active: #ff2e003d;
   --danger-foreground: #d72400da;
-  --brand: #0090ff;
-  --brand-hover: #0588f0;
+  --brand: #b3730d;
+  --brand-hover: #9a620a;
   --brand-foreground: #ffffff;
   /* Translucent fills for buttons and controls: read on any surface. */
   --component: oklch(0 0 0 / 6.3%);
@@ -45,23 +44,23 @@
   --subtle-foreground: oklch(0 0 0 / 60.8%);
   --disabled: oklch(0 0 0 / 6.3%);
   --disabled-foreground: oklch(0 0 0 / 26.7%);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.94 0 0);
+  --border: #e0d8cc;
+  --input: #ece6dc;
   /* Edge of text fields: 3:1 or more on every surface (WCAG 1.4.11). */
   --field: oklch(0.556 0 0);
   --ring: oklch(0.556 0 0);
-  --chart-1: #0090ff;
+  --chart-1: #b3730d;
   --chart-2: oklch(0.55 0.22 264.53);
   --chart-3: oklch(0.72 0 0);
   --chart-4: oklch(0.92 0 0);
   --chart-5: oklch(0.56 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.145 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0 0);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar: #f8f6f2;
+  --sidebar-foreground: #1f1b17;
+  --sidebar-primary: #1f1b17;
+  --sidebar-primary-foreground: #f8f6f2;
+  --sidebar-accent: #f0ece4;
+  --sidebar-accent-foreground: #1f1b17;
+  --sidebar-border: #e0d8cc;
   --sidebar-ring: oklch(0.556 0 0);
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
@@ -85,21 +84,21 @@
 }
 
 .dark {
-  /* Surfaces get lighter as they rise: background < card < popover. */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.178 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(1 0 0 / 7.1%);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.25 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Warm Night Studio: warm charcoal surfaces with amber primary & brand accent. */
+  --background: #171412;
+  --foreground: #f4efe8;
+  --card: #211d1a;
+  --card-foreground: #f4efe8;
+  --popover: #2a2521;
+  --popover-foreground: #f4efe8;
+  --primary: #e0a43b;
+  --primary-foreground: #171412;
+  --secondary: #2a2521;
+  --secondary-foreground: #f4efe8;
+  --muted: #26211d;
+  --muted-foreground: #b3a99d;
+  --accent: #2a2521;
+  --accent-foreground: #f4efe8;
   --destructive: #e54d2e;
   --destructive-hover: #ec6142;
   --destructive-active: #ff977d;
@@ -108,32 +107,32 @@
   --danger-subtle-hover: #ff35232b;
   --danger-subtle-active: #fe332153;
   --danger-foreground: #ff6847eb;
-  --brand: #0090ff;
-  --brand-hover: #3b9eff;
-  --brand-foreground: #ffffff;
+  --brand: #e0a43b;
+  --brand-hover: #eab557;
+  --brand-foreground: #171412;
   --component: oklch(1 0 0 / 7.1%);
   --component-hover: oklch(1 0 0 / 10.5%);
   --component-active: oklch(1 0 0 / 13.4%);
   --subtle-foreground: oklch(1 0 0 / 68.5%);
   --disabled: oklch(1 0 0 / 3.4%);
   --disabled-foreground: oklch(1 0 0 / 33.2%);
-  --border: oklch(1 0 0 / 10.5%);
-  --input: oklch(0.32 0 0);
+  --border: #36302b;
+  --input: #2a2521;
   --field: oklch(0.556 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: #0090ff;
+  --ring: #e0a43b;
+  --chart-1: #e0a43b;
   --chart-2: oklch(0.58 0.21 260.84);
   --chart-3: oklch(0.708 0 0);
   --chart-4: oklch(0.556 0 0);
   --chart-5: oklch(0.922 0 0);
-  --sidebar: oklch(0.178 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.985 0 0);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: oklch(0.25 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10.5%);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #171412;
+  --sidebar-foreground: #f4efe8;
+  --sidebar-primary: #e0a43b;
+  --sidebar-primary-foreground: #171412;
+  --sidebar-accent: #2a2521;
+  --sidebar-accent-foreground: #f4efe8;
+  --sidebar-border: #36302b;
+  --sidebar-ring: #e0a43b;
   /* On a dark ground a light shadow does not show: these are darker and larger. */
   --shadow-2xs: 0px 1px 2px 0px rgb(0 0 0 / 0.5);
   --shadow-xs: 0px 1px 2px 0px rgb(0 0 0 / 0.5);

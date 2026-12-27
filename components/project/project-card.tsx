@@ -7,7 +7,7 @@ import { UserDisplayName } from "@/components/ui/user-display-name";
 import { ViewCountDisplay } from "@/components/ui/view-count-display";
 import type { Project } from "@/types/homepage";
 
-const FALLBACK_THUMBNAIL = "/vibedev-guest-avatar.png";
+const FALLBACK_THUMBNAIL = "/placeholder.svg";
 
 interface ProjectCardProps {
   /** Load the thumbnail right away (cards in the first row). */

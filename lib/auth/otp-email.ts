@@ -38,30 +38,31 @@ interface EmailCopy {
 // The code is never in the subject or preheader: both show on lock screens.
 const COPY: Record<Locale, EmailCopy> = {
   id: {
-    subject: "Kode masuk VibeDev ID kamu",
+    subject: "Kode masuk VibeCodeJogja kamu",
     preheader: (minutes) =>
       `Berlaku ${minutes} menit. Jangan bagikan ke siapa pun.`,
     heading: "Kode masuk kamu",
     intro: (email) =>
-      `Masukkan kode ini untuk masuk atau membuat akun VibeDev ID sebagai ${email}.`,
+      `Masukkan kode ini untuk masuk atau membuat akun VibeCodeJogja sebagai ${email}.`,
     expiry: (minutes) =>
       `Kode berlaku ${minutes} menit dan cuma bisa dipakai sekali.`,
-    noShare: "Jangan bagikan kode ini. Tim VibeDev ID tidak pernah memintanya.",
+    noShare:
+      "Jangan bagikan kode ini. Tim VibeCodeJogja tidak pernah memintanya.",
     ignore:
       "Bukan kamu yang minta? Abaikan saja email ini. Tanpa kode ini, tidak ada yang bisa masuk ke akun kamu.",
     footer: "Email ini dikirim otomatis. Balasan ke alamat ini tidak dibaca.",
   },
   en: {
-    subject: "Your VibeDev ID sign-in code",
+    subject: "Your VibeCodeJogja sign-in code",
     preheader: (minutes) =>
       `Expires in ${minutes} minutes. Don't share it with anyone.`,
     heading: "Your sign-in code",
     intro: (email) =>
-      `Enter this code to sign in or create your VibeDev ID account as ${email}.`,
+      `Enter this code to sign in or create your VibeCodeJogja account as ${email}.`,
     expiry: (minutes) =>
       `This code expires in ${minutes} minutes and works once.`,
     noShare:
-      "Don't share this code. The VibeDev ID team will never ask for it.",
+      "Don't share this code. The VibeCodeJogja team will never ask for it.",
     ignore:
       "Didn't ask for this? You can ignore this email. Nobody can sign in without this code.",
     footer:
@@ -98,7 +99,7 @@ export function buildOtpEmail(input: {
     "",
     "--",
     copy.footer,
-    "https://vibedeveloper.id",
+    "https://jogjavibecode.my.id",
   ].join("\n");
 
   const html = renderOtpEmailHtml({

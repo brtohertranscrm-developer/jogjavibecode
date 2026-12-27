@@ -15,7 +15,7 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "id";
 
-export const LOCALE_COOKIE_NAME = "vibedev_locale";
+export const LOCALE_COOKIE_NAME = "vcj_locale";
 
 /**
  * Name used before the rename (Next.js era). Still read as a fallback so
@@ -27,7 +27,7 @@ export const LEGACY_LOCALE_COOKIE_NAME = "NEXT_LOCALE";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** Written into SSR HTML so the client bundle can match the rendered locale. */
-export const SSR_LOCALE_GLOBAL = "__VIBEDEV_LOCALE__";
+export const SSR_LOCALE_GLOBAL = "__VCJ_LOCALE__";
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return (
@@ -77,9 +77,7 @@ export function readSsrLocaleMarker(): Locale | undefined {
     return undefined;
   }
   try {
-    return isLocale(window.__VIBEDEV_LOCALE__)
-      ? window.__VIBEDEV_LOCALE__
-      : undefined;
+    return isLocale(window.__VCJ_LOCALE__) ? window.__VCJ_LOCALE__ : undefined;
   } catch {
     return undefined;
   }

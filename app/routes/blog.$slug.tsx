@@ -8,7 +8,12 @@ import { escapeHtml } from "@/lib/auth/html";
 import { contentToHtml } from "@/lib/blog-utils";
 import { metaT, publicPageHead } from "@/lib/seo/page-meta";
 import { blogPostingSchema } from "@/lib/seo/schema-templates";
+import { getServerSession } from "@/lib/server/auth";
 import { fetchPostDetailBySlug } from "@/lib/server/blog-public";
+import {
+  fetchPostReactionSummary,
+  fetchPostRequoteContext,
+} from "@/lib/server/post-reactions-public";
 
 type BlogPostLoaderData = BlogPostDataProps & { slug: string };
 
@@ -20,10 +25,13 @@ const loadBlogPostData = createServerFn({ method: "GET" })
       throw notFound();
     }
 
-    const { comments: initialComments } = await getComments(
-      "post",
-      detail.post.id
-    );
+    const session = await getServerSession();
+    const [{ comments: initialComments }, initialReactions, requoteContext] =
+      await Promise.all([
+        getComments("post", detail.post.id),
+        fetchPostReactionSummary(detail.post.id, session?.user?.id ?? null),
+        fetchPostRequoteContext(detail.post.id, detail.post.quoted_post_id),
+      ]);
 
     // Render the TipTap JSON to sanitized HTML here, once, so the browser
     // gets a string and never loads the serializer or DOMPurify.
@@ -38,6 +46,9 @@ const loadBlogPostData = createServerFn({ method: "GET" })
       contentHtml,
       viewCount: detail.viewCount,
       initialComments,
+      initialReactions,
+      quotedPost: requoteContext.quotedPost,
+      responses: requoteContext.responses,
       slug,
     };
   });
@@ -58,14 +69,14 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
 
-    const authorName = post.author?.display_name || "VibeDev ID";
+    const authorName = post.author?.display_name || "VibeCodeJogja";
     const postTagsList = post.tags
       .map((tag) => tag.post_tags?.name)
       .filter((name): name is string => Boolean(name));
     const description =
       post.excerpt || t("postDescription", { title: post.title });
     const page = publicPageHead({
-      title: `${post.title} | VibeDev ID`,
+      title: `${post.title} | VibeCodeJogja`,
       description,
       path: `/blog/${loaderData.slug}`,
       image: post.cover_image,
@@ -91,8 +102,16 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPostRoute() {
-  const { post, contentHtml, viewCount, initialComments, slug } =
-    Route.useLoaderData();
+  const {
+    post,
+    contentHtml,
+    viewCount,
+    initialComments,
+    initialReactions,
+    quotedPost,
+    responses,
+    slug,
+  } = Route.useLoaderData();
 
   const blogPosting = blogPostingSchema(post, slug);
 
@@ -102,7 +121,10 @@ function BlogPostRoute() {
       <BlogPostData
         contentHtml={contentHtml}
         initialComments={initialComments}
+        initialReactions={initialReactions}
         post={post}
+        quotedPost={quotedPost}
+        responses={responses}
         viewCount={viewCount}
       />
     </>

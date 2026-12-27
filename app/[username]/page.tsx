@@ -33,6 +33,9 @@ function buildEditDefaults(user: ProfileUser) {
     avatar: user.avatar_url || "/placeholder.svg",
     bio: user.bio || "",
     location: user.location || "",
+    origin_badge: user.origin_badge ?? null,
+    role_tags: user.role_tags ?? [],
+    open_to_collab: user.open_to_collab ?? false,
     website: user.website || "",
     github_url: user.github_url || "",
     x_url: user.x_url || user.twitter_url || "",
@@ -65,6 +68,9 @@ export default function ProfilePage({
     username: string;
     bio: string;
     location: string;
+    origin_badge?: string | null;
+    role_tags?: string[];
+    open_to_collab?: boolean;
     website: string;
     github_url: string;
     x_url: string;
@@ -74,6 +80,12 @@ export default function ProfilePage({
   }) => {
     setSaving(true);
     try {
+      const originBadge =
+        profileData.origin_badge === "jogja_local" ||
+        profileData.origin_badge === "jogja_diaspora" ||
+        profileData.origin_badge === "global_member"
+          ? profileData.origin_badge
+          : null;
       const result = await updateUserProfileFn({
         data: {
           currentUsername: user.username,
@@ -83,6 +95,9 @@ export default function ProfilePage({
             bio: profileData.bio,
             avatar_url: profileData.avatar_url,
             location: profileData.location,
+            origin_badge: originBadge,
+            role_tags: profileData.role_tags,
+            open_to_collab: profileData.open_to_collab,
             website: profileData.website,
             github_url: profileData.github_url,
             x_url: profileData.x_url,

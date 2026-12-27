@@ -17,9 +17,15 @@ const STATIC_ROUTES: Array<{
   changefreq: string;
 }> = [
   { path: "", priority: "1.0", changefreq: "daily" },
-  { path: "/project/list", priority: "0.8", changefreq: "daily" },
+  { path: "/showcase", priority: "0.9", changefreq: "daily" },
+  { path: "/resources", priority: "0.9", changefreq: "daily" },
+  { path: "/events", priority: "0.8", changefreq: "daily" },
+  { path: "/members", priority: "0.7", changefreq: "daily" },
+  { path: "/about", priority: "0.6", changefreq: "monthly" },
+  { path: "/code-of-conduct", priority: "0.4", changefreq: "yearly" },
+  { path: "/project/list", priority: "0.7", changefreq: "daily" },
   { path: "/blog", priority: "0.8", changefreq: "daily" },
-  { path: "/event/list", priority: "0.7", changefreq: "daily" },
+  { path: "/event/list", priority: "0.6", changefreq: "daily" },
   { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
   { path: "/terms-of-service", priority: "0.3", changefreq: "yearly" },
 ];

@@ -58,6 +58,7 @@ describe("getSidebarNavGroups", () => {
       [
         "/dashboard?tab=comments",
         "/dashboard?tab=events-approval",
+        "/dashboard?tab=resources-approval",
         "/dashboard?tab=testimonials",
         "/dashboard?tab=videos",
       ].sort()

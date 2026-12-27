@@ -1,4 +1,7 @@
-import { Image } from "@unpic/react";
+import { Logo } from "@/components/logo";
+import { cn } from "@/lib/utils";
+
+const BRAND_NAME = "VibeCodeJogja";
 
 interface AdaptiveLogoProps {
   alt?: string;
@@ -7,28 +10,21 @@ interface AdaptiveLogoProps {
 
 export function AdaptiveLogo({
   className = "h-7 w-auto md:h-8",
-  alt = "VibeDev ID Logo",
+  alt = BRAND_NAME,
 }: AdaptiveLogoProps) {
   return (
-    <div className="relative">
-      {/* Light mode logo - visible in light mode, hidden in dark mode */}
-      <Image
-        alt={alt}
-        className={`${className} block transition-opacity duration-300 dark:hidden`}
-        height={120}
-        src="/vibedevid_final_black.svg"
-        width={704}
-      />
-
-      {/* Dark mode logo - hidden in light mode, visible in dark mode */}
-      <Image
-        alt={alt}
-        aria-hidden="true"
-        className={`${className} hidden transition-opacity duration-300 dark:block`}
-        height={120}
-        src="/vibedevid_final_white.svg"
-        width={704}
-      />
-    </div>
+    <span
+      aria-label={alt}
+      className={cn(
+        "text-foreground inline-flex items-center gap-2 font-semibold tracking-tight select-none",
+        className
+      )}
+      role="img"
+    >
+      <span className="bg-primary text-primary-foreground inline-flex size-7 items-center justify-center rounded-md">
+        <Logo height={18} width={18} />
+      </span>
+      <span className="text-base leading-none md:text-lg">{BRAND_NAME}</span>
+    </span>
   );
 }

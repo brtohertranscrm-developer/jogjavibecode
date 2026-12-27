@@ -18,6 +18,7 @@ const blogPostPayloadSchema = z.object({
   content: z.union([z.record(z.string(), z.unknown()), z.string()]),
   excerpt: z.string().optional(),
   cover_image: z.string().optional(),
+  quoted_post_id: z.string().uuid().optional(),
   status: z.enum(["published", "draft"]).optional(),
   tags: PostTagsSchema.optional(),
 });

@@ -4,6 +4,11 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite-plus";
 
+const nitroPreset =
+  process.env.NITRO_PRESET === "node_server"
+    ? "node_server"
+    : "cloudflare_module";
+
 export default defineConfig({
   // Pre-commit (vp staged): lint and format staged files with Ultracite (Biome).
   staged: {
@@ -27,11 +32,15 @@ export default defineConfig({
     viteReact(),
     nitro({
       compatibilityDate: "2024-09-19",
-      preset: "cloudflare_module",
-      cloudflare: {
-        deployConfig: false,
-        nodeCompat: true,
-      },
+      preset: nitroPreset,
+      ...(nitroPreset === "cloudflare_module"
+        ? {
+            cloudflare: {
+              deployConfig: false,
+              nodeCompat: true,
+            },
+          }
+        : {}),
       // Long-lived caching for static public assets. Nitro writes these into the
       // generated `_headers` file (Cloudflare honours them). The hashed JS/CSS in
       // `/assets/**` is already handled by the framework; `/optimized/**` holds the

@@ -44,6 +44,7 @@ export async function createBlogPost(data: {
   content: Record<string, unknown> | string;
   excerpt?: string;
   cover_image?: string;
+  quoted_post_id?: string;
   status?: "published" | "draft";
   tags?: string[];
 }) {
@@ -89,6 +90,10 @@ export async function createBlogPost(data: {
               excerpt: data.excerpt,
               coverImage: data.cover_image,
               authorId: session.user.id,
+              quotedPostId:
+                data.quoted_post_id && UUID_PATTERN.test(data.quoted_post_id)
+                  ? data.quoted_post_id
+                  : null,
               readTimeMinutes: readTime,
               status: data.status || "published",
               publishedAt: data.status === "published" ? new Date() : null,

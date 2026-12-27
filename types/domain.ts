@@ -10,7 +10,10 @@ export interface UserProfileDto {
   isSuspended: boolean;
   joinedAt: string | null;
   location: string | null;
+  openToCollab?: boolean;
+  originBadge?: string | null;
   role: number;
+  roleTags?: string[];
   threadsUrl: string | null;
   twitterUrl: string | null;
   updatedAt: string | null;
@@ -30,6 +33,7 @@ export interface ProjectDto {
   imageKeys: string[] | null;
   imageUrl: string | null;
   imageUrls: string[] | null;
+  repoUrl?: string | null;
   slug: string;
   tagline: string | null;
   tags: string[];
@@ -47,6 +51,7 @@ export interface PostDto {
   featured: boolean | null;
   id: string;
   publishedAt: string | null;
+  quotedPostId?: string | null;
   readTimeMinutes: number | null;
   slug: string;
   status: string;

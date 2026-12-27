@@ -26,7 +26,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
 
   const teams = [
     {
-      name: "VibeDev ID Community",
+      name: "VibeCodeJogja",
       logo: Logo,
       plan: "Admin Dashboard",
     },

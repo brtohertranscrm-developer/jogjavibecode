@@ -37,7 +37,7 @@ export function renderOtpEmailHtml(v: OtpEmailTemplateValues): string {
         <!-- Wordmark -->
         <tr>
           <td style="padding:0 4px 16px 4px;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#0a0a0a;letter-spacing:-0.2px;">
-            VibeDev ID
+            VibeCodeJogja
           </td>
         </tr>
         <!-- Card -->
@@ -85,7 +85,7 @@ export function renderOtpEmailHtml(v: OtpEmailTemplateValues): string {
         <tr>
           <td style="padding:16px 4px 0 4px;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#737373;">
             ${v.footer}<br>
-            <a href="https://vibedeveloper.id" style="color:#525252;text-decoration:underline;">vibedeveloper.id</a>
+            <a href="https://jogjavibecode.my.id" style="color:#525252;text-decoration:underline;">jogjavibecode.my.id</a>
           </td>
         </tr>
       </table>

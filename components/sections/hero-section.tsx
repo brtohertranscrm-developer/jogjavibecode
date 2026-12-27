@@ -1,18 +1,15 @@
 /**
- * Hero Section Component
- * Homepage hero with animated title, CTA buttons, and a Claude Code terminal session
+ * Hero Section Component — Warm Night Studio split editorial layout
+ * Left: hospitality greeting, animated heading, subtitle, and primary CTAs.
+ * Right: community shortcut panel linking to Showcase, Resources, Events, and Members.
  */
 
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Users, Wrench } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Fragment, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { ClaudeSession } from "@/components/brainless/blocks/claude-session";
-import { AnimatedGradientText } from "@/components/ui/animated-gradient-text";
 import { Button } from "@/components/ui/button";
-import { DigitalWater } from "@/components/ui/digital-water";
-import { useLocale } from "@/hooks/use-locale";
 import { JOIN_COMMUNITY_URL } from "@/lib/seo/site-url";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +17,6 @@ const HERO_WORD_STAGGER_S = 0.06;
 const HERO_MAX_STAGGER_S = 0.42;
 const HERO_SUBTITLE_DELAY_S = 0.3;
 
-// CSS entrance: plays at first paint without JS, so the server HTML is never
-// stuck hidden. Reduced motion shows everything at once.
 const HERO_ENTER =
   "animate-in fade-in fill-mode-backwards duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:animate-none";
 const WORD_ENTER = `${HERO_ENTER} slide-in-from-bottom-8 blur-in-4`;
@@ -68,12 +63,6 @@ export function HeroSection({
   handleViewShowcase,
 }: HeroSectionProps) {
   const { t } = useTranslation("hero");
-  const locale = useLocale();
-
-  // On mobile the Indonesian heading reads best as three balanced lines:
-  // "Komunitas" / "Vibe Coding No. 1" / "di Indonesia". This regroups words
-  // across the desktop line break, so it needs explicit mobile-only breaks.
-  const useIdMobileLayout = locale === "id";
 
   const titleLine1Text = t("titleLine1");
   const titleLine2Text = t("titleLine2");
@@ -94,35 +83,56 @@ export function HeroSection({
       HERO_MAX_STAGGER_S
     ) + HERO_SUBTITLE_DELAY_S;
 
+  const shortcuts = [
+    {
+      to: "/showcase" as const,
+      icon: Compass,
+      title: t("shortcuts.showcaseTitle"),
+      description: t("shortcuts.showcaseDesc"),
+    },
+    {
+      to: "/resources" as const,
+      icon: Wrench,
+      title: t("shortcuts.resourcesTitle"),
+      description: t("shortcuts.resourcesDesc"),
+    },
+    {
+      to: "/events" as const,
+      icon: CalendarDays,
+      title: t("shortcuts.eventsTitle"),
+      description: t("shortcuts.eventsDesc"),
+    },
+    {
+      to: "/members" as const,
+      icon: Users,
+      title: t("shortcuts.membersTitle"),
+      description: t("shortcuts.membersDesc"),
+    },
+  ];
+
   return (
-    <section className="bg-grid-pattern relative mt-0 py-16 sm:py-20 lg:py-28">
-      <DigitalWater className="absolute inset-0" />
-      <div className="from-background/80 via-background/60 to-background/80 absolute inset-0 bg-gradient-to-b" />
+    <section className="border-border/60 relative mt-0 overflow-hidden border-b pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+      <div className="bg-primary/8 pointer-events-none absolute -top-24 left-1/2 h-72 w-full max-w-4xl -translate-x-1/2 rounded-full blur-3xl" />
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-10 sm:space-y-12">
-          <div className="space-y-6 text-center sm:space-y-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          <div className="space-y-6 text-left sm:space-y-7">
             <a
-              className="inline-block cursor-pointer transition-transform duration-200 hover:scale-105"
+              className="text-primary inline-block text-sm font-medium tracking-wide transition-colors hover:underline"
               href={JOIN_COMMUNITY_URL}
               rel="noopener noreferrer"
               target="_blank"
             >
-              <AnimatedGradientText className="transition-all duration-300 hover:shadow-[inset_0_-5px_10px_color-mix(in_oklch,var(--foreground)_15%,transparent)]">
-                <span
-                  className={cn(
-                    "animate-gradient from-foreground via-foreground/70 to-foreground dark:from-primary dark:via-primary/80 dark:to-primary inline bg-[length:var(--bg-size)_100%] bg-gradient-to-r bg-clip-text text-transparent"
-                  )}
-                >
-                  {t("announcement")}
-                </span>
-                <span className="text-primary ml-2 font-semibold">
+              <span>{t("announcement")}</span>
+              {t("readLatest") ? (
+                <span className="text-foreground ml-2 font-semibold">
                   {t("readLatest")}
                 </span>
-              </AnimatedGradientText>
+              ) : null}
             </a>
 
-            <h1 className="text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl sm:leading-[1.05] md:text-6xl lg:text-7xl">
-              {titleLine1Items.map((item, index) => (
+            <h1 className="text-foreground text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              {titleLine1Items.map((item) => (
                 <Fragment key={item.key}>
                   <span
                     className={cn("mr-2 inline-block sm:mr-3", WORD_ENTER)}
@@ -130,35 +140,29 @@ export function HeroSection({
                   >
                     {item.word}
                   </span>
-                  {useIdMobileLayout && index === 0 && (
-                    <br aria-hidden="true" className="sm:hidden" />
-                  )}
                 </Fragment>
               ))}
-              <br
-                aria-hidden="true"
-                className={cn(useIdMobileLayout && "hidden sm:block")}
-              />
-              {titleLine2Items.map((item, index) => (
+              <br aria-hidden="true" />
+              {titleLine2Items.map((item) => (
                 <Fragment key={item.key}>
                   <span
-                    className={cn("mr-2 inline-block sm:mr-3", WORD_ENTER)}
+                    className={cn(
+                      "text-primary mr-2 inline-block sm:mr-3",
+                      WORD_ENTER
+                    )}
                     style={delayStyle(
                       getWordAnimationDelay(item.index + titleLine1.length)
                     )}
                   >
                     {item.word}
                   </span>
-                  {useIdMobileLayout && index === 1 && (
-                    <br aria-hidden="true" className="sm:hidden" />
-                  )}
                 </Fragment>
               ))}
             </h1>
 
             <p
               className={cn(
-                "text-muted-foreground mx-auto max-w-2xl text-center text-lg leading-relaxed md:text-xl",
+                "text-muted-foreground max-w-2xl text-base leading-relaxed sm:text-lg",
                 WORD_ENTER
               )}
               style={delayStyle(subtitleDelay)}
@@ -167,10 +171,7 @@ export function HeroSection({
             </p>
 
             <div
-              className={cn(
-                "flex flex-col justify-center gap-4 sm:flex-row sm:justify-center",
-                WORD_ENTER
-              )}
+              className={cn("flex flex-wrap gap-3", WORD_ENTER)}
               style={delayStyle(subtitleDelay + 0.12)}
             >
               <Button
@@ -194,27 +195,45 @@ export function HeroSection({
             </div>
           </div>
 
-          <div
+          <aside
             className={cn(
-              "relative mx-auto max-w-4xl",
+              "border-border bg-card rounded-2xl border p-5 shadow-lg",
               HERO_ENTER,
-              "zoom-in-97 slide-in-from-bottom-6 duration-600"
+              "slide-in-from-bottom-6 duration-600"
             )}
-            style={delayStyle(subtitleDelay + 0.2)}
+            style={delayStyle(subtitleDelay + 0.16)}
           >
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0d0f] text-left shadow-[0_40px_120px_-30px_rgba(0,0,0,0.7)]">
-              <div className="flex items-center border-b border-white/5 px-3 py-3 sm:px-4">
-                <div aria-hidden className="flex gap-2">
-                  <i className="size-3 rounded-full bg-[#ff5f57]" />
-                  <i className="size-3 rounded-full bg-[#febc2e]" />
-                  <i className="size-3 rounded-full bg-[#28c840]" />
-                </div>
-              </div>
-              <div className="min-w-0 px-3 py-4 sm:px-5 sm:py-5">
-                <ClaudeSession />
-              </div>
+            <p className="text-muted-foreground mb-3 px-1 text-xs font-semibold tracking-wider uppercase">
+              {t("shortcuts.label")}
+            </p>
+            <div className="grid gap-2.5">
+              {shortcuts.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    className="group border-border bg-secondary/70 hover:border-primary/50 hover:bg-secondary flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors"
+                    key={item.to}
+                    to={item.to}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="bg-background text-primary border-border inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+                        <Icon className="size-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-foreground truncate text-sm font-semibold">
+                          {item.title}
+                        </p>
+                        <p className="text-muted-foreground truncate text-xs">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowRight className="text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                );
+              })}
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>

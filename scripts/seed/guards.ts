@@ -1,9 +1,6 @@
 import { normalizeHostname } from "@/lib/seo/site-url";
 
-export const PRODUCTION_SITE_HOSTS = [
-  "vibedeveloper.id",
-  "vibedevid.com",
-] as const;
+export const PRODUCTION_SITE_HOSTS = ["jogjavibecode.my.id"] as const;
 
 export function isProductionSiteUrl(url: string | undefined): boolean {
   if (!url) {

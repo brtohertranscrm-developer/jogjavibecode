@@ -68,8 +68,8 @@ export function ClaudeHeader({
   version = "v2.1.206",
   user = "Faiz",
   model = "Mythos 5.1 with xhigh effort · Claude Max",
-  org = "faiz@vibedeveloper.id's Organization",
-  cwd = "~/dev/vibedevid",
+  org = "hello@jogjavibecode.my.id's Organization",
+  cwd = "~/dev/jogjavibecode",
   tips = ["Ask Claude to create a new app or clone a repo"],
   whatsNew = [
     "Added directory path suggestions to /cd",

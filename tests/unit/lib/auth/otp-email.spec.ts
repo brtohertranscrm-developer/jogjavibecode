@@ -4,22 +4,22 @@ import { buildOtpEmail, resolveEmailLocale } from "@/lib/auth/otp-email";
 const IMG_TAG_RE = /<img\b/iu;
 
 describe("resolveEmailLocale", () => {
-  it("uses the vibedev_locale cookie", () => {
+  it("uses the vcj_locale cookie", () => {
     expect(
-      resolveEmailLocale(new Headers({ cookie: "a=1; vibedev_locale=en" }))
+      resolveEmailLocale(new Headers({ cookie: "a=1; vcj_locale=en" }))
     ).toBe("en");
-    expect(
-      resolveEmailLocale(new Headers({ cookie: "vibedev_locale=id" }))
-    ).toBe("id");
+    expect(resolveEmailLocale(new Headers({ cookie: "vcj_locale=id" }))).toBe(
+      "id"
+    );
   });
 
   it("falls back to Accept-Language, then Indonesian", () => {
     expect(
       resolveEmailLocale(new Headers({ "accept-language": "en-US,en;q=0.9" }))
     ).toBe("en");
-    expect(
-      resolveEmailLocale(new Headers({ cookie: "vibedev_locale=fr" }))
-    ).toBe("id");
+    expect(resolveEmailLocale(new Headers({ cookie: "vcj_locale=fr" }))).toBe(
+      "id"
+    );
     expect(resolveEmailLocale(undefined)).toBe("id");
   });
 });
@@ -42,14 +42,14 @@ describe("buildOtpEmail", () => {
 
   it("writes Indonesian copy", () => {
     const email = buildOtpEmail({ ...base, locale: "id" });
-    expect(email.subject).toBe("Kode masuk VibeDev ID kamu");
+    expect(email.subject).toBe("Kode masuk VibeCodeJogja kamu");
     expect(email.text).toContain("10 menit");
     expect(email.html).toContain('lang="id"');
   });
 
   it("writes English copy", () => {
     const email = buildOtpEmail({ ...base, locale: "en" });
-    expect(email.subject).toBe("Your VibeDev ID sign-in code");
+    expect(email.subject).toBe("Your VibeCodeJogja sign-in code");
     expect(email.text).toContain("10 minutes");
   });
 

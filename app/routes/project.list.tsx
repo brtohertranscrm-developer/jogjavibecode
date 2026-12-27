@@ -52,7 +52,7 @@ const loadProjectListData = createServerFn({ method: "GET" })
     }));
     const normalizedProjects = page.projects.map((project) => ({
       ...project,
-      image: project.image ?? "/vibedev-guest-avatar.png",
+      image: project.image ?? "/placeholder.svg",
     }));
 
     return {

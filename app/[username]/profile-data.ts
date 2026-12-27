@@ -23,7 +23,10 @@ export interface ProfileUser {
   instagram_url: string | null;
   joined_at: string;
   location: string | null;
+  open_to_collab?: boolean;
+  origin_badge?: string | null;
   role?: number | null;
+  role_tags?: string[];
   threads_url: string | null;
   twitter_url: string | null;
   username: string;
@@ -202,6 +205,9 @@ async function fetchUserProfileWithStats(username: string) {
     bio: profile.bio,
     avatar_url: profile.avatarUrl,
     location: profile.location,
+    origin_badge: profile.originBadge ?? null,
+    role_tags: profile.roleTags ?? [],
+    open_to_collab: profile.openToCollab ?? false,
     website: profile.website,
     github_url: profile.githubUrl,
     x_url: profile.xUrl,

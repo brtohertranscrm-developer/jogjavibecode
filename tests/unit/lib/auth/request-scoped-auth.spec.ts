@@ -24,12 +24,12 @@ const { getAuth } = await import("@/lib/auth/server");
 
 describe("getAuth", () => {
   it("builds one Better Auth instance per request, on that request's db client", () => {
-    requestState.current = new Request("https://vibedeveloper.id/a");
+    requestState.current = new Request("https://jogjavibecode.my.id/a");
     const first = getAuth();
     expect(getAuth()).toBe(first);
     expect(getDb).toHaveBeenCalledTimes(1);
 
-    requestState.current = new Request("https://vibedeveloper.id/b");
+    requestState.current = new Request("https://jogjavibecode.my.id/b");
     expect(getAuth()).not.toBe(first);
     expect(getDb).toHaveBeenCalledTimes(2);
   });

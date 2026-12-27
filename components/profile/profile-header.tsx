@@ -1,10 +1,12 @@
-import { Calendar, Edit, Globe, MapPin } from "lucide-react";
+import { Calendar, Edit, Globe, Handshake, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   BrandGithub,
   BrandInstagram,
   BrandThreads,
   BrandX,
 } from "@/components/icons/brand-icons";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { UserDisplayName } from "@/components/ui/user-display-name";
@@ -20,7 +22,10 @@ interface ProfileHeaderUser {
   joined_at: string | number | Date;
   location?: string | null;
   name?: string | null;
+  open_to_collab?: boolean;
+  origin_badge?: string | null;
   role?: number | null;
+  role_tags?: string[];
   threads_url?: string | null;
   twitter_url?: string | null;
   username?: string | null;
@@ -35,6 +40,7 @@ interface ProfileHeaderProps {
 }
 
 export function ProfileHeader({ user, isOwner, onEdit }: ProfileHeaderProps) {
+  const { t } = useTranslation("profile");
   if (!user) {
     return null;
   }
@@ -86,6 +92,28 @@ export function ProfileHeader({ user, isOwner, onEdit }: ProfileHeaderProps) {
             <p className="text-muted-foreground text-lg font-medium">
               @{user.username}
             </p>
+            {user.origin_badge ||
+            (user.role_tags && user.role_tags.length > 0) ||
+            user.open_to_collab ? (
+              <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
+                {user.origin_badge ? (
+                  <Badge variant="secondary">
+                    {t(`origins.${user.origin_badge}`)}
+                  </Badge>
+                ) : null}
+                {user.open_to_collab ? (
+                  <Badge className="gap-1" variant="default">
+                    <Handshake className="size-3" />
+                    {t("openToCollabBadge")}
+                  </Badge>
+                ) : null}
+                {(user.role_tags ?? []).map((tag) => (
+                  <Badge key={tag} variant="outline">
+                    {t(`roles.${tag}`, { defaultValue: tag })}
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <p className="text-foreground/90 mb-6 max-w-2xl text-base leading-relaxed">

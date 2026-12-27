@@ -17,30 +17,44 @@ import {
 import { authUser } from "./auth";
 
 // App profile table — 1:1 with Better Auth user (same UUID)
-export const users = pgTable("users", {
-  id: text("id")
-    .primaryKey()
-    .references(() => authUser.id, { onDelete: "cascade" }),
-  username: text("username").notNull().unique(),
-  displayName: text("display_name").notNull(),
-  bio: text("bio"),
-  avatarUrl: text("avatar_url"),
-  location: text("location"),
-  website: text("website"),
-  githubUrl: text("github_url"),
-  twitterUrl: text("twitter_url"),
-  xUrl: text("x_url"),
-  instagramUrl: text("instagram_url"),
-  threadsUrl: text("threads_url"),
-  role: integer("role").notNull().default(2),
-  isSuspended: boolean("is_suspended").default(false),
-  suspensionReason: text("suspension_reason"),
-  suspendedAt: timestamp("suspended_at", { withTimezone: true }),
-  joinedAt: timestamp("joined_at", { withTimezone: true }).defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
-  // NULL until the user claims a username in onboarding (migration 09).
-  usernameClaimedAt: timestamp("username_claimed_at", { withTimezone: true }),
-});
+export const users = pgTable(
+  "users",
+  {
+    id: text("id")
+      .primaryKey()
+      .references(() => authUser.id, { onDelete: "cascade" }),
+    username: text("username").notNull().unique(),
+    displayName: text("display_name").notNull(),
+    bio: text("bio"),
+    avatarUrl: text("avatar_url"),
+    location: text("location"),
+    originBadge: text("origin_badge"),
+    roleTags: text("role_tags").array().notNull().default(sql`'{}'::text[]`),
+    openToCollab: boolean("open_to_collab").notNull().default(false),
+    website: text("website"),
+    githubUrl: text("github_url"),
+    twitterUrl: text("twitter_url"),
+    xUrl: text("x_url"),
+    instagramUrl: text("instagram_url"),
+    threadsUrl: text("threads_url"),
+    role: integer("role").notNull().default(2),
+    isSuspended: boolean("is_suspended").default(false),
+    suspensionReason: text("suspension_reason"),
+    suspendedAt: timestamp("suspended_at", { withTimezone: true }),
+    joinedAt: timestamp("joined_at", { withTimezone: true }).defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
+    // NULL until the user claims a username in onboarding (migration 09).
+    usernameClaimedAt: timestamp("username_claimed_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("idx_users_origin_badge").on(table.originBadge),
+    index("idx_users_open_to_collab").on(table.openToCollab),
+    check(
+      "users_origin_badge_check",
+      sql`${table.originBadge} IS NULL OR ${table.originBadge} IN ('jogja_local', 'jogja_diaspora', 'global_member')`
+    ),
+  ]
+);
 
 export const projects = pgTable(
   "projects",
@@ -53,6 +67,7 @@ export const projects = pgTable(
     description: text("description"),
     category: text("category").notNull(),
     websiteUrl: text("website_url"),
+    repoUrl: text("repo_url"),
     imageUrl: text("image_url"),
     imageUrls: text("image_urls").array(),
     imageKeys: text("image_keys").array(),
@@ -121,6 +136,7 @@ export const posts = pgTable(
     authorId: text("author_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    quotedPostId: uuid("quoted_post_id"),
     status: text("status").notNull().default("draft"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
@@ -134,6 +150,36 @@ export const posts = pgTable(
   (table) => [
     uniqueIndex("posts_slug_key").on(table.slug),
     index("idx_posts_status_published_at").on(table.status, table.publishedAt),
+    index("idx_posts_quoted_post_id").on(table.quotedPostId),
+  ]
+);
+
+export const postReactions = pgTable(
+  "post_reactions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    postId: uuid("post_id")
+      .notNull()
+      .references(() => posts.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reactionType: text("reaction_type").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("idx_post_reactions_post_id").on(table.postId),
+    uniqueIndex("post_reactions_post_user_type_uidx").on(
+      table.postId,
+      table.userId,
+      table.reactionType
+    ),
+    check(
+      "post_reactions_type_check",
+      sql`${table.reactionType} IN ('like', 'helpful', 'inspiring')`
+    ),
   ]
 );
 
@@ -339,6 +385,54 @@ export const testimonials = pgTable(
     ),
     check(
       "testimonials_status_check",
+      sql`${table.status} IN ('pending', 'approved', 'rejected')`
+    ),
+  ]
+);
+
+export const resources = pgTable(
+  "resources",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    name: text("name").notNull(),
+    description: text("description").notNull(),
+    url: text("url").notNull(),
+    repoUrl: text("repo_url"),
+    category: text("category").notNull(),
+    pricingModel: text("pricing_model").notNull(),
+    curationStatus: text("curation_status").notNull().default("community_pick"),
+    status: text("status").notNull().default("pending"),
+    tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
+    submittedBy: text("submitted_by").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("idx_resources_status_category").on(table.status, table.category),
+    index("idx_resources_pricing_model").on(table.pricingModel),
+    index("idx_resources_submitted_by").on(table.submittedBy),
+    check(
+      "resources_category_check",
+      sql`${table.category} IN ('open_source_templates', 'api_providers', 'vibe_coding_tools', 'ui_design_assets', 'rules_prompts')`
+    ),
+    check(
+      "resources_pricing_model_check",
+      sql`${table.pricingModel} IN ('open_source', 'free', 'freemium', 'paid')`
+    ),
+    check(
+      "resources_curation_status_check",
+      sql`${table.curationStatus} IN ('verified', 'community_pick')`
+    ),
+    check(
+      "resources_status_check",
       sql`${table.status} IN ('pending', 'approved', 'rejected')`
     ),
   ]

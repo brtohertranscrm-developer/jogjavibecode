@@ -5,10 +5,10 @@ import { Button } from "../ui/button";
 export default function NotFoundError() {
   return (
     <main className="h-svh outline-none" id="main-content" tabIndex={-1}>
-      <title>Halaman tidak ditemukan | VibeDev ID</title>
+      <title>Halaman tidak ditemukan | VibeCodeJogja</title>
       <meta content="noindex, nofollow" name="robots" />
       <meta
-        content="Halaman yang Anda buka tidak ada di VibeDev ID."
+        content="Halaman yang Anda buka tidak ada di VibeCodeJogja."
         name="description"
       />
       <div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
