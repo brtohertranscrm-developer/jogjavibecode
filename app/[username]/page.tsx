@@ -3,6 +3,7 @@ import {
   FilePenLine,
   FileText,
   FolderOpen,
+  KeyRound,
   LayoutGrid,
   User,
 } from "lucide-react";
@@ -15,6 +16,7 @@ import type {
 } from "@/app/[username]/profile-data";
 import { BlogTab } from "@/components/profile/blog-tab";
 import { EmptyState } from "@/components/profile/empty-state";
+import { PasskeyManager } from "@/components/profile/passkey-manager";
 import { ProfileHeader } from "@/components/profile/profile-header";
 import { ProfileStats } from "@/components/profile/profile-stats";
 import { ProjectTab } from "@/components/profile/project-tab";
@@ -52,6 +54,7 @@ export default function ProfilePage({
 }) {
   const router = useRouter();
   const { t } = useTranslation("common");
+  const { t: tAuth } = useTranslation("auth");
   const { isOwner, user } = data;
 
   const [showEditDialog, setShowEditDialog] = useState(false);
@@ -189,6 +192,15 @@ export default function ProfilePage({
                 <User className="h-4 w-4" />
                 About
               </TabsTrigger>
+              {isOwner ? (
+                <TabsTrigger
+                  className="data-[state=active]:bg-background gap-2 px-4 py-2"
+                  value="passkeys"
+                >
+                  <KeyRound className="h-4 w-4" />
+                  {tAuth("passkey.tabTitle")}
+                </TabsTrigger>
+              ) : null}
             </TabsList>
           </div>
 
@@ -291,6 +303,17 @@ export default function ProfilePage({
               </div>
             </ScaleIn>
           </TabsContent>
+
+          {isOwner ? (
+            <TabsContent
+              className="mt-0 focus-visible:outline-none"
+              value="passkeys"
+            >
+              <ScaleIn>
+                <PasskeyManager username={user.username} />
+              </ScaleIn>
+            </TabsContent>
+          ) : null}
         </Tabs>
       </main>
 

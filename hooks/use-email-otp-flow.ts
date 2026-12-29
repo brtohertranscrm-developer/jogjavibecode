@@ -24,6 +24,9 @@ export type EmailError =
   | { key: "generic" }
   | { key: "codeExpiredBody" };
 
+export type PasskeySignInError =
+  "cancelled" | "unsupported" | "signInFailed" | "network";
+
 export type CodeStatus = "idle" | "verifying" | "wrong" | "locked" | "expired";
 
 export type CodeMessage =
@@ -71,6 +74,10 @@ export function useEmailOtpFlow(input: { step?: "code"; redirectTo?: string }) {
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<EmailError | null>(null);
   const [sending, setSending] = useState(false);
+  const [signingInPasskey, setSigningInPasskey] = useState(false);
+  const [passkeyError, setPasskeyError] = useState<PasskeySignInError | null>(
+    null
+  );
 
   const [pending, setPending] = useState<OtpPending | null>(null);
   const [code, setCode] = useState("");
@@ -161,6 +168,9 @@ export function useEmailOtpFlow(input: { step?: "code"; redirectTo?: string }) {
   const changeEmail = useCallback(
     (value: string) => {
       setEmail(value);
+      if (passkeyError) {
+        setPasskeyError(null);
+      }
       // Live validation only after an error has been shown.
       if (emailError) {
         setEmailError(
@@ -168,13 +178,58 @@ export function useEmailOtpFlow(input: { step?: "code"; redirectTo?: string }) {
         );
       }
     },
-    [emailError]
+    [emailError, passkeyError]
   );
 
-  const submitEmail = useCallback(async () => {
-    if (sending) {
+  const signInWithPasskey = useCallback(async () => {
+    if (sending || signingInPasskey) {
       return false;
     }
+    if (
+      typeof window === "undefined" ||
+      typeof window.PublicKeyCredential === "undefined"
+    ) {
+      setPasskeyError("unsupported");
+      return false;
+    }
+
+    setPasskeyError(null);
+    setEmailError(null);
+    setSigningInPasskey(true);
+    const result = await callAuth(
+      () =>
+        authClient.signIn.passkey() as Promise<{
+          data?: { session?: unknown; user?: unknown } | null;
+          error?: (AuthApiError & { code?: string }) | null;
+        }>
+    );
+    setSigningInPasskey(false);
+
+    if (!result.error && result.data) {
+      clearOtpPending(sessionStore());
+      window.location.assign(redirectTo);
+      return true;
+    }
+
+    const errorCode = result.error?.code;
+    if (result.error?.status === 0) {
+      setPasskeyError("network");
+    } else if (
+      errorCode === "AUTH_CANCELLED" ||
+      errorCode === "ERROR_CEREMONY_ABORTED"
+    ) {
+      setPasskeyError("cancelled");
+    } else {
+      setPasskeyError("signInFailed");
+    }
+    return false;
+  }, [redirectTo, sending, signingInPasskey]);
+
+  const submitEmail = useCallback(async () => {
+    if (sending || signingInPasskey) {
+      return false;
+    }
+    setPasskeyError(null);
     const normalized = normalizeEmailInput(email);
     setEmail(normalized);
     if (!isEmailFormatValid(normalized)) {
@@ -228,7 +283,7 @@ export function useEmailOtpFlow(input: { step?: "code"; redirectTo?: string }) {
     );
     goToStep("code");
     return true;
-  }, [email, sending, goToStep, startCode]);
+  }, [email, sending, signingInPasskey, goToStep, startCode]);
 
   const resend = useCallback(async () => {
     if (!pending || resending) {
@@ -363,6 +418,9 @@ export function useEmailOtpFlow(input: { step?: "code"; redirectTo?: string }) {
     email,
     emailError,
     sending,
+    signingInPasskey,
+    passkeyError,
+    signInWithPasskey,
     changeEmail,
     submitEmail,
     pendingEmail: pending?.email ?? null,

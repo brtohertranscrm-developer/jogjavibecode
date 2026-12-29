@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Fingerprint, Loader2 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { EmailError } from "@/hooks/use-email-otp-flow";
+import type {
+  EmailError,
+  PasskeySignInError,
+} from "@/hooks/use-email-otp-flow";
 import { OTP_CONFIG } from "@/lib/auth/otp-config";
 import { cn } from "@/lib/utils";
 import {
@@ -36,18 +39,37 @@ function getEmailMessage(t: AuthT, error: EmailError | null): string | null {
   return t(`errors.${error.key}`);
 }
 
+function getPasskeyMessage(
+  t: AuthT,
+  error: PasskeySignInError | null
+): string | null {
+  if (!error) {
+    return null;
+  }
+  if (error === "network") {
+    return t("errors.network");
+  }
+  return t(`passkey.errors.${error}`);
+}
+
 export function EmailStep({
   email,
   error,
   sending,
+  signingInPasskey,
+  passkeyError,
   onChange,
   onSubmit,
+  onPasskeySignIn,
 }: {
   email: string;
   error: EmailError | null;
   sending: boolean;
+  signingInPasskey: boolean;
+  passkeyError: PasskeySignInError | null;
   onChange: (value: string) => void;
   onSubmit: () => Promise<boolean>;
+  onPasskeySignIn: () => Promise<boolean>;
 }) {
   const { t } = useTranslation("auth");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -68,6 +90,8 @@ export function EmailStep({
   }, []);
 
   const message = getEmailMessage(t, error);
+  const passkeyMessage = getPasskeyMessage(t, passkeyError);
+  const busy = sending || signingInPasskey;
 
   return (
     <div className="animate-auth-step-in">
@@ -104,7 +128,7 @@ export function EmailStep({
             name="email"
             onChange={(event) => onChange(event.target.value)}
             placeholder={t("email.placeholder")}
-            readOnly={sending}
+            readOnly={busy}
             ref={inputRef}
             spellCheck={false}
             type="email"
@@ -123,7 +147,7 @@ export function EmailStep({
         <Button
           aria-busy={sending || undefined}
           className={cn(authPrimaryButtonClassName)}
-          disabled={sending}
+          disabled={busy}
           type="submit"
         >
           {sending ? (
@@ -136,6 +160,48 @@ export function EmailStep({
           )}
         </Button>
       </form>
+
+      <div className="my-5 flex items-center gap-3">
+        <div className="bg-border h-px flex-1" />
+        <span className="text-muted-foreground text-xs uppercase">
+          {t("email.orDivider")}
+        </span>
+        <div className="bg-border h-px flex-1" />
+      </div>
+
+      <div className="space-y-2">
+        <Button
+          aria-busy={signingInPasskey || undefined}
+          className="h-11 w-full gap-2 text-base pointer-fine:text-sm"
+          disabled={busy}
+          onClick={() => {
+            void onPasskeySignIn();
+          }}
+          type="button"
+          variant="outline"
+        >
+          {signingInPasskey ? (
+            <>
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+              {t("passkey.signingIn")}
+            </>
+          ) : (
+            <>
+              <Fingerprint aria-hidden="true" className="size-4" />
+              {t("passkey.signInButton")}
+            </>
+          )}
+        </Button>
+        {passkeyMessage ? (
+          <FieldMessage id="passkey-message" tone="error">
+            {passkeyMessage}
+          </FieldMessage>
+        ) : (
+          <p className="text-muted-foreground text-center text-xs leading-relaxed">
+            {t("passkey.signInHint")}
+          </p>
+        )}
+      </div>
 
       <p className="text-muted-foreground mt-6 text-center text-xs">
         <Trans

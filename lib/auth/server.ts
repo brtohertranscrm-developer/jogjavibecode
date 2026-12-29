@@ -1,3 +1,4 @@
+import { passkey } from "@better-auth/passkey";
 import { createServerOnlyFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { betterAuth } from "better-auth";
@@ -90,6 +91,20 @@ async function sendAuthEmail(
   }
 }
 
+/** Session stays active for 30 days and refreshes daily while in use. */
+export const AUTH_SESSION_CONFIG = {
+  expiresIn: 60 * 60 * 24 * 30,
+  updateAge: 60 * 60 * 24,
+} as const;
+
+export function resolvePasskeyRpId(baseURL: string): string {
+  try {
+    return new URL(baseURL).hostname || "localhost";
+  } catch {
+    return "localhost";
+  }
+}
+
 function createAuth() {
   const config = getAuthConfig();
   const db = getDb();
@@ -102,14 +117,19 @@ function createAuth() {
         session: schema.authSession,
         account: schema.authAccount,
         verification: schema.authVerification,
+        passkey: schema.authPasskey,
       },
     }),
     secret: config.secret,
     baseURL: config.baseURL,
+    session: {
+      expiresIn: AUTH_SESSION_CONFIG.expiresIn,
+      updateAge: AUTH_SESSION_CONFIG.updateAge,
+    },
     // Production trusts only baseURL. A Cloudflare preview of this worker also trusts its own origin.
     trustedOrigins: (request) =>
       previewTrustedOrigins(request, config.previewHostSuffix),
-    // Email OTP is the only sign-in method. No passwords, no OAuth.
+    // Email OTP and Passkeys are the sign-in methods. No passwords, no OAuth.
     emailAndPassword: { enabled: false },
     plugins: [
       emailOTP(
@@ -126,6 +146,10 @@ function createAuth() {
           await sendAuthEmail(config, { to: email, ...message });
         })
       ),
+      passkey({
+        rpName: "Jogja Vibe Code",
+        rpID: resolvePasskeyRpId(config.baseURL),
+      }),
       tanstackStartCookies(),
     ],
     hooks: {

@@ -75,7 +75,7 @@ Akses dashboard dan seluruh aksi tulis dijaga di sisi server menggunakan peran d
 
 - **Framework:** TanStack Start (Vite + Nitro) + `@tanstack/react-router`
 - **Database:** PostgreSQL 15+ dengan Drizzle ORM (`drizzle.config.ts`, `lib/db/schema/app.ts`)
-- **Autentikasi:** Better Auth berbasis email OTP (`/api/auth/*`) + onboarding klaim username
+- **Autentikasi:** Better Auth berbasis email OTP (`/api/auth/*`) + **Passkey (WebAuthn)** + sesi aktif 30 hari + onboarding klaim username
 - **Tampilan:** Tailwind CSS v4 + Radix UI + shadcn/ui dengan tema **Warm Night Studio** (dark-first warm charcoal `#171412`, aksen amber `#e0a43b`, light mode hangat `#f8f6f2`) di `app/globals.css` dan `lib/theme-script.ts`
 - **Dwibahasa (i18n):** `react-i18next` (default `id`, opsi `en`) melalui cookie `vcj_locale` (`lib/locale.ts`, `messages/id.json`, `messages/en.json`)
 - **Kualitas Kode & Tes:** Vitest, TypeScript, dan Ultracite/Biome (`biome.jsonc`)
@@ -105,6 +105,7 @@ Akses dashboard dan seluruh aksi tulis dijaga di sisi server menggunakan peran d
 - `scripts/migrations/14_article_reactions_and_requote.sql` — Kolom `posts.quoted_post_id` dan tabel `post_reactions`.
 - `scripts/migrations/15_glossary_terms.sql` — Tabel `glossary_terms` beserta 24 istilah dasar _vibe coding_ (idempoten).
 - `scripts/migrations/16_rebrand_jogja_vibe_code.sql` — Pembaruan contoh glosarium ke brand **Jogja Vibe Code** (idempoten).
+- `scripts/migrations/17_passkey.sql` — Tabel `passkey` untuk login WebAuthn/Passkey (`@better-auth/passkey`), serta pengelolaan perangkat di tab **Passkey** profil (`components/profile/passkey-manager.tsx`).
 
 ---
 

@@ -42,8 +42,11 @@ export default function AuthPage({
             error={flow.emailError}
             key="email"
             onChange={flow.changeEmail}
+            onPasskeySignIn={flow.signInWithPasskey}
             onSubmit={flow.submitEmail}
+            passkeyError={flow.passkeyError}
             sending={flow.sending}
+            signingInPasskey={flow.signingInPasskey}
           />
         )}
       </StepTransition>
