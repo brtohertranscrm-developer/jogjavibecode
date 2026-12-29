@@ -45,15 +45,17 @@ export function PageBreadcrumbs({
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      <Breadcrumb className={cn("mb-6", className)}>
-        <BreadcrumbList className="flex-nowrap overflow-hidden">
+      <Breadcrumb className={cn("mb-6 max-w-full min-w-0", className)}>
+        <BreadcrumbList className="min-w-0 flex-nowrap">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
               <Fragment key={`${item.href}-${item.name}`}>
-                <BreadcrumbItem className={isLast ? "min-w-0" : "shrink-0"}>
+                <BreadcrumbItem
+                  className={isLast ? "min-w-0 flex-1" : "shrink-0"}
+                >
                   {isLast ? (
-                    <BreadcrumbPage className="truncate">
+                    <BreadcrumbPage className="block w-full truncate">
                       {item.name}
                     </BreadcrumbPage>
                   ) : (

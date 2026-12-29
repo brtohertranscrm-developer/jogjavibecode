@@ -145,7 +145,7 @@ export default function BlogPostData({
             <div className="from-background via-background/70 to-background/20 absolute inset-0 bg-gradient-to-t" />
 
             <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pt-6 md:px-8 md:pt-8">
-              <div className="bg-background/85 inline-flex max-w-full rounded-md px-3 py-1 backdrop-blur-sm">
+              <div className="bg-background/85 inline-flex max-w-full overflow-hidden rounded-md px-3 py-1 backdrop-blur-sm">
                 <PageBreadcrumbs
                   className="mb-0"
                   items={[
