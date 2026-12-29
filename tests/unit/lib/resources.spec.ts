@@ -5,6 +5,11 @@ import {
   rejectResource,
   submitResource,
 } from "@/lib/actions/resources";
+import { ResourceSubmissionSchema } from "@/lib/actions/resources.functions";
+import {
+  normalizeResourceHttpUrl,
+  validateResourceDraft,
+} from "@/lib/resources-form";
 
 const mocks = vi.hoisted(() => ({
   requireUser: vi.fn(),
@@ -163,5 +168,64 @@ describe("staff resource moderation", () => {
       error: "Unauthorized",
     });
     expect(mocks.updateSet).not.toHaveBeenCalled();
+  });
+});
+
+describe("resource form validation", () => {
+  it("normalizes missing https:// prefix on valid domains", () => {
+    expect(normalizeResourceHttpUrl("example.com/tool")).toBe(
+      "https://example.com/tool"
+    );
+    expect(normalizeResourceHttpUrl("http://example.com")).toBe(
+      "http://example.com"
+    );
+    expect(normalizeResourceHttpUrl("javascript:alert(1)")).toBe(
+      "javascript:alert(1)"
+    );
+  });
+
+  it("validates descriptions up to 1000 characters and normalizes URLs", () => {
+    const parsed = ResourceSubmissionSchema.parse({
+      name: "Cursor Rules Starter",
+      description: "a".repeat(800),
+      url: "example.com/rules",
+      repoUrl: "",
+      category: "rules_prompts",
+      pricingModel: "open_source",
+      tags: ["cursor"],
+    });
+    expect(parsed.url).toBe("https://example.com/rules");
+  });
+
+  it("returns specific validation keys for invalid drafts", () => {
+    expect(
+      validateResourceDraft({
+        name: "A",
+        description: "Valid description",
+        url: "https://example.com",
+        repoUrl: "",
+        tagsText: "",
+      })
+    ).toEqual({ ok: false, errorKey: "nameLength" });
+
+    expect(
+      validateResourceDraft({
+        name: "Valid Name",
+        description: "Test",
+        url: "https://example.com",
+        repoUrl: "",
+        tagsText: "",
+      })
+    ).toEqual({ ok: false, errorKey: "descTooShort" });
+
+    expect(
+      validateResourceDraft({
+        name: "Valid Name",
+        description: "Valid description",
+        url: "javascript:alert(1)",
+        repoUrl: "",
+        tagsText: "",
+      })
+    ).toEqual({ ok: false, errorKey: "urlInvalid" });
   });
 });

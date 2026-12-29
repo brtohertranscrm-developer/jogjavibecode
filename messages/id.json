@@ -617,6 +617,7 @@
       "namePlaceholder": "Contoh: Cursor Rules Starter",
       "descLabel": "Deskripsi Singkat",
       "descPlaceholder": "Jelaskan fungsi utama resource ini...",
+      "descHint": "Minimal 5 karakter, maksimal 1000 karakter.",
       "urlLabel": "URL Utama",
       "urlPlaceholder": "https://contoh.com",
       "repoUrlLabel": "URL Repositori (Opsional)",
@@ -629,7 +630,16 @@
       "submit": "Kirim Usulan",
       "submitting": "Mengirim...",
       "success": "Usulan terkirim! Menunggu persetujuan admin.",
-      "error": "Gagal mengirim usulan resource. Periksa kembali isian kamu."
+      "error": "Gagal mengirim usulan resource. Periksa kembali isian kamu.",
+      "errors": {
+        "nameLength": "Nama resource harus 2–120 karakter.",
+        "descTooShort": "Deskripsi minimal 5 karakter.",
+        "descTooLong": "Deskripsi maksimal 1000 karakter.",
+        "urlInvalid": "URL utama harus berupa tautan valid (contoh: https://contoh.com).",
+        "repoUrlInvalid": "URL repositori harus berupa tautan valid (contoh: https://github.com/user/repo).",
+        "tooManyTags": "Maksimal 8 tag yang dapat ditambahkan.",
+        "tagTooLong": "Setiap tag maksimal 32 karakter."
+      }
     }
   },
   "members": {

@@ -5,19 +5,29 @@ import {
   rejectResource as rejectResourceAction,
   submitResource as submitResourceAction,
 } from "@/lib/actions/resources";
+import {
+  normalizeResourceHttpUrl,
+  RESOURCE_DESC_MAX,
+  RESOURCE_DESC_MIN,
+  RESOURCE_MAX_TAG_LENGTH,
+  RESOURCE_MAX_TAGS,
+  RESOURCE_NAME_MAX,
+  RESOURCE_NAME_MIN,
+} from "@/lib/resources-form";
 
 const HTTP_URL_PATTERN = /^https?:\/\//iu;
 
 const httpUrl = z
   .string()
   .trim()
-  .url()
-  .max(2048)
-  .regex(HTTP_URL_PATTERN, "Must be an http(s) URL");
+  .transform(normalizeResourceHttpUrl)
+  .pipe(
+    z.string().url().max(2048).regex(HTTP_URL_PATTERN, "Must be an http(s) URL")
+  );
 
 export const ResourceSubmissionSchema = z.object({
-  name: z.string().trim().min(2).max(120),
-  description: z.string().trim().min(5).max(500),
+  name: z.string().trim().min(RESOURCE_NAME_MIN).max(RESOURCE_NAME_MAX),
+  description: z.string().trim().min(RESOURCE_DESC_MIN).max(RESOURCE_DESC_MAX),
   url: httpUrl,
   repoUrl: z.union([httpUrl, z.literal("")]).optional(),
   category: z.enum([
@@ -28,7 +38,10 @@ export const ResourceSubmissionSchema = z.object({
     "rules_prompts",
   ]),
   pricingModel: z.enum(["open_source", "free", "freemium", "paid"]),
-  tags: z.array(z.string().trim().min(1).max(32)).max(8).optional(),
+  tags: z
+    .array(z.string().trim().min(1).max(RESOURCE_MAX_TAG_LENGTH))
+    .max(RESOURCE_MAX_TAGS)
+    .optional(),
 });
 
 export const submitResourceFn = createServerFn({ method: "POST" })

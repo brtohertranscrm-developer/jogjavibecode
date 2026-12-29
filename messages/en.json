@@ -617,6 +617,7 @@
       "namePlaceholder": "e.g. Cursor Rules Starter",
       "descLabel": "Short Description",
       "descPlaceholder": "Briefly describe what this resource does...",
+      "descHint": "Between 5 and 1000 characters.",
       "urlLabel": "Primary URL",
       "urlPlaceholder": "https://example.com",
       "repoUrlLabel": "Repository URL (Optional)",
@@ -629,7 +630,16 @@
       "submit": "Submit for Review",
       "submitting": "Submitting...",
       "success": "Submitted! Waiting for admin approval.",
-      "error": "Could not submit resource. Please check your input."
+      "error": "Could not submit resource. Please check your input.",
+      "errors": {
+        "nameLength": "Resource name must be 2–120 characters.",
+        "descTooShort": "Description must be at least 5 characters.",
+        "descTooLong": "Description must be at most 1000 characters.",
+        "urlInvalid": "Primary URL must be a valid link (e.g. https://example.com).",
+        "repoUrlInvalid": "Repository URL must be a valid link (e.g. https://github.com/user/repo).",
+        "tooManyTags": "You can add at most 8 tags.",
+        "tagTooLong": "Each tag can be at most 32 characters."
+      }
     }
   },
   "members": {

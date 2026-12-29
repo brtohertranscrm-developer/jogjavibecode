@@ -44,6 +44,11 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { submitResourceFn } from "@/lib/actions/resources.functions";
+import {
+  RESOURCE_DESC_MAX,
+  RESOURCE_NAME_MAX,
+  validateResourceDraft,
+} from "@/lib/resources-form";
 import type { PublicResource } from "@/lib/server/resources-public";
 import type { ResourceCategory, ResourcePricingModel } from "@/lib/taxonomy";
 import { RESOURCE_CATEGORIES, RESOURCE_PRICING_MODELS } from "@/lib/taxonomy";
@@ -79,6 +84,7 @@ export function ResourcesDirectoryClient({
   const [pricingModel, setPricingModel] =
     useState<ResourcePricingModel>("open_source");
   const [tagsText, setTagsText] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const updateSearch = (patch: Partial<ResourcesSearchState>) => {
@@ -102,25 +108,39 @@ export function ResourcesDirectoryClient({
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setFormError(null);
+
+    const validated = validateResourceDraft({
+      name,
+      description,
+      url,
+      repoUrl,
+      tagsText,
+    });
+    if (!validated.ok) {
+      const msg = t(`form.errors.${validated.errorKey}`);
+      setFormError(msg);
+      toast.error(msg);
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const tags = tagsText
-        .split(",")
-        .map((item) => item.trim())
-        .filter((item) => item.length > 0);
       const result = await submitResourceFn({
         data: {
-          name,
-          description,
-          url,
-          repoUrl: repoUrl.trim() || undefined,
+          name: validated.data.name,
+          description: validated.data.description,
+          url: validated.data.url,
+          repoUrl: validated.data.repoUrl,
           category,
           pricingModel,
-          tags,
+          tags: validated.data.tags,
         },
       });
       if (!result.success) {
-        toast.error(result.error || t("form.error"));
+        const msg = result.error || t("form.error");
+        setFormError(msg);
+        toast.error(msg);
         return;
       }
       toast.success(t("form.success"));
@@ -129,9 +149,12 @@ export function ResourcesDirectoryClient({
       setUrl("");
       setRepoUrl("");
       setTagsText("");
+      setFormError(null);
       setDialogOpen(false);
     } catch {
-      toast.error(t("form.error"));
+      const msg = t("form.error");
+      setFormError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -166,7 +189,15 @@ export function ResourcesDirectoryClient({
           </div>
 
           {currentUser ? (
-            <Dialog onOpenChange={setDialogOpen} open={dialogOpen}>
+            <Dialog
+              onOpenChange={(open) => {
+                setDialogOpen(open);
+                if (!open) {
+                  setFormError(null);
+                }
+              }}
+              open={dialogOpen}
+            >
               <DialogTrigger asChild>
                 <Button size="sm">
                   <Plus className="mr-1.5 size-4" />
@@ -178,11 +209,20 @@ export function ResourcesDirectoryClient({
                   <DialogTitle>{t("form.title")}</DialogTitle>
                   <DialogDescription>{t("form.description")}</DialogDescription>
                 </DialogHeader>
-                <form className="space-y-4" onSubmit={handleSubmit}>
+                <form className="space-y-4" noValidate onSubmit={handleSubmit}>
+                  {formError ? (
+                    <div
+                      className="border-destructive/40 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm"
+                      role="alert"
+                    >
+                      {formError}
+                    </div>
+                  ) : null}
                   <div className="space-y-2">
                     <Label htmlFor="resource-name">{t("form.nameLabel")}</Label>
                     <Input
                       id="resource-name"
+                      maxLength={RESOURCE_NAME_MAX}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t("form.namePlaceholder")}
                       required
@@ -190,25 +230,37 @@ export function ResourcesDirectoryClient({
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="resource-desc">{t("form.descLabel")}</Label>
+                    <div className="flex items-center justify-between gap-2">
+                      <Label htmlFor="resource-desc">
+                        {t("form.descLabel")}
+                      </Label>
+                      <span className="text-muted-foreground text-xs tabular-nums">
+                        {description.trim().length}/{RESOURCE_DESC_MAX}
+                      </span>
+                    </div>
                     <Textarea
                       id="resource-desc"
+                      maxLength={RESOURCE_DESC_MAX}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder={t("form.descPlaceholder")}
                       required
                       rows={3}
                       value={description}
                     />
+                    <p className="text-muted-foreground text-xs">
+                      {t("form.descHint")}
+                    </p>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="resource-url">{t("form.urlLabel")}</Label>
                       <Input
                         id="resource-url"
+                        inputMode="url"
                         onChange={(e) => setUrl(e.target.value)}
                         placeholder={t("form.urlPlaceholder")}
                         required
-                        type="url"
+                        type="text"
                         value={url}
                       />
                     </div>
@@ -218,9 +270,10 @@ export function ResourcesDirectoryClient({
                       </Label>
                       <Input
                         id="resource-repo"
+                        inputMode="url"
                         onChange={(e) => setRepoUrl(e.target.value)}
                         placeholder={t("form.repoUrlPlaceholder")}
-                        type="url"
+                        type="text"
                         value={repoUrl}
                       />
                     </div>
