@@ -127,7 +127,7 @@ export default function BlogPostData({
 
       <main className="outline-none" id="main-content" tabIndex={-1}>
         <article>
-          <header className="relative min-h-[60vh] overflow-hidden pt-16">
+          <header className="relative flex min-h-[52vh] flex-col justify-between overflow-hidden pt-16 md:min-h-[60vh]">
             {post.cover_image ? (
               <img
                 alt={post.title}
@@ -140,11 +140,11 @@ export default function BlogPostData({
                 width={1600}
               />
             ) : (
-              <div className="from-primary/20 to-primary/5 h-full w-full bg-gradient-to-br" />
+              <div className="from-primary/20 to-primary/5 absolute inset-0 bg-gradient-to-br" />
             )}
-            <div className="from-background via-background/60 absolute inset-0 bg-gradient-to-t to-transparent" />
+            <div className="from-background via-background/70 to-background/20 absolute inset-0 bg-gradient-to-t" />
 
-            <div className="relative z-10 mx-auto max-w-4xl px-4 pt-8 md:px-8">
+            <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pt-6 md:px-8 md:pt-8">
               <div className="bg-background/85 inline-flex max-w-full rounded-md px-3 py-1 backdrop-blur-sm">
                 <PageBreadcrumbs
                   className="mb-0"
@@ -157,13 +157,13 @@ export default function BlogPostData({
               </div>
             </div>
 
-            <div className="absolute right-0 bottom-0 left-0 pb-12 md:pb-20">
+            <div className="relative z-10 w-full pt-10 pb-10 md:pt-16 md:pb-16">
               <div className="mx-auto max-w-4xl px-4 md:px-8">
-                <h1 className="mb-6 text-3xl font-bold tracking-tight md:text-5xl">
+                <h1 className="mb-4 text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:mb-6 md:text-5xl">
                   {post.title}
                 </h1>
 
-                <div className="text-muted-foreground flex flex-wrap items-center gap-6 text-sm">
+                <div className="text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                   {authorSlug ? (
                     <Link
                       className="hover:text-foreground flex items-center gap-2 transition-colors"

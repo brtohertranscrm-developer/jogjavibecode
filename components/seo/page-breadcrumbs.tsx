@@ -46,21 +46,23 @@ export function PageBreadcrumbs({
     <>
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <Breadcrumb className={cn("mb-6", className)}>
-        <BreadcrumbList>
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
               <Fragment key={`${item.href}-${item.name}`}>
-                <BreadcrumbItem>
+                <BreadcrumbItem className={isLast ? "min-w-0" : "shrink-0"}>
                   {isLast ? (
-                    <BreadcrumbPage>{item.name}</BreadcrumbPage>
+                    <BreadcrumbPage className="truncate">
+                      {item.name}
+                    </BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink href={item.href}>
                       {item.name}
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>
-                {isLast ? null : <BreadcrumbSeparator />}
+                {isLast ? null : <BreadcrumbSeparator className="shrink-0" />}
               </Fragment>
             );
           })}
