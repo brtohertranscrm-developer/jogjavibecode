@@ -1,4 +1,5 @@
-import { ChevronsUpDown, Plus } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ChevronsUpDown, ExternalLink } from "lucide-react";
 import * as React from "react";
 import {
   DropdownMenu,
@@ -72,11 +73,15 @@ export function TeamSwitcher({ teams }: Props) {
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2 p-2">
-              <div className="bg-background flex size-6 items-center justify-center rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
-                <Plus className="size-4 stroke-2" />
-              </div>
-              <div className="text-muted-foreground font-medium">Add team</div>
+            <DropdownMenuItem asChild className="gap-2 p-2">
+              <Link to="/">
+                <div className="bg-background flex size-6 items-center justify-center rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                  <ExternalLink className="size-4 stroke-2" />
+                </div>
+                <div className="text-muted-foreground font-medium">
+                  View public site
+                </div>
+              </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

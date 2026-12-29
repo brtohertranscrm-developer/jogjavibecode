@@ -1,8 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
-import { UploadButton } from "@uploadthing/react";
-import { Edit, Loader2, X } from "lucide-react";
-import { useState } from "react";
+import { Edit, Loader2, Upload, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -41,7 +41,7 @@ import {
 } from "@/lib/project-url";
 import { TECH_STACK_OPTIONS } from "@/lib/tech-stack";
 import { uploadErrorMessage } from "@/lib/upload-error";
-import type { OurFileRouter } from "@/lib/uploadthing";
+import { useUploadThing } from "@/lib/uploadthing-client";
 
 const { MAX_DESCRIPTION_LENGTH, MAX_IMAGE_COUNT, MAX_TAG_COUNT } =
   PROJECT_LIMITS;
@@ -159,6 +159,7 @@ function ProjectEditForm({
   onClose,
 }: Omit<ProjectEditClientProps, "isOwner"> & { onClose: () => void }) {
   const router = useRouter();
+  const { t: tCommon } = useTranslation("common");
   const [initial] = useState(() => getEditInitialState(project));
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -170,6 +171,7 @@ function ProjectEditForm({
   );
   const [editWebsiteUrl, setEditWebsiteUrl] = useState(initial.websiteUrl);
   const [editFaviconUrl, setEditFaviconUrl] = useState(initial.faviconUrl);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSaveEdit = async () => {
     if (!projectSlug) {
@@ -256,6 +258,25 @@ function ProjectEditForm({
   const handleUploadError = (error: Error) => {
     setIsUploading(false);
     toast.error(uploadErrorMessage(error));
+  };
+
+  const { startUpload } = useUploadThing("projectImageUploader", {
+    onUploadBegin: handleUploadBegin,
+    onClientUploadComplete: (res) => handleUploadComplete(res),
+    onUploadError: handleUploadError,
+  });
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const selected = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    const remaining = MAX_IMAGE_COUNT - editImageUrls.length;
+    if (selected.length === 0 || remaining <= 0 || isSaving || isUploading) {
+      return;
+    }
+    const compressed = await compressImageFiles(selected.slice(0, remaining));
+    await startUpload(compressed);
   };
 
   const removeImage = (index: number) => {
@@ -479,42 +500,36 @@ function ProjectEditForm({
               </div>
 
               {editImageUrls.length < MAX_IMAGE_COUNT && (
-                <UploadButton<OurFileRouter, "projectImageUploader">
-                  appearance={{
-                    button:
-                      "bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md",
-                    allowedContent: "text-sm text-muted-foreground mt-2",
-                  }}
-                  config={{
-                    mode: "auto",
-                  }}
-                  content={{
-                    button({ ready }) {
-                      if (ready) {
-                        return <div>Add Images</div>;
-                      }
-                      return "Getting ready...";
-                    },
-                    allowedContent({
-                      ready,
-                      fileTypes,
-                      isUploading: uploading,
-                    }) {
-                      if (!ready) {
-                        return "Checking what you allow";
-                      }
-                      if (uploading) {
-                        return "Uploading...";
-                      }
-                      return `${fileTypes.join(", ")} (max ${MAX_IMAGE_COUNT} total)`;
-                    },
-                  }}
-                  endpoint="projectImageUploader"
-                  onBeforeUploadBegin={compressImageFiles}
-                  onClientUploadComplete={handleUploadComplete}
-                  onUploadBegin={handleUploadBegin}
-                  onUploadError={handleUploadError}
-                />
+                <div>
+                  <input
+                    accept="image/jpeg,image/png,image/webp"
+                    className="sr-only"
+                    disabled={isSaving || isUploading}
+                    multiple
+                    onChange={(e) => {
+                      void handleFileChange(e);
+                    }}
+                    ref={fileInputRef}
+                    type="file"
+                  />
+                  <Button
+                    disabled={isSaving || isUploading}
+                    onClick={() => fileInputRef.current?.click()}
+                    type="button"
+                  >
+                    {isUploading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        {tCommon("uploading")}
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="mr-2 h-4 w-4" />
+                        Add Images
+                      </>
+                    )}
+                  </Button>
+                </div>
               )}
             </div>
           </div>

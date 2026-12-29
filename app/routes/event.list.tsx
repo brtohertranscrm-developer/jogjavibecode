@@ -54,5 +54,11 @@ function EventListRoute() {
   const { initialEvents } = Route.useLoaderData();
   const search = Route.useSearch();
 
-  return <EventListClient initialEvents={initialEvents} search={search} />;
+  return (
+    <EventListClient
+      basePath="/event/list"
+      initialEvents={initialEvents}
+      search={search}
+    />
+  );
 }

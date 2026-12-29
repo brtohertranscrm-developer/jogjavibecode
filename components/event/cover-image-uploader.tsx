@@ -1,13 +1,14 @@
 import { Image } from "@unpic/react";
-import { UploadButton } from "@uploadthing/react";
 import { CheckCircle, Loader2, Upload, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { compressImageFiles } from "@/lib/image-compression";
+import { normalizeResourceHttpUrl } from "@/lib/resources-form";
 import { uploadErrorMessage } from "@/lib/upload-error";
-import type { OurFileRouter } from "@/lib/uploadthing";
+import { useUploadThing } from "@/lib/uploadthing-client";
 
 interface CoverImageUploaderProps {
   disabled?: boolean;
@@ -53,17 +54,67 @@ export function CoverImageUploader({
   );
   const [imageUrl, setImageUrl] = useState("");
   const [mode, setMode] = useState<ImageInputMode>("upload");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const { startUpload } = useUploadThing("projectImageUploader", {
+    onUploadBegin: () => {
+      setIsUploading(true);
+      onError("");
+      clearUploadTimeout();
+      uploadTimeoutRef.current = setTimeout(() => {
+        uploadTimeoutRef.current = null;
+        setIsUploading(false);
+        onError("Upload timed out. Please try again.");
+      }, 120_000);
+    },
+    onClientUploadComplete: (res) => {
+      clearUploadTimeout();
+      setIsUploading(false);
+      onError("");
+
+      if (res && Array.isArray(res) && res.length > 0) {
+        const [uploadResult] = res;
+        const uploadedUrl = uploadResult.ufsUrl;
+        if (uploadedUrl) {
+          onChange(uploadedUrl);
+        } else {
+          onError("Upload completed but no URL received. Please try again.");
+        }
+      } else {
+        onError(
+          "Upload completed but response format is invalid. Please try again."
+        );
+      }
+    },
+    onUploadError: (error) => {
+      clearUploadTimeout();
+      setIsUploading(false);
+      onError(uploadErrorMessage(error));
+    },
+  });
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || disabled || isUploading) {
+      return;
+    }
+    const compressed = await compressImageFiles([file]);
+    await startUpload(compressed);
+  };
 
   const handleUrlSubmit = () => {
-    if (!imageUrl.trim()) {
+    const normalized = normalizeResourceHttpUrl(imageUrl);
+    if (!normalized) {
       onError("URL gambar tidak boleh kosong");
       return;
     }
 
-    // Basic URL validation
-    if (isParsableUrl(imageUrl)) {
-      onChange(imageUrl);
-      onError(""); // Clear error
+    if (isParsableUrl(normalized)) {
+      onChange(normalized);
+      onError("");
     } else {
       onError("URL gambar tidak valid");
     }
@@ -145,80 +196,25 @@ export function CoverImageUploader({
                       </p>
                     </div>
                   ) : (
-                    <UploadButton<OurFileRouter, "projectImageUploader">
-                      appearance={{
-                        button:
-                          "bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md",
-                        allowedContent: "text-sm text-muted-foreground mt-2",
-                      }}
-                      config={{
-                        mode: "auto",
-                      }}
-                      content={{
-                        button({ ready }) {
-                          if (ready) {
-                            return <div>Choose File</div>;
-                          }
-                          return "Getting ready...";
-                        },
-                        allowedContent({
-                          ready,
-                          fileTypes,
-                          isUploading: uploadInProgress,
-                        }) {
-                          if (!ready) {
-                            return "Checking what you allow";
-                          }
-                          if (uploadInProgress) {
-                            return "Uploading...";
-                          }
-                          return `Image (${fileTypes.join(", ")})`;
-                        },
-                      }}
-                      endpoint="projectImageUploader"
-                      onClientUploadComplete={(res) => {
-                        clearUploadTimeout();
-
-                        setIsUploading(false);
-                        onError("");
-
-                        // Check if we have a valid response
-                        if (res && Array.isArray(res) && res.length > 0) {
-                          const [uploadResult] = res;
-                          const uploadedUrl = uploadResult.ufsUrl;
-
-                          if (uploadedUrl) {
-                            onChange(uploadedUrl);
-                          } else {
-                            onError(
-                              "Upload completed but no URL received. Please try again."
-                            );
-                          }
-                        } else {
-                          onError(
-                            "Upload completed but response format is invalid. Please try again."
-                          );
-                        }
-                      }}
-                      onUploadBegin={() => {
-                        setIsUploading(true);
-                        onError("");
-
-                        // Fallback timeout to prevent a stuck state (2 minutes)
-                        clearUploadTimeout();
-                        uploadTimeoutRef.current = setTimeout(() => {
-                          uploadTimeoutRef.current = null;
-                          setIsUploading(false);
-                          onError("Upload timed out. Please try again.");
-                        }, 120_000);
-                      }}
-                      onUploadError={(error: Error) => {
-                        clearUploadTimeout();
-
-                        setIsUploading(false);
-                        onError(uploadErrorMessage(error));
-                      }}
-                    />
+                    <>
+                      <input
+                        accept="image/jpeg,image/png,image/webp"
+                        className="sr-only"
+                        disabled={disabled || isUploading}
+                        onChange={(e) => {
+                          void handleFileChange(e);
+                        }}
+                        ref={fileInputRef}
+                        type="file"
+                      />
+                      <Button
+                        disabled={disabled || isUploading}
+                        onClick={() => fileInputRef.current?.click()}
+                        type="button"
+                      >
+                        Choose File
+                      </Button>
+                    </>
                   )}
                 </div>
                 <p className="text-muted-foreground mt-2 text-sm">
@@ -235,9 +231,10 @@ export function CoverImageUploader({
               <div className="space-y-2">
                 <Input
                   disabled={disabled}
+                  inputMode="url"
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://example.com/image.jpg"
-                  type="url"
+                  type="text"
                   value={imageUrl}
                 />
                 <p className="text-muted-foreground text-xs">

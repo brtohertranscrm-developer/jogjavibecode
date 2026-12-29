@@ -23,12 +23,14 @@ export interface EventListSearch {
 }
 
 interface EventListClientProps {
+  basePath?: "/events" | "/event/list";
   initialEvents: AIEvent[];
-  /** Filters, sort and view mode, kept in the URL (see routes/event.list.tsx). */
+  /** Filters, sort and view mode, kept in the URL (see routes/events.tsx). */
   search: EventListSearch;
 }
 
 export default function EventListClient({
+  basePath = "/events",
   initialEvents,
   search,
 }: EventListClientProps) {
@@ -37,12 +39,13 @@ export default function EventListClient({
   const { t } = useTranslation("common");
   const { t: tEvents } = useTranslation("eventList");
 
-  const navigate = useNavigate({ from: "/event/list" });
+  const navigate = useNavigate();
   const viewMode = search.view;
 
   const updateSearch = (patch: Partial<EventListSearch>) =>
     navigate({
-      search: (prev) => ({ ...prev, ...patch }),
+      to: basePath,
+      search: { ...search, ...patch },
       replace: true,
       resetScroll: false,
     });
@@ -72,7 +75,7 @@ export default function EventListClient({
             <PageBreadcrumbs
               items={[
                 { name: t("breadcrumbs.home"), href: "/" },
-                { name: t("breadcrumbs.events"), href: "/event/list" },
+                { name: t("breadcrumbs.events"), href: basePath },
               ]}
             />
             <ScrollReveal className="mb-12 text-center">

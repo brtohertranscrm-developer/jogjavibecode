@@ -1,3 +1,4 @@
+import { isValidHttpUrl, normalizeResourceHttpUrl } from "@/lib/resources-form";
 import type { EventFormData } from "@/types/events";
 
 const HTTP_URL_PATTERN = /^https?:\/\/.+/u;
@@ -57,7 +58,7 @@ export function validateEventForm(
 
   if (!data.registrationUrl?.trim()) {
     errors.registrationUrl = "URL registrasi wajib diisi";
-  } else if (!validateURL(data.registrationUrl)) {
+  } else if (!isValidHttpUrl(normalizeResourceHttpUrl(data.registrationUrl))) {
     errors.registrationUrl = "URL registrasi harus format URL yang valid";
   }
 

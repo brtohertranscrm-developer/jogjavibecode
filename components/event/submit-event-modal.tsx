@@ -23,6 +23,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useEventForm } from "@/hooks/use-event-form";
 import { submitEventFn } from "@/lib/actions/events.functions";
+import { normalizeResourceHttpUrl } from "@/lib/resources-form";
 import type { EventFormData } from "@/types/events";
 
 interface SubmitEventModalProps {
@@ -54,7 +55,14 @@ export function SubmitEventModal({
     setIsSubmitting(true);
 
     try {
-      const result = await submitEventFn({ data: formData as EventFormData });
+      const normalizedData: EventFormData = {
+        ...(formData as EventFormData),
+        registrationUrl: normalizeResourceHttpUrl(
+          formData.registrationUrl ?? ""
+        ),
+        coverImage: normalizeResourceHttpUrl(formData.coverImage ?? ""),
+      };
+      const result = await submitEventFn({ data: normalizedData });
 
       if (result.success) {
         toast.success(
@@ -62,7 +70,7 @@ export function SubmitEventModal({
         );
         onOpenChange(false);
         resetForm();
-        router.navigate({ to: "/event/list" });
+        router.navigate({ to: "/events" });
       } else {
         toast.error(result.error || "Gagal submit event. Silakan coba lagi.");
       }
@@ -215,9 +223,10 @@ export function SubmitEventModal({
             <Input
               disabled={isLoading}
               id="registrationUrl"
+              inputMode="url"
               onChange={(e) => setField("registrationUrl", e.target.value)}
               placeholder="https://example.com/register"
-              type="url"
+              type="text"
               value={formData.registrationUrl || ""}
             />
             <FieldError message={errors.registrationUrl} />

@@ -4,6 +4,7 @@ import { getAIModel } from "@/lib/ai/openrouter";
 import { mutationBlockReason } from "@/lib/server/account-status";
 import { getServerSession } from "@/lib/server/auth";
 import { consumeRateLimit } from "@/lib/server/rate-limit";
+import { getServerRuntimeSecrets } from "@/lib/server/runtime-secrets";
 
 const MAX_PROMPT_CHARS = 8000;
 const AI_REQUESTS_PER_HOUR = 30;
@@ -39,6 +40,16 @@ export const Route = createFileRoute("/api/ai/completion")({
             prompt.length > MAX_PROMPT_CHARS
           ) {
             return Response.json({ error: "Invalid prompt" }, { status: 400 });
+          }
+
+          const { openrouterApiKey } = getServerRuntimeSecrets();
+          if (!openrouterApiKey) {
+            return Response.json(
+              {
+                error: "AI writing assistant is not configured on this server.",
+              },
+              { status: 503 }
+            );
           }
 
           const allowed = await consumeRateLimit(
