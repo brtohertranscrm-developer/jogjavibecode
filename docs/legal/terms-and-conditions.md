@@ -5,11 +5,11 @@
 
 ## 1. Acceptance of Terms
 
-Welcome to VibeCodeJogja ("we," "our," or "us"). By accessing or using our platform at any domain associated with VibeCodeJogja (the "Service"), you ("User" or "you") agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, please do not use our Service.
+Welcome to Jogja Vibe Code ("we," "our," or "us"). By accessing or using our platform at any domain associated with Jogja Vibe Code (the "Service"), you ("User" or "you") agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, please do not use our Service.
 
 ## 2. Description of Service
 
-VibeCodeJogja is a community platform for Indonesian developers, AI enthusiasts, and tech innovators. Our Service allows users to:
+Jogja Vibe Code is a community platform for Indonesian developers, AI enthusiasts, and tech innovators. Our Service allows users to:
 
 - Create developer profiles
 - Showcase projects and portfolios
@@ -83,7 +83,7 @@ You agree not to post content that:
 
 ### 6.1 Platform Content
 
-- VibeCodeJogja retains all rights to the platform's design, features, and functionality
+- Jogja Vibe Code retains all rights to the platform's design, features, and functionality
 - Our trademarks, logos, and service marks are protected intellectual property
 
 ### 6.2 User Content
@@ -165,7 +165,7 @@ We reserve the right to:
 
 ## 12. Indemnification
 
-You agree to indemnify and hold harmless VibeCodeJogja, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from:
+You agree to indemnify and hold harmless Jogja Vibe Code, its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from:
 
 - Your use of the Service
 - Your violation of these Terms
@@ -221,13 +221,13 @@ If any provision of these Terms is found to be unenforceable, the remaining prov
 
 ## 18. Entire Agreement
 
-These Terms, along with our Privacy Policy, constitute the entire agreement between you and VibeCodeJogja regarding the Service.
+These Terms, along with our Privacy Policy, constitute the entire agreement between you and Jogja Vibe Code regarding the Service.
 
 ---
 
 **Bahasa Indonesia Summary / Ringkasan Bahasa Indonesia:**
 
-Dengan menggunakan platform VibeCodeJogja, Anda setuju untuk:
+Dengan menggunakan platform Jogja Vibe Code, Anda setuju untuk:
 
 - Mengikuti pedoman komunitas yang sopan dan profesional
 - Tidak memposting konten yang melanggar hukum atau merugikan
@@ -237,4 +237,4 @@ Dengan menggunakan platform VibeCodeJogja, Anda setuju untuk:
 
 Kami berhak untuk memoderasi konten dan menghentikan akun yang melanggar ketentuan ini.
 
-**By using VibeCodeJogja, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.**
+**By using Jogja Vibe Code, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.**

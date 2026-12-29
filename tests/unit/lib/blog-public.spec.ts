@@ -3,6 +3,7 @@ import {
   BLOG_PAGE_SIZE,
   fetchPostDetailBySlug,
   fetchPublishedPosts,
+  fetchPublishedPostTags,
 } from "@/lib/server/blog-public";
 import { defined } from "@/tests/unit/helpers/defined";
 import { makeFakeDb } from "@/tests/unit/lib/fake-db";
@@ -79,6 +80,9 @@ const h = vi.hoisted(() => {
       return [{ value: state.countQueue.shift() ?? 0 }];
     }
     if (keys.includes("tagName")) {
+      return state.tagRows;
+    }
+    if (keys.includes("name") && keys.length === 1) {
       return state.tagRows;
     }
     if (keys.includes("authorDisplayName")) {
@@ -225,5 +229,48 @@ describe("fetchPublishedPosts — list read", () => {
 
     expect(hasNextPage).toBe(true);
     expect(posts).toHaveLength(BLOG_PAGE_SIZE);
+  });
+
+  it("accepts q and tag filters cleanly", async () => {
+    h.state.listRows = [
+      {
+        id: postRow.id,
+        title: postRow.title,
+        slug: postRow.slug,
+        excerpt: postRow.excerpt,
+        coverImage: postRow.coverImage,
+        publishedAt: postRow.publishedAt,
+        readTimeMinutes: postRow.readTimeMinutes,
+        authorId: postRow.authorId,
+        authorDisplayName: "Jane Doe",
+        authorAvatarUrl: null,
+      },
+    ];
+    h.state.tagRows = [{ postId: UUID, tagName: "tanstack" }];
+
+    const { posts, hasNextPage } = await fetchPublishedPosts(1, {
+      q: "tanstack",
+      tag: "tanstack",
+    });
+
+    expect(hasNextPage).toBe(false);
+    expect(posts).toHaveLength(1);
+    expect(posts[0]?.slug).toBe("migrating-to-tanstack-start");
+  });
+});
+
+describe("fetchPublishedPostTags", () => {
+  it("returns distinct tag names sorted from query result", async () => {
+    h.state.tagRows = [{ name: "ai" }, { name: "tanstack" }];
+
+    await expect(fetchPublishedPostTags()).resolves.toEqual(["ai", "tanstack"]);
+  });
+
+  it("returns empty array when database throws", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    h.state.failKeys = ["name"];
+
+    await expect(fetchPublishedPostTags()).resolves.toEqual([]);
+    spy.mockRestore();
   });
 });

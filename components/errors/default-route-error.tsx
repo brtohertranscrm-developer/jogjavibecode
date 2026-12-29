@@ -15,7 +15,7 @@ export function DefaultRouteError({ error, reset }: ErrorComponentProps) {
 
   return (
     <div className="h-svh w-full">
-      <title>Gagal memuat halaman | VibeCodeJogja</title>
+      <title>Gagal memuat halaman | Jogja Vibe Code</title>
       <meta content="noindex, nofollow" name="robots" />
       <div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2 px-4">
         <h1 className="text-[7rem] leading-tight font-bold">500</h1>

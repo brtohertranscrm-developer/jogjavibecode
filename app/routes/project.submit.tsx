@@ -21,7 +21,7 @@ export const Route = createFileRoute("/project/submit")({
   },
   loader: async () => ({ categories: await loadSubmitCategories() }),
   head: () => ({
-    meta: [{ title: "Submit Project | VibeCodeJogja" }, NOINDEX_META],
+    meta: [{ title: "Submit Project | Jogja Vibe Code" }, NOINDEX_META],
   }),
   component: ProjectSubmitRoute,
 });

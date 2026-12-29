@@ -20,14 +20,14 @@ const SECTIONS: LegalSection[] = [
     id: "acceptance",
     title: "1. Persetujuan atas Syarat",
     body: [
-      "Dengan mengakses atau menggunakan VibeCodeJogja, Anda menyetujui Terms of Service ini. Jika Anda tidak setuju, Anda tidak boleh menggunakan layanan kami.",
+      "Dengan mengakses atau menggunakan Jogja Vibe Code, Anda menyetujui Terms of Service ini. Jika Anda tidak setuju, Anda tidak boleh menggunakan layanan kami.",
     ],
   },
   {
     id: "service",
     title: "2. Deskripsi Layanan",
     body: [
-      "VibeCodeJogja adalah platform komunitas developer untuk membangun profil, berbagi project, berdiskusi, dan berkolaborasi.",
+      "Jogja Vibe Code adalah platform komunitas developer untuk membangun profil, berbagi project, berdiskusi, dan berkolaborasi.",
     ],
   },
   {
@@ -60,7 +60,7 @@ const SECTIONS: LegalSection[] = [
     id: "user-content",
     title: "5. Konten Pengguna",
     body: [
-      "Anda mempertahankan kepemilikan konten yang Anda unggah. Namun, untuk mengoperasikan platform, Anda memberi kami lisensi non-eksklusif, global, bebas royalti untuk menampilkan, menyimpan, memproses, dan mendistribusikan konten tersebut di layanan VibeCodeJogja.",
+      "Anda mempertahankan kepemilikan konten yang Anda unggah. Namun, untuk mengoperasikan platform, Anda memberi kami lisensi non-eksklusif, global, bebas royalti untuk menampilkan, menyimpan, memproses, dan mendistribusikan konten tersebut di layanan Jogja Vibe Code.",
       "Anda menyatakan memiliki hak yang sah atas konten yang dipublikasikan dan konten tersebut tidak melanggar hak pihak ketiga.",
     ],
   },
@@ -76,7 +76,7 @@ const SECTIONS: LegalSection[] = [
     id: "ip",
     title: "7. Kekayaan Intelektual",
     body: [
-      "Elemen platform VibeCodeJogja seperti brand, logo, desain sistem, dan teknologi layanan dilindungi hak kekayaan intelektual. Penggunaan di luar batas izin tertulis tidak diperkenankan.",
+      "Elemen platform Jogja Vibe Code seperti brand, logo, desain sistem, dan teknologi layanan dilindungi hak kekayaan intelektual. Penggunaan di luar batas izin tertulis tidak diperkenankan.",
     ],
   },
   {
@@ -97,7 +97,7 @@ const SECTIONS: LegalSection[] = [
     id: "liability",
     title: "10. Batas Tanggung Jawab",
     body: [
-      "Sejauh diizinkan hukum, VibeCodeJogja tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau kehilangan keuntungan/data yang timbul dari penggunaan layanan.",
+      "Sejauh diizinkan hukum, Jogja Vibe Code tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau kehilangan keuntungan/data yang timbul dari penggunaan layanan.",
     ],
   },
   {
@@ -118,7 +118,7 @@ const SECTIONS: LegalSection[] = [
     id: "law",
     title: "13. Hukum yang Berlaku",
     body: [
-      "Terms ini diatur oleh hukum yang berlaku di yurisdiksi operasional VibeCodeJogja, kecuali ditentukan lain oleh hukum yang wajib berlaku.",
+      "Terms ini diatur oleh hukum yang berlaku di yurisdiksi operasional Jogja Vibe Code, kecuali ditentukan lain oleh hukum yang wajib berlaku.",
     ],
   },
   {
@@ -159,13 +159,13 @@ export function TermsOfServiceClient() {
           />
           <div className="border-border/70 mb-8 rounded-2xl border bg-gradient-to-b from-emerald-500/10 via-lime-500/5 to-transparent p-6 sm:p-8">
             <p className="text-primary mb-2 text-sm font-medium tracking-wide uppercase">
-              VibeCodeJogja Legal
+              Jogja Vibe Code Legal
             </p>
             <h1 className="mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               {t("breadcrumbs.terms")}
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Halaman ini menjelaskan aturan penggunaan platform VibeCodeJogja
+              Halaman ini menjelaskan aturan penggunaan platform Jogja Vibe Code
               agar komunitas tetap aman, terbuka, dan produktif.
             </p>
             <div className="text-muted-foreground mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm">
@@ -185,7 +185,7 @@ export function TermsOfServiceClient() {
               className="border-border/70 hover:bg-accent/40 rounded-xl border p-4 text-sm transition-colors"
               to="/"
             >
-              Kembali ke beranda VibeCodeJogja
+              Kembali ke beranda Jogja Vibe Code
             </Link>
           </div>
 

@@ -1,9 +1,18 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { FileText, LogIn, LogOut, Upload, User } from "lucide-react";
+import {
+  FileText,
+  LogIn,
+  LogOut,
+  Search,
+  Shield,
+  Upload,
+  User,
+} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { MenuToggleIcon } from "@/components/menu-toggle-icon";
+import { PublicCommandMenu } from "@/components/public-command-menu";
 import { AdaptiveLogo } from "@/components/ui/adaptive-logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -26,6 +35,7 @@ import { UserAvatar } from "@/components/ui/user-avatar";
 import { UserDisplayName } from "@/components/ui/user-display-name";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { useScroll } from "@/hooks/use-scroll";
+import { canAccessDashboard } from "@/lib/admin/dashboard-tabs";
 import { signOut } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 import type { User as CurrentUser } from "@/types/homepage";
@@ -102,6 +112,14 @@ function UserMenu({
             <span>{t("common.myPosts")}</span>
           </Link>
         </DropdownMenuItem>
+        {canAccessDashboard(user.role) ? (
+          <DropdownMenuItem asChild>
+            <Link className="flex items-center" to="/dashboard">
+              <Shield className="mr-2 h-4 w-4" />
+              <span>{t("common.dashboard")}</span>
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={onSignOut}>
           <LogOut className="mr-2 h-4 w-4" />
@@ -118,6 +136,7 @@ export interface NavbarProps {
 
 export function Navbar({ showNavigation = false }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const scrolled = useScroll(10);
   const router = useRouter();
   const user = useCurrentUser();
@@ -196,6 +215,22 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
 
           {/* Desktop Actions */}
           <div className="hidden items-center justify-end gap-2 md:flex">
+            <Button
+              aria-label={t("common.searchAriaLabel")}
+              className="text-muted-foreground hover:text-foreground gap-2 px-2.5"
+              onClick={() => setSearchOpen(true)}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden lg:inline">
+                {t("common.searchButton")}
+              </span>
+              <kbd className="bg-muted text-muted-foreground pointer-events-none hidden rounded border px-1.5 font-mono text-[10px] font-medium xl:inline-flex">
+                {"⌘K"}
+              </kbd>
+            </Button>
             <LanguageSwitcher />
             <ThemeToggle />
             {user ? (
@@ -216,7 +251,17 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
           </div>
 
           {/* Mobile Actions */}
-          <div className="flex items-center justify-end gap-3 md:hidden">
+          <div className="flex items-center justify-end gap-2 md:hidden">
+            <Button
+              aria-label={t("common.searchAriaLabel")}
+              className="h-11 w-11"
+              onClick={() => setSearchOpen(true)}
+              size="icon"
+              type="button"
+              variant="ghost"
+            >
+              <Search className="size-5" />
+            </Button>
             {user ? (
               <UserMenu onSignOut={handleSignOut} size="mobile" user={user} />
             ) : (
@@ -253,6 +298,11 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
           </div>
         </nav>
       </div>
+      <PublicCommandMenu
+        onOpenChange={setSearchOpen}
+        open={searchOpen}
+        role={user?.role}
+      />
     </header>
   );
 }
@@ -382,6 +432,17 @@ function MobileMenu({
                   </Link>
                 </Button>
               </div>
+              {canAccessDashboard(user.role) ? (
+                <Button
+                  asChild
+                  className="w-full justify-start"
+                  variant="outline"
+                >
+                  <Link onClick={closeMenu} to="/dashboard">
+                    <Shield className="mr-2 h-4 w-4" /> {t("common.dashboard")}
+                  </Link>
+                </Button>
+              ) : null}
               <Button
                 className="text-destructive hover:bg-destructive/10 hover:text-destructive w-full justify-start"
                 onClick={() => {

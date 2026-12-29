@@ -33,7 +33,7 @@ export function blogPostingSchema(
 ) {
   const url = absoluteUrl(`/blog/${slug}`);
   const { author } = post;
-  const authorName = author?.display_name || "VibeCodeJogja";
+  const authorName = author?.display_name || "Jogja Vibe Code";
   const image = post.cover_image || undefined;
   const keywords = post.tags
     .map((t) => t.post_tags?.name)
@@ -58,7 +58,7 @@ export function blogPostingSchema(
     },
     publisher: {
       "@type": "Organization",
-      name: "VibeCodeJogja",
+      name: "Jogja Vibe Code",
       logo: {
         "@type": "ImageObject",
         url: siteLogoUrl(),

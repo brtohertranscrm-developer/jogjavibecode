@@ -71,7 +71,7 @@ export const Route = createFileRoute("/project/$slug")({
     const image = project.image || project.faviconUrl || undefined;
 
     return publicPageHead({
-      title: `${project.title} | VibeCodeJogja`,
+      title: `${project.title} | Jogja Vibe Code`,
       description,
       path: `/project/${project.slug}`,
       image,

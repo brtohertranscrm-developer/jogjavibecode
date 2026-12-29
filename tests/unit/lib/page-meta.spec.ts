@@ -29,10 +29,10 @@ describe("page meta locale", () => {
     const en = staticPageHead("terms", "/terms-of-service", "en");
     const id = staticPageHead("terms", "/terms-of-service", "id");
 
-    expect(metaContent(en, "title")).toBe("Terms of Service | VibeCodeJogja");
+    expect(metaContent(en, "title")).toBe("Terms of Service | Jogja Vibe Code");
     expect(metaContent(en, "og:locale")).toBe("en_US");
     expect(metaContent(en, "description")).toContain("Terms of Service");
-    expect(metaContent(id, "title")).toBe("Syarat Layanan | VibeCodeJogja");
+    expect(metaContent(id, "title")).toBe("Syarat Layanan | Jogja Vibe Code");
     expect(metaContent(id, "og:locale")).toBe("id_ID");
     expect(en.links).toEqual(id.links);
   });
@@ -46,13 +46,15 @@ describe("page meta locale", () => {
   });
 
   it("falls back to the default locale for unknown values", () => {
-    expect(metaT(undefined)("pages.auth.title")).toBe("Masuk | VibeCodeJogja");
-    expect(metaT("fr")("pages.auth.title")).toBe("Masuk | VibeCodeJogja");
+    expect(metaT(undefined)("pages.auth.title")).toBe(
+      "Masuk | Jogja Vibe Code"
+    );
+    expect(metaT("fr")("pages.auth.title")).toBe("Masuk | Jogja Vibe Code");
   });
 
   it("interpolates fallbacks for detail pages", () => {
     expect(metaT("en")("profileDescription", { name: "Ana" })).toBe(
-      "Ana's profile on VibeCodeJogja"
+      "Ana's profile on Jogja Vibe Code"
     );
   });
 });

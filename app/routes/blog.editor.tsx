@@ -14,7 +14,7 @@ export const Route = createFileRoute("/blog/editor")({
     }
   },
   head: () => ({
-    meta: [{ title: "Blog Editor | VibeCodeJogja" }, NOINDEX_META],
+    meta: [{ title: "Blog Editor | Jogja Vibe Code" }, NOINDEX_META],
   }),
   component: BlogEditorLayout,
 });

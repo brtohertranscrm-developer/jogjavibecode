@@ -16,7 +16,7 @@ function makeEvent(
     locationType: "offline",
     locationDetail: "Jakarta",
     description: "Community event",
-    organizer: "VibeCodeJogja",
+    organizer: "Jogja Vibe Code",
     registrationUrl: "https://example.com/register",
     coverImage: "",
     category: "workshop",

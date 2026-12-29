@@ -1,5 +1,16 @@
-import { and, count, desc, eq, inArray, isNotNull } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  isNotNull,
+  or,
+} from "drizzle-orm";
 import { getDb } from "@/lib/db";
+import { containsPattern } from "@/lib/db/like-pattern";
 import { toPostDto, toUserProfile } from "@/lib/db/mappers";
 import { blogPostTags, posts, postTags, users, views } from "@/lib/db/schema";
 
@@ -161,11 +172,63 @@ export interface PublishedPostsPage {
   posts: BlogPostListItem[];
 }
 
+export interface PublishedPostsFilters {
+  q?: string;
+  tag?: string;
+}
+
+/** Distinct tag names attached to published blog posts, sorted alphabetically. */
+export async function fetchPublishedPostTags(): Promise<string[]> {
+  try {
+    const db = getDb();
+    const rows = await db
+      .select({ name: postTags.name })
+      .from(postTags)
+      .innerJoin(blogPostTags, eq(postTags.id, blogPostTags.tagId))
+      .innerJoin(posts, eq(blogPostTags.postId, posts.id))
+      .where(and(eq(posts.status, "published"), isNotNull(posts.publishedAt)))
+      .groupBy(postTags.name)
+      .orderBy(asc(postTags.name));
+    return rows.map((row) => row.name);
+  } catch (error) {
+    console.error("Failed to fetch published post tags:", error);
+    return [];
+  }
+}
+
 /** One page of published posts for the /blog index, newest first. */
 export async function fetchPublishedPosts(
-  page = 1
+  page = 1,
+  filters: PublishedPostsFilters = {}
 ): Promise<PublishedPostsPage> {
   const db = getDb();
+
+  const conditions = [
+    eq(posts.status, "published"),
+    isNotNull(posts.publishedAt),
+  ];
+
+  const query = filters.q?.trim();
+  if (query) {
+    const pattern = containsPattern(query);
+    const searchCond = or(
+      ilike(posts.title, pattern),
+      ilike(posts.excerpt, pattern)
+    );
+    if (searchCond) {
+      conditions.push(searchCond);
+    }
+  }
+
+  const tag = filters.tag?.trim();
+  if (tag) {
+    const taggedPostIds = db
+      .select({ postId: blogPostTags.postId })
+      .from(blogPostTags)
+      .innerJoin(postTags, eq(blogPostTags.tagId, postTags.id))
+      .where(eq(postTags.name, tag));
+    conditions.push(inArray(posts.id, taggedPostIds));
+  }
 
   // Only the columns the list card shows; never the TipTap `content` JSON.
   // One extra row tells whether a next page exists without a COUNT query.
@@ -184,7 +247,7 @@ export async function fetchPublishedPosts(
     })
     .from(posts)
     .leftJoin(users, eq(posts.authorId, users.id))
-    .where(and(eq(posts.status, "published"), isNotNull(posts.publishedAt)))
+    .where(and(...conditions))
     .orderBy(desc(posts.publishedAt))
     .limit(BLOG_PAGE_SIZE + 1)
     .offset((page - 1) * BLOG_PAGE_SIZE);

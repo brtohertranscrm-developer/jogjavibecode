@@ -21,7 +21,7 @@ const validFormData: EventFormData = {
   locationType: "offline",
   locationDetail: "Jakarta Hall",
   description: "Belajar Agent AI dari nol sampai production code.",
-  organizer: "VibeCodeJogja",
+  organizer: "Jogja Vibe Code",
   registrationUrl: "https://example.com/register",
   coverImage: "https://img.example.com/cover.png",
   category: "workshop",

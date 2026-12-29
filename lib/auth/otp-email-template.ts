@@ -37,7 +37,7 @@ export function renderOtpEmailHtml(v: OtpEmailTemplateValues): string {
         <!-- Wordmark -->
         <tr>
           <td style="padding:0 4px 16px 4px;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#0a0a0a;letter-spacing:-0.2px;">
-            VibeCodeJogja
+            Jogja Vibe Code
           </td>
         </tr>
         <!-- Card -->

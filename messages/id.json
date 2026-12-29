@@ -3,65 +3,65 @@
     "siteDescription": "Komunitas vibe coding Indonesia.",
     "pages": {
       "home": {
-        "title": "VibeCodeJogja — Komunitas Vibe Coding Yogyakarta — Local Roots, Global Reach",
+        "title": "Jogja Vibe Code — Komunitas Vibe Coding Yogyakarta — Local Roots, Global Reach",
         "description": "Komunitas vibe coding Indonesia. Showcase project, event, blog, dan belajar coding dengan AI."
       },
       "projects": {
-        "title": "Project Showcase Vibe Coding Indonesia | VibeCodeJogja",
+        "title": "Project Showcase Vibe Coding Indonesia | Jogja Vibe Code",
         "description": "Jelajahi dan filter project dari komunitas vibe coding Indonesia. Lihat karya developer Indonesia yang dibangun dengan AI coding tools."
       },
       "blog": {
-        "title": "Blog | VibeCodeJogja",
-        "description": "Artikel, tutorial, dan cerita seputar vibe coding, AI, dan pengembangan software dari komunitas VibeCodeJogja."
+        "title": "Blog | Jogja Vibe Code",
+        "description": "Artikel, tutorial, dan cerita seputar vibe coding, AI, dan pengembangan software dari komunitas Jogja Vibe Code."
       },
       "events": {
-        "title": "Event AI & Coding Indonesia | VibeCodeJogja",
-        "description": "Daftar event, meetup, dan workshop seputar AI dan coding di Indonesia dari komunitas VibeCodeJogja."
+        "title": "Event AI & Coding Indonesia | Jogja Vibe Code",
+        "description": "Daftar event, meetup, dan workshop seputar AI dan coding di Indonesia dari komunitas Jogja Vibe Code."
       },
       "privacy": {
-        "title": "Kebijakan Privasi | VibeCodeJogja",
-        "description": "Kebijakan Privasi VibeCodeJogja untuk menjelaskan pengumpulan, penggunaan, perlindungan, dan hak pengguna atas data pribadi."
+        "title": "Kebijakan Privasi | Jogja Vibe Code",
+        "description": "Kebijakan Privasi Jogja Vibe Code untuk menjelaskan pengumpulan, penggunaan, perlindungan, dan hak pengguna atas data pribadi."
       },
       "terms": {
-        "title": "Syarat Layanan | VibeCodeJogja",
-        "description": "Syarat Layanan VibeCodeJogja yang mengatur penggunaan akun, kontribusi konten, moderasi, dan ketentuan hukum platform komunitas."
+        "title": "Syarat Layanan | Jogja Vibe Code",
+        "description": "Syarat Layanan Jogja Vibe Code yang mengatur penggunaan akun, kontribusi konten, moderasi, dan ketentuan hukum platform komunitas."
       },
       "auth": {
-        "title": "Masuk | VibeCodeJogja"
+        "title": "Masuk | Jogja Vibe Code"
       },
       "testimonial": {
-        "title": "Kirim testimoni | VibeCodeJogja"
+        "title": "Kirim testimoni | Jogja Vibe Code"
       },
       "onboarding": {
-        "title": "Pilih username | VibeCodeJogja"
+        "title": "Pilih username | Jogja Vibe Code"
       },
       "resources": {
-        "title": "Resources & Tools Directory | VibeCodeJogja",
-        "description": "Direktori kurasi template open-source, penyedia API, vibe coding tools, aset UI, serta rules dan prompts untuk komunitas VibeCodeJogja."
+        "title": "Resources & Tools Directory | Jogja Vibe Code",
+        "description": "Direktori kurasi template open-source, penyedia API, vibe coding tools, aset UI, serta rules dan prompts untuk komunitas Jogja Vibe Code."
       },
       "members": {
-        "title": "Direktori Member | VibeCodeJogja",
-        "description": "Kenali warga lokal Jogja, diaspora, dan kontributor global di ekosistem VibeCodeJogja yang terbuka untuk berkolaborasi."
+        "title": "Direktori Member | Jogja Vibe Code",
+        "description": "Kenali warga lokal Jogja, diaspora, dan kontributor global di ekosistem Jogja Vibe Code yang terbuka untuk berkolaborasi."
       },
       "about": {
-        "title": "Tentang VibeCodeJogja — Local Roots, Global Reach",
-        "description": "Visi, kode etik komunitas, dan cara berkontribusi di VibeCodeJogja."
+        "title": "Tentang Jogja Vibe Code — Local Roots, Global Reach",
+        "description": "Visi, kode etik komunitas, dan cara berkontribusi di Jogja Vibe Code."
       },
       "codeOfConduct": {
-        "title": "Kode Etik Komunitas | VibeCodeJogja",
-        "description": "Pedoman perilaku bersama, etika diskusi, berbagi karya, dan event hybrid di komunitas VibeCodeJogja."
+        "title": "Kode Etik Komunitas | Jogja Vibe Code",
+        "description": "Pedoman perilaku bersama, etika diskusi, berbagi karya, dan event hybrid di komunitas Jogja Vibe Code."
       },
       "glossary": {
-        "title": "Kamus Dasar Vibe Coding | VibeCodeJogja",
+        "title": "Kamus Dasar Vibe Coding | Jogja Vibe Code",
         "description": "Panduan istilah dasar vibe coding bilingual (ID/EN) untuk pemula hingga builder: AI prompting, MCP, API key, database, Git, dan deploy."
       }
     },
-    "projectNotFound": "Project Tidak Ditemukan | VibeCodeJogja",
-    "postNotFound": "Postingan Tidak Ditemukan | VibeCodeJogja",
+    "projectNotFound": "Project Tidak Ditemukan | Jogja Vibe Code",
+    "postNotFound": "Postingan Tidak Ditemukan | Jogja Vibe Code",
     "postNotFoundDescription": "Postingan blog yang kamu cari tidak ada.",
-    "postDescription": "Baca artikel {{title}} di blog VibeCodeJogja.",
-    "eventNotFound": "Event Tidak Ditemukan | VibeCodeJogja",
-    "profileDescription": "Profil {{name}} di VibeCodeJogja"
+    "postDescription": "Baca artikel {{title}} di blog Jogja Vibe Code.",
+    "eventNotFound": "Event Tidak Ditemukan | Jogja Vibe Code",
+    "profileDescription": "Profil {{name}} di Jogja Vibe Code"
   },
   "eventList": {
     "category": "Kategori",
@@ -87,6 +87,9 @@
     "signOut": "Keluar",
     "profile": "Profil",
     "myPosts": "Postingan Saya",
+    "dashboard": "Dashboard",
+    "searchButton": "Cari...",
+    "searchAriaLabel": "Buka pencarian cepat",
     "write": "Tulis",
     "writePost": "Tulis Postingan",
     "pagination": "Navigasi halaman",
@@ -99,9 +102,9 @@
     "loadingPage": "Memuat halaman",
     "viewCount": "{{count}} ditonton",
     "author": "Penulis",
-    "blogIntro": "Artikel, tutorial, dan cerita seputar vibe coding, AI, dan pengembangan software dari komunitas VibeCodeJogja.",
+    "blogIntro": "Artikel, tutorial, dan cerita seputar vibe coding, AI, dan pengembangan software dari komunitas Jogja Vibe Code.",
     "eventsTitle": "Event AI dan coding di Indonesia",
-    "eventsIntro": "Workshop, meetup, conference, dan hackathon seputar AI dan coding dari komunitas VibeCodeJogja.",
+    "eventsIntro": "Workshop, meetup, conference, dan hackathon seputar AI dan coding dari komunitas Jogja Vibe Code.",
     "editProfileDescription": "Ubah foto, nama, username, bio, lokasi, dan tautan kamu.",
     "uploadImageDescription": "Pilih gambar JPG, PNG, atau WebP, lalu geser dan zoom untuk memotongnya.",
     "breadcrumbs": {
@@ -140,7 +143,7 @@
     "readLatest": "",
     "titleLine1": "Ruang Berkarya Bersama",
     "titleLine2": "dari Yogyakarta untuk Dunia",
-    "subtitle": "Selamat datang di VibeCodeJogja. Tempat yang hangat bagi developer, desainer, mahasiswa, pelaku UMKM, diaspora, hingga rekan global untuk saling belajar vibe coding, berbagi karya, dan bertumbuh bersama.",
+    "subtitle": "Selamat datang di Jogja Vibe Code. Tempat yang hangat bagi developer, desainer, mahasiswa, pelaku UMKM, diaspora, hingga rekan global untuk saling belajar vibe coding, berbagi karya, dan bertumbuh bersama.",
     "joinCommunity": "Mari Bergabung",
     "ourShowcase": "Lihat Karya Komunitas",
     "shortcuts": {
@@ -166,7 +169,7 @@
   },
   "projectShowcase": {
     "title": "Showcase Project Developer Indonesia",
-    "description": "Temukan project dari komunitas VibeCodeJogja. Filter karya berdasarkan kategori.",
+    "description": "Temukan project dari komunitas Jogja Vibe Code. Filter karya berdasarkan kategori.",
     "submitButton": "Submit Project",
     "loadMoreButton": "Muat Project Lainnya",
     "trendingOptions": {
@@ -185,7 +188,7 @@
     "error": "Gagal memuat video. Coba refresh halaman ya!"
   },
   "features": {
-    "title": "Kenapa Gabung VibeCodeJogja?",
+    "title": "Kenapa Gabung Jogja Vibe Code?",
     "subtitle": "Komunitas vibe coding Indonesia yang supportive, kolaboratif, dan siap bantu lo berkembang jadi developer yang lebih baik",
     "stats": {
       "title": "Vibe Coder Aktif",
@@ -238,32 +241,32 @@
     "subtitle": "Testimoni asli dari developer Indonesia yang udah join komunitas kami",
     "testimonials": {
       "0": {
-        "text": "VibeCodeJogja ngubah cara gue belajar coding! Dari yang tadinya stuck sendirian, sekarang punya temen-temen yang solid buat diskusi dan kolaborasi project. Networking di sini top banget!",
+        "text": "Jogja Vibe Code ngubah cara gue belajar coding! Dari yang tadinya stuck sendirian, sekarang punya temen-temen yang solid buat diskusi dan kolaborasi project. Networking di sini top banget!",
         "name": "Rizki Pratama",
         "role": "Frontend Developer, Tokopedia"
       },
       "1": {
-        "text": "Komunitas yang benar-benar supportive! Gue berhasil launch startup fintech pertama gue berkat feedback dan mentorship dari senior developer di VibeCodeJogja. Game changer banget!",
+        "text": "Komunitas yang benar-benar supportive! Gue berhasil launch startup fintech pertama gue berkat feedback dan mentorship dari senior developer di Jogja Vibe Code. Game changer banget!",
         "name": "Sari Indrawati",
         "role": "Founder, PayKita"
       },
       "2": {
-        "text": "Sebagai fresh graduate, VibeCodeJogja kasih gue exposure ke real-world projects dan code review yang berkualitas. Sekarang gue udah confident kerja di tech company besar.",
+        "text": "Sebagai fresh graduate, Jogja Vibe Code kasih gue exposure ke real-world projects dan code review yang berkualitas. Sekarang gue udah confident kerja di tech company besar.",
         "name": "Amanda Putri",
         "role": "Backend Developer, Gojek"
       },
       "3": {
-        "text": "Project showcase di VibeCodeJogja jadi portfolio terbaik gue. Banyak recruiter yang approach gue setelah liat karya-karya yang gue share di platform ini.",
+        "text": "Project showcase di Jogja Vibe Code jadi portfolio terbaik gue. Banyak recruiter yang approach gue setelah liat karya-karya yang gue share di platform ini.",
         "name": "Budi Santoso",
         "role": "Full Stack Developer, Bukalapak"
       },
       "4": {
-        "text": "Dari hobby project jadi bisnis yang profitable! Kolaborasi sama member VibeCodeJogja bikin gue nemuin co-founder yang tepat dan sekarang startup kami udah dapetin seed funding.",
+        "text": "Dari hobby project jadi bisnis yang profitable! Kolaborasi sama member Jogja Vibe Code bikin gue nemuin co-founder yang tepat dan sekarang startup kami udah dapetin seed funding.",
         "name": "Dimas Ardiansyah",
         "role": "CTO, EduTech Solutions"
       },
       "5": {
-        "text": "Workshop dan tech talk di VibeCodeJogja selalu update dengan teknologi terbaru. Gue bisa ngikutin trend React, Next.js, sampai AI development berkat komunitas ini.",
+        "text": "Workshop dan tech talk di Jogja Vibe Code selalu update dengan teknologi terbaru. Gue bisa ngikutin trend React, Next.js, sampai AI development berkat komunitas ini.",
         "name": "Maya Sari",
         "role": "Senior React Developer, Traveloka"
       }
@@ -271,7 +274,7 @@
   },
   "testimonialSubmit": {
     "title": "Kirim testimoni",
-    "description": "Ceritakan pengalaman kamu di VibeCodeJogja. Kami akan meninjau testimoni sebelum tampil di halaman utama.",
+    "description": "Ceritakan pengalaman kamu di Jogja Vibe Code. Kami akan meninjau testimoni sebelum tampil di halaman utama.",
     "fullName": "Nama lengkap",
     "fullNamePlaceholder": "Nama lengkap kamu",
     "role": "Role",
@@ -295,7 +298,7 @@
     "button": "Join Community"
   },
   "footer": {
-    "copyright": "© {{year}} VibeCodeJogja - Komunitas vibe coding Yogyakarta — Local Roots, Global Reach.",
+    "copyright": "© {{year}} Jogja Vibe Code - Komunitas vibe coding Yogyakarta — Local Roots, Global Reach.",
     "privacy": "Kebijakan Privasi",
     "terms": "Syarat Layanan",
     "about": "Tentang",
@@ -306,7 +309,7 @@
   },
   "projectList": {
     "title": "Showcase Project Developer Indonesia",
-    "description": "Temukan project dari komunitas VibeCodeJogja. Filter karya berdasarkan kategori.",
+    "description": "Temukan project dari komunitas Jogja Vibe Code. Filter karya berdasarkan kategori.",
     "filter": "Filter",
     "submitButton": "Submit Project",
     "noProjects": "Belum ada project dengan filter yang dipilih",
@@ -321,7 +324,7 @@
   },
   "projectSubmit": {
     "title": "Submit project kamu",
-    "description": "Bagikan project yang kamu buat ke komunitas VibeCodeJogja.",
+    "description": "Bagikan project yang kamu buat ke komunitas Jogja Vibe Code.",
     "steps": {
       "source": "Sumber",
       "basics": "Dasar",
@@ -449,7 +452,7 @@
   },
   "auth": {
     "email": {
-      "title": "Masuk ke VibeCodeJogja",
+      "title": "Masuk ke Jogja Vibe Code",
       "subtitle": "Belum punya akun? Langsung dibuatkan. Kami kirim kode 6 digit ke email kamu.",
       "label": "Email",
       "placeholder": "nama@gmail.com",
@@ -517,8 +520,8 @@
     "subtitle": "Semua yang perlu lo tau tentang gabung di komunitas vibe coder lokal, diaspora, maupun global terbesar",
     "items": {
       "0": {
-        "question": "Apa itu VibeCodeJogja?",
-        "answer": "VibeCodeJogja adalah komunitas vibe coding Yogyakarta untuk developer, AI enthusiasts, dan tech innovators yang punya visi sama untuk bikin produk digital keren. Kami menghubungkan vibe coder lokal, diaspora, maupun global yang sepikiran untuk kolaborasi, belajar coding pake AI, dan berkembang bareng."
+        "question": "Apa itu Jogja Vibe Code?",
+        "answer": "Jogja Vibe Code adalah komunitas vibe coding Yogyakarta untuk developer, AI enthusiasts, dan tech innovators yang punya visi sama untuk bikin produk digital keren. Kami menghubungkan vibe coder lokal, diaspora, maupun global yang sepikiran untuk kolaborasi, belajar coding pake AI, dan berkembang bareng."
       },
       "1": {
         "question": "Gimana cara gabung komunitas vibe coding ini?",
@@ -540,7 +543,7 @@
   },
   "resources": {
     "title": "Resources & Tools Directory",
-    "subtitle": "Kurasi template open-source, penyedia API, tools vibe coding, aset UI, dan rules/prompts dari komunitas VibeCodeJogja.",
+    "subtitle": "Kurasi template open-source, penyedia API, tools vibe coding, aset UI, dan rules/prompts dari komunitas Jogja Vibe Code.",
     "glossaryBannerTitle": "Baru mulai belajar vibe coding?",
     "glossaryBannerLink": "Buka Kamus Dasar Vibe Code",
     "searchPlaceholder": "Cari resource, tool, API, atau template...",
@@ -637,8 +640,8 @@
   },
   "about": {
     "eyebrow": "Local Roots, Global Reach",
-    "title": "Tentang VibeCodeJogja",
-    "intro": "VibeCodeJogja adalah komunitas vibe coding yang berakar di Yogyakarta dan terbuka untuk siapa saja di seluruh dunia. Kami menghubungkan developer, desainer, mahasiswa, pelaku UMKM, dan diaspora untuk belajar, membangun produk nyata, dan saling berbagi sumber daya open-source.",
+    "title": "Tentang Jogja Vibe Code",
+    "intro": "Jogja Vibe Code adalah komunitas vibe coding yang berakar di Yogyakarta dan terbuka untuk siapa saja di seluruh dunia. Kami menghubungkan developer, desainer, mahasiswa, pelaku UMKM, dan diaspora untuk belajar, membangun produk nyata, dan saling berbagi sumber daya open-source.",
     "pillarsTitle": "Tiga Pilar Komunitas",
     "pillars": {
       "localTitle": "#JogjaLocal",
@@ -747,9 +750,9 @@
   },
   "codeOfConduct": {
     "eyebrow": "Pedoman Komunitas",
-    "title": "Kode Etik VibeCodeJogja",
-    "updated": "Berlaku untuk seluruh ruang daring dan kopdar luring VibeCodeJogja.",
-    "intro": "VibeCodeJogja hadir sebagai ruang yang hangat dan setara bagi developer, desainer, mahasiswa, pelaku UMKM, diaspora, dan rekan global. Nilai ini berakar pada semangat tepa selira khas Yogyakarta: saling menghargai, menjaga kenyamanan bersama, dan terbuka pada beragam latar belakang.",
+    "title": "Kode Etik Jogja Vibe Code",
+    "updated": "Berlaku untuk seluruh ruang daring dan kopdar luring Jogja Vibe Code.",
+    "intro": "Jogja Vibe Code hadir sebagai ruang yang hangat dan setara bagi developer, desainer, mahasiswa, pelaku UMKM, diaspora, dan rekan global. Nilai ini berakar pada semangat tepa selira khas Yogyakarta: saling menghargai, menjaga kenyamanan bersama, dan terbuka pada beragam latar belakang.",
     "sections": {
       "spirit": {
         "title": "1. Semangat Komunitas",
@@ -785,7 +788,7 @@
       },
       "reporting": {
         "title": "5. Moderasi & Pelaporan",
-        "body": "Tim admin dan moderator VibeCodeJogja berhak meninjau, menyembunyikan, atau menonaktifkan konten dan akun yang melanggar kode etik ini. Jika Anda mengalami atau melihat pelanggaran, silakan laporkan secara tertutup melalui email berikut:",
+        "body": "Tim admin dan moderator Jogja Vibe Code berhak meninjau, menyembunyikan, atau menonaktifkan konten dan akun yang melanggar kode etik ini. Jika Anda mengalami atau melihat pelanggaran, silakan laporkan secara tertutup melalui email berikut:",
         "email": "support@jogjavibecode.my.id",
         "note": "Setiap laporan akan ditinjau secara adil, bijak, dan menjaga kerahasiaan pelapor."
       }
@@ -793,10 +796,10 @@
     "relatedTitle": "Dokumen Terkait",
     "privacyLink": "Kebijakan Privasi",
     "termsLink": "Syarat & Ketentuan",
-    "aboutLink": "Tentang VibeCodeJogja"
+    "aboutLink": "Tentang Jogja Vibe Code"
   },
   "adminMobile": {
-    "brandTitle": "VibeCodeJogja",
+    "brandTitle": "Jogja Vibe Code",
     "brandSubtitle": "Admin",
     "navAriaLabel": "Navigasi bawah admin",
     "searchAriaLabel": "Cari di dashboard",
@@ -838,7 +841,7 @@
     "emptySubtitle": "Coba gunakan kata kunci lain atau tampilkan semua kelompok istilah.",
     "resetFilters": "Reset filter",
     "resourcesCtaTitle": "Siap mulai praktik?",
-    "resourcesCtaSubtitle": "Jelajahi daftar template open-source, API gratis, dan tools pilihan komunitas VibeCodeJogja.",
+    "resourcesCtaSubtitle": "Jelajahi daftar template open-source, API gratis, dan tools pilihan komunitas Jogja Vibe Code.",
     "resourcesCtaButton": "Lihat Resources & Tools"
   },
   "glossaryAdmin": {
@@ -880,5 +883,45 @@
     "updateSuccess": "Istilah berhasil diperbarui.",
     "deleteSuccess": "Istilah berhasil dihapus.",
     "actionError": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "blogList": {
+    "searchPlaceholder": "Cari artikel berdasarkan judul atau ringkasan...",
+    "searchButton": "Cari",
+    "allTags": "Semua Topik",
+    "tagFilterAriaLabel": "Filter topik artikel",
+    "emptyTitle": "Artikel tidak ditemukan",
+    "emptySubtitle": "Coba kata kunci lain atau tampilkan semua topik artikel.",
+    "resetFilters": "Reset filter"
+  },
+  "commandPalette": {
+    "inputPlaceholder": "Cari proyek, artikel, resource, glosarium, atau halaman...",
+    "searching": "Mencari...",
+    "empty": "Tidak ada hasil yang cocok.",
+    "groups": {
+      "projects": "Showcase Karya",
+      "posts": "Artikel",
+      "resources": "Resources & Tools",
+      "glossary": "Kamus Glosarium",
+      "events": "Event",
+      "members": "Member",
+      "navigation": "Navigasi Cepat",
+      "theme": "Tema"
+    },
+    "nav": {
+      "home": "Beranda",
+      "showcase": "Showcase Karya",
+      "blog": "Artikel & Blog",
+      "resources": "Resources & Tools",
+      "events": "Event",
+      "members": "Direktori Member",
+      "glossary": "Kamus Vibe Coding",
+      "about": "Tentang",
+      "dashboard": "Dashboard Admin"
+    },
+    "theme": {
+      "light": "Terang",
+      "dark": "Gelap",
+      "system": "Sistem"
+    }
   }
 }

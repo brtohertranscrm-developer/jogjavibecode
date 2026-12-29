@@ -69,12 +69,12 @@ export const Route = createRootRoute({
         content:
           "width=device-width, initial-scale=1, interactive-widget=resizes-content",
       },
-      { title: "VibeCodeJogja" },
+      { title: "Jogja Vibe Code" },
       {
         name: "description",
         content: metaT(match.context.locale)("siteDescription"),
       },
-      { property: "og:site_name", content: "VibeCodeJogja" },
+      { property: "og:site_name", content: "Jogja Vibe Code" },
       { property: "og:locale", content: ogLocale(match.context.locale) },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -125,8 +125,8 @@ function RootLayout() {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "VibeCodeJogja",
-            alternateName: ["Jogja Vibe Code", "Vibe Coding Yogyakarta"],
+            name: "Jogja Vibe Code",
+            alternateName: ["jogjavibecode", "Vibe Coding Yogyakarta"],
             url: siteUrl,
             logo: `${siteUrl}/default-favicon.svg`,
             description:
@@ -141,7 +141,7 @@ function RootLayout() {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "VibeCodeJogja",
+            name: "Jogja Vibe Code",
             url: siteUrl,
             inLanguage: "id-ID",
           })}

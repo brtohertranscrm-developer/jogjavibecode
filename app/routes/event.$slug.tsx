@@ -43,7 +43,7 @@ export const Route = createFileRoute("/event/$slug")({
     const description = event.description.slice(0, 160);
 
     return publicPageHead({
-      title: `${event.name} | VibeCodeJogja`,
+      title: `${event.name} | Jogja Vibe Code`,
       description,
       path: `/event/${event.slug}`,
       image: event.coverImage,

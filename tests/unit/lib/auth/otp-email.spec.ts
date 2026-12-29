@@ -42,14 +42,14 @@ describe("buildOtpEmail", () => {
 
   it("writes Indonesian copy", () => {
     const email = buildOtpEmail({ ...base, locale: "id" });
-    expect(email.subject).toBe("Kode masuk VibeCodeJogja kamu");
+    expect(email.subject).toBe("Kode masuk Jogja Vibe Code kamu");
     expect(email.text).toContain("10 menit");
     expect(email.html).toContain('lang="id"');
   });
 
   it("writes English copy", () => {
     const email = buildOtpEmail({ ...base, locale: "en" });
-    expect(email.subject).toBe("Your VibeCodeJogja sign-in code");
+    expect(email.subject).toBe("Your Jogja Vibe Code sign-in code");
     expect(email.text).toContain("10 minutes");
   });
 

@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     id: "scope",
     title: "1. Ruang Lingkup",
     body: [
-      "Kebijakan Privasi ini berlaku untuk layanan VibeCodeJogja, termasuk website, fitur komunitas, project showcase, komentar, event, dan akun pengguna.",
+      "Kebijakan Privasi ini berlaku untuk layanan Jogja Vibe Code, termasuk website, fitur komunitas, project showcase, komentar, event, dan akun pengguna.",
       "Dengan menggunakan layanan kami, Anda memahami cara kami memproses data sesuai kebijakan ini.",
     ],
   },
@@ -154,13 +154,13 @@ export function PrivacyPolicyClient() {
           />
           <div className="border-border/70 mb-8 rounded-2xl border bg-gradient-to-b from-sky-500/10 via-cyan-500/5 to-transparent p-6 sm:p-8">
             <p className="text-primary mb-2 text-sm font-medium tracking-wide uppercase">
-              VibeCodeJogja Legal
+              Jogja Vibe Code Legal
             </p>
             <h1 className="mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               {t("breadcrumbs.privacy")}
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Halaman ini menjelaskan bagaimana VibeCodeJogja mengumpulkan,
+              Halaman ini menjelaskan bagaimana Jogja Vibe Code mengumpulkan,
               menggunakan, dan melindungi data pribadi pengguna.
             </p>
             <div className="text-muted-foreground mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm">
@@ -180,7 +180,7 @@ export function PrivacyPolicyClient() {
               className="border-border/70 hover:bg-accent/40 rounded-xl border p-4 text-sm transition-colors"
               to="/"
             >
-              Kembali ke beranda VibeCodeJogja
+              Kembali ke beranda Jogja Vibe Code
             </Link>
           </div>
 

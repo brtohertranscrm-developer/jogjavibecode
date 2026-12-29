@@ -10,7 +10,7 @@ export const Route = createFileRoute("/blog/editor/$slug")({
   loader: async ({ params }) =>
     loadBlogEditorEditData({ data: { slug: params.slug } }),
   head: () => ({
-    meta: [{ title: "Edit Post | VibeCodeJogja" }, NOINDEX_META],
+    meta: [{ title: "Edit Post | Jogja Vibe Code" }, NOINDEX_META],
   }),
   component: BlogEditorEditRoute,
 });

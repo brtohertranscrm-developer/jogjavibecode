@@ -75,14 +75,14 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
 
-    const authorName = post.author?.display_name || "VibeCodeJogja";
+    const authorName = post.author?.display_name || "Jogja Vibe Code";
     const postTagsList = post.tags
       .map((tag) => tag.post_tags?.name)
       .filter((name): name is string => Boolean(name));
     const description =
       post.excerpt || t("postDescription", { title: post.title });
     const page = publicPageHead({
-      title: `${post.title} | VibeCodeJogja`,
+      title: `${post.title} | Jogja Vibe Code`,
       description,
       path: `/blog/${loaderData.slug}`,
       image: post.cover_image,

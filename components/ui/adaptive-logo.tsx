@@ -1,7 +1,7 @@
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 
-const BRAND_NAME = "VibeCodeJogja";
+const BRAND_NAME = "Jogja Vibe Code";
 
 interface AdaptiveLogoProps {
   alt?: string;

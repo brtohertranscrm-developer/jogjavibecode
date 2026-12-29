@@ -1,5 +1,5 @@
 /**
- * Single source of truth for VibeCodeJogja PRD taxonomy (Section 4).
+ * Single source of truth for Jogja Vibe Code PRD taxonomy (Section 4).
  * Pure constants and types — safe to import from both browser and server code.
  */
 

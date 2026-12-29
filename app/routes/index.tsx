@@ -1,23 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { asc } from "drizzle-orm";
 import { z } from "zod";
 import HomePageClient from "@/app/home-page-client";
 import { getCategories } from "@/lib/categories";
-import { getDb } from "@/lib/db";
-import { vibeVideos } from "@/lib/db/schema";
 import { parseSortParam } from "@/lib/routes/helpers";
 import { staticPageHead } from "@/lib/seo/page-meta";
 import { fetchHomeCommunityData } from "@/lib/server/home-community";
 import { loadHomeProjects } from "@/lib/server/home-projects";
-import {
-  getCachedJson,
-  SHORT_TTL_CACHE_KEYS,
-  setCachedJson,
-} from "@/lib/server/short-ttl-cache";
-import { getApprovedTestimonials } from "@/lib/server/testimonials-public";
-import { getVideoIconKey } from "@/lib/video-icon-key";
-import type { ProjectFilterOption, SortBy, VibeVideo } from "@/types/homepage";
+import type { ProjectFilterOption, SortBy } from "@/types/homepage";
 
 function resolveInitialFilter(
   categories: Awaited<ReturnType<typeof getCategories>>,
@@ -27,49 +17,6 @@ function resolveInitialFilter(
   return requestedFilter && options.includes(requestedFilter)
     ? requestedFilter
     : "all";
-}
-
-async function getVibeVideos(): Promise<VibeVideo[]> {
-  try {
-    const cached = await getCachedJson<VibeVideo[]>(
-      SHORT_TTL_CACHE_KEYS.vibeVideos
-    );
-    if (cached && cached.length > 0) {
-      return cached;
-    }
-
-    const db = getDb();
-    const data = await db
-      .select()
-      .from(vibeVideos)
-      .orderBy(asc(vibeVideos.position));
-
-    if (!data || data.length === 0) {
-      // No videos yet: the home page hides the section instead of showing
-      // placeholder content.
-      return [];
-    }
-
-    const videos = data.map((video) => ({
-      id: video.id,
-      title: video.title,
-      description: video.description,
-      thumbnail: video.thumbnail,
-      videoId: video.videoId,
-      publishedAt: video.publishedAt,
-      viewCount: video.viewCount ?? "0",
-      position: video.position,
-      iconKey: getVideoIconKey(video.title, video.description),
-    }));
-    await setCachedJson(SHORT_TTL_CACHE_KEYS.vibeVideos, videos);
-    return videos;
-  } catch (err) {
-    console.error(
-      "[getVibeVideos] failed:",
-      err instanceof Error ? err.message : String(err)
-    );
-    return [];
-  }
 }
 
 /**
@@ -108,16 +55,8 @@ const loadHomeData = createServerFn({ method: "GET" })
       }
     );
 
-    const [
-      categories,
-      initialVibeVideos,
-      initialTestimonials,
-      projectResult,
-      communityData,
-    ] = await Promise.all([
+    const [categories, projectResult, communityData] = await Promise.all([
       categoriesPromise,
-      getVibeVideos(),
-      getApprovedTestimonials(),
       projectsPromise,
       fetchHomeCommunityData(),
     ]);
@@ -136,8 +75,6 @@ const loadHomeData = createServerFn({ method: "GET" })
       initialCategories: categoryOptions,
       initialFilter: projectResult.initialFilter,
       initialSort,
-      initialVibeVideos,
-      initialTestimonials,
       communityData,
     };
   });

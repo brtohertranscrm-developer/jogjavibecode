@@ -50,7 +50,7 @@ export const Route = createFileRoute("/dashboard/posts")({
   loader: async ({ deps }) => loadDashboardPosts({ data: deps }),
   head: () => ({
     meta: [
-      { title: "Blog Dashboard | VibeCodeJogja" },
+      { title: "Blog Dashboard | Jogja Vibe Code" },
       { name: "description", content: "Manage your community blog posts" },
       NOINDEX_META,
     ],

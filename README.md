@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="public/og-image.png" alt="VibeCodeJogja — Local Roots, Global Reach" width="100%" />
+  <img src="public/og-image.png" alt="Jogja Vibe Code — Local Roots, Global Reach" width="100%" />
 
-  <h1>VibeCodeJogja</h1>
+  <h1>Jogja Vibe Code</h1>
 
   <p><strong>Local Roots, Global Reach</strong></p>
   <p>
@@ -28,9 +28,9 @@
 
 ---
 
-## Sugeng Rawuh di VibeCodeJogja
+## Sugeng Rawuh di Jogja Vibe Code
 
-**VibeCodeJogja** adalah platform web komunitas untuk berbagi karya, menulis catatan belajar, bertukar _tools_ dan _template open-source_, hingga bertemu dalam _kopdar offline_ di Yogyakarta maupun sesi _online_ lintas zona waktu.
+**Jogja Vibe Code** adalah platform web komunitas untuk berbagi karya, menulis catatan belajar, bertukar _tools_ dan _template open-source_, hingga bertemu dalam _kopdar offline_ di Yogyakarta maupun sesi _online_ lintas zona waktu.
 
 Platform ini dirancang untuk tiga kelompok anggota yang saling terhubung:
 
@@ -44,17 +44,18 @@ Platform ini dirancang untuk tiga kelompok anggota yang saling terhubung:
 
 ## Fitur Utama
 
-| Halaman / Modul                                        | Fungsi untuk Komunitas                                                                                                                                                                                                                                                                                                         |
-| :----------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Beranda Portal 3 Kolom (`/`)**                       | Tata letak komunitas bersih dengan banner event _meetup_ terdekat, rail navigasi & kategori karya, feed **Top Artikel** & **Showcase**, serta panel **Top Kontributor Artikel**, **Event Terdekat**, **Resources Pilihan**, dan ringkasan statistik (`components/home/community-portal-home.tsx`).                             |
-| **Showcase Karya (`/showcase`)**                       | Galeri proyek anggota dengan filter kategori, AI builder/tech stack, cakupan wilayah, bahasa konten, dan sistem _upvote_ (`app/routes/showcase.tsx`).                                                                                                                                                                          |
-| **Artikel, Reaksi & Requote (`/blog`)**                | Ruang menulis cerita, tutorial, dan catatan eksperimen lengkap dengan reaksi ikon (`like`, `helpful`, `inspiring`) serta fitur **requote / tanggapi artikel** melalui `/blog/editor?quote=<slug>`.                                                                                                                             |
-| **Kamus Dasar Vibe Coding (`/glossary`)**              | Glosarium dinamis bilingual (ID/EN) dengan **24 istilah awal** ramah pemula (AI & Prompting, Tools & Workflow, Web & Database, Git & Deploy), pencarian cepat, filter kelompok, dan contoh praktis (`app/routes/glossary.tsx`, `components/glossary/glossary-directory-client.tsx`).                                           |
-| **Resources & Tools (`/resources`)**                   | Direktori kurasi _template open-source_, penyedia API, _tools vibe coding_, aset UI, serta _rules & prompts_ dengan filter kategori & model harga. Anggota yang login dapat mengusulkan resource baru (`pending`) untuk ditinjau moderator (`app/routes/resources.tsx`).                                                       |
-| **Event Hybrid (`/events`)**                           | Jadwal _kopdar offline_ di Yogyakarta dan sesi _online_ global dengan label `Offline (Jogja)` / `Online (Global)` serta tampilan waktu **WIB & UTC** (`app/routes/events.tsx`).                                                                                                                                                |
-| **Direktori Member (`/members`)**                      | Daftar anggota dengan _Origin Badge_ (`Warga Lokal`, `Diaspora`, `Global Citizen`), _Role Tags_, dan status **Open-to-Collab** (`app/routes/members.tsx`).                                                                                                                                                                     |
-| **Kode Etik & Tentang (`/code-of-conduct`, `/about`)** | Manifesto _Local Roots, Global Reach_, pedoman diskusi & kolaborasi komunitas (bilingual ID/EN), serta cara ikut berkontribusi (`app/routes/about.tsx`, `app/routes/code-of-conduct.tsx`).                                                                                                                                     |
-| **Admin & Moderator Dashboard (`/dashboard`)**         | Panel moderasi untuk mengelola proyek, artikel, event, resource, komentar, video beranda, pengguna, dan kamus glosarium. Pada layar mobile (`< md`), tampil bergaya aplikasi dengan **bottom navigation bar** dan **bottom sheet menu** (`components/admin-panel/mobile-bottom-nav.tsx`, `components/admin-panel/header.tsx`). |
+| Halaman / Modul                                        | Fungsi untuk Komunitas                                                                                                                                                                                                                                                                                                                                                                              |
+| :----------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Beranda Portal 3 Kolom (`/`)**                       | Tata letak komunitas bersih dengan banner event _meetup_ terdekat, rail navigasi & kategori karya, feed **Top Artikel** & **Showcase**, serta panel **Top Kontributor Artikel**, **Event Terdekat**, **Resources Pilihan**, dan ringkasan statistik (`components/home/community-portal-home.tsx`).                                                                                                  |
+| **Showcase Karya (`/showcase`)**                       | Galeri proyek anggota dengan filter kategori, AI builder/tech stack, cakupan wilayah, bahasa konten, dan sistem _upvote_ (`app/routes/showcase.tsx`).                                                                                                                                                                                                                                               |
+| **Artikel, Reaksi & Requote (`/blog`)**                | Ruang menulis cerita, tutorial, dan catatan eksperimen dengan pencarian artikel, filter topik/tag, reaksi ikon (`like`, `helpful`, `inspiring`), serta fitur **requote / tanggapi artikel** melalui `/blog/editor?quote=<slug>`.                                                                                                                                                                    |
+| **Kamus Dasar Vibe Coding (`/glossary`)**              | Glosarium dinamis bilingual (ID/EN) dengan **24 istilah awal** ramah pemula (AI & Prompting, Tools & Workflow, Web & Database, Git & Deploy), pencarian cepat, filter kelompok, dan contoh praktis (`app/routes/glossary.tsx`, `components/glossary/glossary-directory-client.tsx`).                                                                                                                |
+| **Resources & Tools (`/resources`)**                   | Direktori kurasi _template open-source_, penyedia API, _tools vibe coding_, aset UI, serta _rules & prompts_ dengan filter kategori & model harga. Anggota yang login dapat mengusulkan resource baru (`pending`) untuk ditinjau moderator (`app/routes/resources.tsx`).                                                                                                                            |
+| **Event Hybrid (`/events`)**                           | Jadwal _kopdar offline_ di Yogyakarta dan sesi _online_ global dengan label `Offline (Jogja)` / `Online (Global)` serta tampilan waktu **WIB & UTC** (`app/routes/events.tsx`).                                                                                                                                                                                                                     |
+| **Direktori Member (`/members`)**                      | Daftar anggota dengan _Origin Badge_ (`Warga Lokal`, `Diaspora`, `Global Citizen`), _Role Tags_, dan status **Open-to-Collab** (`app/routes/members.tsx`).                                                                                                                                                                                                                                          |
+| **Kode Etik & Tentang (`/code-of-conduct`, `/about`)** | Manifesto _Local Roots, Global Reach_, pedoman diskusi & kolaborasi komunitas (bilingual ID/EN), serta cara ikut berkontribusi (`app/routes/about.tsx`, `app/routes/code-of-conduct.tsx`).                                                                                                                                                                                                          |
+| **Pencarian Global (`Cmd/Ctrl+K`)**                    | Command Palette cepat di navbar (`components/public-command-menu.tsx`) untuk mencari showcase karya, artikel, resources, kamus glosarium, event, dan member sekaligus berpindah halaman atau mengganti tema.                                                                                                                                                                                        |
+| **Admin & Moderator Dashboard (`/dashboard`)**         | Panel moderasi untuk mengelola proyek, artikel, event, resource, komentar, video beranda, pengguna, dan kamus glosarium, dilengkapi shortcut langsung di menu profil untuk Admin & Moderator. Pada layar mobile (`< md`), tampil bergaya aplikasi dengan **bottom navigation bar** dan **bottom sheet menu** (`components/admin-panel/mobile-bottom-nav.tsx`, `components/admin-panel/header.tsx`). |
 
 ---
 
@@ -97,11 +98,13 @@ Akses dashboard dan seluruh aksi tulis dijaga di sisi server menggunakan peran d
 - `lib/server/resources-public.ts`, `lib/actions/resources.ts`, `lib/actions/resources.functions.ts` — Direktori dan alur moderasi `/resources`.
 - `lib/server/members-public.ts` — Query direktori `/members`.
 - `lib/server/post-reactions-public.ts`, `lib/actions/post-reactions.ts`, `lib/actions/post-reactions.functions.ts` — Reaksi ikon artikel dan konteks requote.
+- `lib/server/public-search.ts`, `lib/actions/search.functions.ts`, `components/public-command-menu.tsx` — Pencarian global lintas entitas publik (`Cmd/Ctrl+K`).
 - `app/(admin)/dashboard/boards/glossary/page.tsx` — Board manajemen kamus glosarium untuk Admin & Moderator.
 - `app/(admin)/dashboard/boards/resources-approval/page.tsx` — Antrean persetujuan `/resources`.
 - `scripts/migrations/13_vibecodejogja_mvp.sql` — Skema MVP (`origin_badge`, `role_tags`, `open_to_collab`, `repo_url`, tabel `resources`, dan 6 kategori proyek PRD).
 - `scripts/migrations/14_article_reactions_and_requote.sql` — Kolom `posts.quoted_post_id` dan tabel `post_reactions`.
 - `scripts/migrations/15_glossary_terms.sql` — Tabel `glossary_terms` beserta 24 istilah dasar _vibe coding_ (idempoten).
+- `scripts/migrations/16_rebrand_jogja_vibe_code.sql` — Pembaruan contoh glosarium ke brand **Jogja Vibe Code** (idempoten).
 
 ---
 
@@ -202,8 +205,8 @@ Jika Anda ingin berbagi ide, melaporkan bug, atau mengusulkan topik _kopdar_, si
 
 <div align="center">
   <p>
-    Dibangun bersama komunitas <strong>VibeCodeJogja</strong> &bull; Yogyakarta
-    untuk Dunia
+    Dibangun bersama komunitas <strong>Jogja Vibe Code</strong> &bull;
+    Yogyakarta untuk Dunia
   </p>
   <p>
     <em
