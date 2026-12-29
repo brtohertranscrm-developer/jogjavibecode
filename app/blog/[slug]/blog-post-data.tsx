@@ -123,7 +123,7 @@ export default function BlogPostData({
   return (
     <div className="bg-background min-h-svh">
       <BlogViewTracker postId={post.id} />
-      <Navbar showNavigation={true} />
+      <Navbar showNavigation={true} solidTop={true} />
 
       <main className="outline-none" id="main-content" tabIndex={-1}>
         <article>

@@ -132,9 +132,14 @@ function UserMenu({
 
 export interface NavbarProps {
   showNavigation?: boolean;
+  /** Render a frosted backdrop even at scroll=0 (used over full-bleed hero images). */
+  solidTop?: boolean;
 }
 
-export function Navbar({ showNavigation = false }: NavbarProps) {
+export function Navbar({
+  showNavigation = false,
+  solidTop = false,
+}: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const scrolled = useScroll(10);
@@ -169,6 +174,14 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
     { label: t("navbar.about"), href: "/about" },
   ];
 
+  let barSurfaceClass = "border-transparent bg-transparent";
+  if (scrolled) {
+    barSurfaceClass =
+      "border-border bg-background/80 md:border-border/50 md:bg-background/80 translate-y-4 rounded-2xl backdrop-blur-md md:max-w-7xl md:shadow-md md:backdrop-blur-xl";
+  } else if (solidTop) {
+    barSurfaceClass = "border-border/50 bg-background/90 backdrop-blur-md";
+  }
+
   return (
     <header className="fixed top-0 z-50 w-full">
       {/* Scrolled, the bar drops 16px, rounds its corners and (from md)
@@ -178,9 +191,7 @@ export function Navbar({ showNavigation = false }: NavbarProps) {
       <div
         className={cn(
           "mx-auto w-full max-w-full border-b transition-[max-width,translate,border-radius,background-color,border-color,box-shadow,backdrop-filter] duration-350 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-          scrolled
-            ? "border-border bg-background/80 md:border-border/50 md:bg-background/80 translate-y-4 rounded-2xl backdrop-blur-md md:max-w-7xl md:shadow-md md:backdrop-blur-xl"
-            : "border-transparent bg-transparent"
+          barSurfaceClass
         )}
       >
         <nav className="relative flex h-16 items-center justify-between px-4 md:px-6">
