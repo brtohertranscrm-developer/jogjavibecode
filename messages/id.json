@@ -732,8 +732,8 @@
       "members": "Direktori Member"
     },
     "topArticles": {
-      "title": "Top Artikel",
-      "subtitle": "Tulisan paling ramai dibaca dan diapresiasi komunitas",
+      "title": "Artikel Terbaru",
+      "subtitle": "Tulisan terbaru yang dibagikan oleh komunitas",
       "viewAll": "Semua artikel",
       "emptyTitle": "Belum ada artikel yang dipublikasikan",
       "emptyDesc": "Jadilah kontributor pertama yang berbagi catatan belajar, panduan vibe coding, atau cerita membangun produk.",

@@ -85,8 +85,11 @@ async function fetchTopArticles(): Promise<HomeTopArticle[]> {
     .from(posts)
     .innerJoin(users, eq(posts.authorId, users.id))
     .where(eq(posts.status, "published"))
-    .orderBy(desc(posts.publishedAt), desc(posts.createdAt))
-    .limit(24);
+    .orderBy(
+      desc(sql`coalesce(${posts.publishedAt}, ${posts.createdAt})`),
+      desc(posts.createdAt)
+    )
+    .limit(6);
 
   if (postRows.length === 0) {
     return [];
@@ -104,12 +107,13 @@ async function fetchTopArticles(): Promise<HomeTopArticle[]> {
       .from(likes)
       .where(inArray(likes.postId, postIds))
       .groupBy(likes.postId),
-    db
-      .select({ postId: postReactions.postId, total: count() })
-      .from(postReactions)
-      .where(inArray(postReactions.postId, postIds))
-      .groupBy(postReactions.postId)
-      .catch(() => []),
+    Promise.resolve(
+      db
+        .select({ postId: postReactions.postId, total: count() })
+        .from(postReactions)
+        .where(inArray(postReactions.postId, postIds))
+        .groupBy(postReactions.postId)
+    ).catch(() => []),
     db
       .select({ postId: comments.postId, total: count() })
       .from(comments)
@@ -153,17 +157,10 @@ async function fetchTopArticles(): Promise<HomeTopArticle[]> {
         viewsCount,
         likesCount,
         commentsCount,
-        score: likesCount * 3 + commentsCount * 2 + viewsCount,
       };
     })
-    .sort((a, b) => {
-      if (b.score !== a.score) {
-        return b.score - a.score;
-      }
-      return (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
-    })
-    .slice(0, 6)
-    .map(({ score: _score, ...article }) => article);
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
+    .slice(0, 6);
 }
 
 async function fetchTopContributors(): Promise<HomeTopContributor[]> {

@@ -248,7 +248,7 @@ export async function fetchPublishedPosts(
     .from(posts)
     .leftJoin(users, eq(posts.authorId, users.id))
     .where(and(...conditions))
-    .orderBy(desc(posts.publishedAt))
+    .orderBy(desc(posts.publishedAt), desc(posts.createdAt))
     .limit(BLOG_PAGE_SIZE + 1)
     .offset((page - 1) * BLOG_PAGE_SIZE);
 

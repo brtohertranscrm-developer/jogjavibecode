@@ -732,8 +732,8 @@
       "members": "Members"
     },
     "topArticles": {
-      "title": "Top Articles",
-      "subtitle": "Most read and appreciated posts from the community",
+      "title": "Latest Articles",
+      "subtitle": "Newest posts shared by the community",
       "viewAll": "All articles",
       "emptyTitle": "No published articles yet",
       "emptyDesc": "Be the first contributor to share learning notes, vibe coding guides, or stories from your latest build.",
